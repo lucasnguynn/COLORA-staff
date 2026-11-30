@@ -80,3 +80,17 @@ assert.equal(O.publicCatalog().length,16);
 assert.match(O.render('catalog'),/Ba lớp tách biệt/);
 assert.match(O.render('catalog'),/Đối chiếu giá theo đúng SKU/);
 console.log('PASS exact unique-SKU reconciliation, unmatched and duplicate IDs, invalid price, retail/combos');
+
+assert.equal(O.parseVnd('0'),null);
+assert.equal(O.parseVnd('0 ₫'),null);
+assert.equal(O.parseVnd('-5000'),null);
+assert.equal(O.parseVnd('1.000,00'),null);
+assert.equal(O.parseVnd('5.000 ₫'),5000);
+const duplicate=O.comparePriceRows(priceRows,0,'retail',fixture.concat([fixture[0]]));
+assert.equal(duplicate.find(x=>x.sku==='T01-ONE').status,'Mã trùng trên website snapshot');
+assert.equal(duplicate.find(x=>x.sku==='T01-ONE').delta,null);
+const flagged=O.comparePriceRows(O.parseProductCsv('Mã,Tên,Giá áp dụng,SKU con (mã mới)\nN04,Demo,1000,N04-SAP-SONGAE'),0,'retail');
+assert.match(flagged[0].status,/Cần xác minh hồ sơ/);
+assert.match(flagged[0].issue,/Royal Blue/);
+assert.match(O.render('catalog'),/Chưa đủ căn cứ báo giá\/kỹ thuật/);
+console.log('PASS price audit guardrails: zero prices, duplicate public IDs, unresolved SKU meaning');
