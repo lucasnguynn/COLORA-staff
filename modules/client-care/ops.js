@@ -26,6 +26,79 @@
     var flagged=Object.keys(state.redFlags).filter(function(k){return state.redFlags[k];});
     return {points:Math.round(weighted),missed:missed,flagged:flagged,meetsReference:weighted>=80&&missed.length===0&&flagged.length===0};
   }
+
+  // Read-only session viewer: no real product data is bundled, sent or persisted.
+  var sourceTabs=[["retail","Giá sản phẩm (lẻ)"],["story","Tên sản phẩm + ý nghĩa"],["combo","Giá sản phẩm (combo)"],["discount","Giá sản phẩm (định mức giảm giá)"]];
+  var sourceState={active:"retail",files:Object.create(null),query:"",error:"",generation:0};
+  function parseProductCsv(text){
+    text=String(text||"").replace(/^\uFEFF/,"");
+    if(text.length>2000000)throw Error("Tệp vượt giới hạn 2 MB.");
+    var rows=[],row=[],field="",quoted=false,closed=false,delim=",";
+    // Sheets CSV uses comma; support tab-separated exports too.
+    var first=text.split(/\r?\n/,1)[0];
+    if(first.indexOf("\t")>=0)delim="\t";
+    function cell(){row.push(field);field="";closed=false;}
+    function end(){cell();if(row.some(function(v){return v.trim()!=="";}))rows.push(row);row=[];if(rows.length>1500)throw Error("Tệp vượt 1.500 dòng.");}
+    for(var i=0;i<text.length;i++){
+      var ch=text[i];
+      if(quoted){if(ch==='"'){if(text[i+1]==='"'){field+='"';i++;}else{quoted=false;closed=true;}}else field+=ch;continue;}
+      if(ch===delim){cell();continue;}
+      if(ch==="\r"||ch==="\n"){if(ch==="\r"&&text[i+1]==="\n")i++;end();continue;}
+      if(closed)throw Error("CSV không đúng định dạng sau dấu ngoặc kép.");
+      if(ch==='"'&&field===""){quoted=true;continue;}
+      field+=ch;
+    }
+    if(quoted)throw Error("CSV thiếu dấu ngoặc kép đóng.");
+    if(field!==""||row.length||closed)end();
+    if(!rows.length)throw Error("Tệp không có dữ liệu.");
+    if(rows.some(function(r){return r.length>60;}))throw Error("Tệp có quá nhiều cột.");
+    return rows;
+  }
+  function normalized(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();}
+  function sourceHeader(rows,type){
+    var expected={retail:["mã","tên","sku con (mã mới)","giá áp dụng"],story:["mã thiết kế","chốt","cảm hứng thiết kế"],combo:["mã","tên","giá áp dụng (lẻ)"],discount:["mã","tên","voucher 8%"]}[type];
+    return rows.findIndex(function(r){var fields=r.map(function(v){return v.trim().toLowerCase();});return expected.every(function(v){return fields.indexOf(v)>=0;});});
+  }
+  function sourceResults(){
+    var item=sourceState.files[sourceState.active];
+    if(!item)return '<p class="care-note">Chưa nạp bảng này. Tải CSV từ Google Sheets bằng tài khoản được COLORA cấp quyền, sau đó chọn tệp tại đây.</p>';
+    var rows=item.rows,q=normalized(sourceState.query.trim()),headerIndex=item.header,header=rows[headerIndex];
+    var data=rows.map(function(r,i){return {r:r,i:i};}).filter(function(x){return x.i!==headerIndex&&(!q||normalized(x.r.join(" ")).indexOf(q)>=0);});
+    var width=Math.max.apply(null,rows.map(function(r){return r.length;}));
+    var letters=function(i){return i<26?String.fromCharCode(65+i):"A"+String.fromCharCode(65+i-26);};
+    // Mixed-layout combo/discount sheets contain multiple header rows.
+    // Preserve those rows and use column letters to avoid misleading labels.
+    var uniform=sourceState.active==="retail"||sourceState.active==="story";
+    return '<p class="source-line">'+h(item.name)+' · '+data.length+' / '+(rows.length-1)+' dòng dữ liệu không rỗng · Chưa xác minh QC</p>'+
+      '<div style="overflow-x:auto;max-width:100%" tabindex="0" role="region" aria-label="Bảng sản phẩm có thể cuộn ngang"><table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th scope="col" style="padding:10px;text-align:left">Dòng</th>'+
+      Array.from({length:width},function(_,i){return '<th scope="col" style="padding:10px;text-align:left;min-width:105px;border-bottom:1px solid #ccc">'+h(uniform&&header[i]?header[i]:letters(i))+'</th>';}).join("")+'</tr></thead><tbody>'+
+      (uniform?"":'<tr><th scope="row" style="padding:10px">Tiêu đề</th>'+Array.from({length:width},function(_,i){return '<td style="padding:10px;font-weight:600">'+h(header[i]||"")+'</td>';}).join("")+'</tr>')+
+      data.map(function(x){return '<tr><th scope="row" style="padding:10px;vertical-align:top;text-align:left">'+(x.i+1)+'</th>'+Array.from({length:width},function(_,i){return '<td style="padding:10px;vertical-align:top;white-space:pre-wrap;border-bottom:1px solid #ddd">'+h(x.r[i]||"")+'</td>';}).join("")+'</tr>';}).join("")+
+      '</tbody></table></div>'+(data.length?"":'<p>Không tìm thấy dòng phù hợp.</p>');
+  }
+  function sourcePanel(){
+    return '<article class="ops-panel" style="margin:20px 0"><p class="eyebrow">PRODUCT SOURCE · STAFF REFERENCE</p><h2>Tra cứu dữ liệu sản phẩm từ Google Sheets</h2><p>Chọn đúng một trong bốn tab của bảng COLORA SẢN PHẨM. Trong Google Sheets, chọn Tệp → Tải xuống → Giá trị được phân tách bằng dấu phẩy (.csv, trang tính hiện tại). Nạp bản mới nhất để đối chiếu tên, SKU, đá, finish, kỹ thuật, giá lẻ, combo và định mức.</p>'+
+      notice('<strong>Chỉ dùng để đối chiếu nội bộ.</strong> Không phải bản công bố được Product/QC phê duyệt. Không nhập dữ liệu khách, BOM, giá vốn hoặc hồ sơ mật. Tệp được đọc trong trình duyệt, không gửi đi hoặc lưu vào bộ nhớ bền vững. Không tự động đồng bộ; tải CSV mới khi nguồn thay đổi. Ảnh nhúng và công thức không được CSV giữ lại.')+
+      '<label for="product-source-tab">Bảng cần tra cứu</label><select id="product-source-tab" style="display:block;width:100%;margin:8px 0">'+sourceTabs.map(function(t){return '<option value="'+t[0]+'"'+(sourceState.active===t[0]?" selected":"")+'>'+h(t[1])+(sourceState.files[t[0]]?" · Đã nạp":"")+'</option>';}).join("")+'</select>'+
+      '<label for="product-source-file">Nạp CSV hoặc TSV</label><input id="product-source-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" style="display:block;max-width:100%;margin:8px 0">'+
+      '<div class="progress-actions"><button type="button" class="btn btn-ghost" data-product-source-clear="1">Xóa dữ liệu phiên này</button></div>'+
+      '<p id="product-source-error" role="alert">'+h(sourceState.error)+'</p><label for="product-source-search">Tìm tên, mã SKU, đá hoặc giá</label><input id="product-source-search" type="search" class="roleplay-textarea" style="min-height:0" value="'+h(sourceState.query)+'" placeholder="Tìm kiếm trong tab đã nạp">'+
+      '<div id="product-source-results" aria-live="polite">'+sourceResults()+'</div></article>';
+  }
+  function renderSource(){var main=document.getElementById("main-content");if(main&&document.getElementById("product-source-results"))main.innerHTML=catalog();}
+  function loadSourceFile(file,type){
+    var generation=++sourceState.generation;
+    if(!file)return;
+    sourceState.error="";
+    if(file.size>2000000){sourceState.error="Tệp vượt giới hạn 2 MB.";renderSource();return;}
+    file.text().then(function(content){
+      if(generation!==sourceState.generation)return;
+      var rows=parseProductCsv(content),idx=sourceHeader(rows,type);
+      if(idx<0)throw Error("Tiêu đề không khớp tab đã chọn. Kiểm tra đúng CSV xuất từ bảng sản phẩm.");
+      sourceState.files[type]={name:file.name,rows:rows,header:idx};sourceState.query="";renderSource();
+    }).catch(function(err){if(generation!==sourceState.generation)return;sourceState.error=String(err.message||"Không đọc được CSV.");renderSource();});
+  }
+
   function catalog(){
     var p=products();
     var cards=p.map(function(x){
@@ -33,6 +106,7 @@
     }).join("");
     return page(title("PUBLIC PRODUCT KNOWLEDGE","Thư viện sản phẩm đã xác minh","Chỉ hiển thị thông tin SKU có trạng thái phê duyệt công khai. Đây là nơi nhân viên tra cứu thông số được phép tư vấn, không phải nơi lưu hồ sơ QC nội bộ.")+
       notice('<strong>Giới hạn nguồn:</strong> GitHub Pages là public. Mọi SKU xuất hiện tại đây đều công khai cho khách truy cập. Không đưa BOM mật, giá nhập, số lô, dữ liệu cá nhân hay thông tin chưa được COLORA duyệt vào repository.')+
+      sourcePanel()+
       '<div class="ops-summary"><div><strong>'+p.length+'</strong><span>Hồ sơ SKU đã duyệt</span></div><div><strong>'+policies().length+'</strong><span>Phiên bản chính sách đã duyệt</span></div><div><strong>7</strong><span>Nhóm chứng cứ bắt buộc</span></div></div>'+
       (p.length?'<div class="lesson-grid">'+cards+'</div>':'<div class="ops-empty"><span class="ops-emblem">◇</span><h2>Chưa có SKU đã được phê duyệt công khai.</h2><p>Không có sản phẩm hư cấu hay thông số giả định. Hệ thống đang chờ bản trích xuất thông tin được Product/QC và người phụ trách phê duyệt để xuất bản.</p><a class="btn btn-navy" href="#/release">Xem quy trình phê duyệt ↗</a></div>')+
       '<div class="insight-band"><div><h3>From source to trust.</h3><p>Nguồn QC/BOM được lưu trong hệ thống riêng có phân quyền. Chỉ một bản thông tin công khai được phê duyệt mới đi vào Academy.</p></div><a class="btn btn-ghost" href="#/evidence">Xem 7 tiêu chuẩn chứng cứ ↗</a></div>');
@@ -103,6 +177,7 @@
   }
   function rerender(){var main=document.getElementById("main-content");if(main)main.innerHTML=review();}
   function handleClick(e){
+    if(e.target.closest("[data-product-source-clear]")){sourceState.generation++;sourceState.files=Object.create(null);sourceState.error="";sourceState.query="";renderSource();return true;}
     var x=e.target.closest("[data-ops-start]");
     if(x){state.scenarioId=x.dataset.opsStart;state.ratings={};state.redFlags={};state.scored=false;state.notes="";rerender();return true;}
     if(e.target.closest("[data-ops-back]")){state.scenarioId=null;state.scored=false;state.notes="";rerender();return true;}
@@ -112,6 +187,8 @@
     return false;
   }
   function handleChange(e){
+    if(e.target.id==="product-source-tab"){if(sourceTabs.some(function(t){return t[0]===e.target.value;})){sourceState.active=e.target.value;sourceState.query="";sourceState.error="";renderSource();}return true;}
+    if(e.target.id==="product-source-file"){loadSourceFile(e.target.files&&e.target.files[0],sourceState.active);return true;}
     var a=e.target.closest("[data-ops-score]");
     if(a){state.ratings[a.dataset.opsScore]=Number(a.value)||0;state.scored=false;return true;}
     var b=e.target.closest("[data-ops-risk]");
@@ -119,6 +196,7 @@
     return false;
   }
   function handleInput(e){
+    if(e.target.id==="product-source-search"){sourceState.query=String(e.target.value||"").slice(0,200);var box=document.getElementById("product-source-results");if(box)box.innerHTML=sourceResults();return true;}
     if(e.target.id==="ops-notes"){
       var s=String(e.target.value||"").slice(0,1200);
       state.notes=forbidden.test(s)?"":s;
@@ -134,5 +212,5 @@
     if(name==="review")return review();
     return null;
   }
-  window.COLORA_OPS={render:render,click:handleClick,change:handleChange,input:handleInput,score:score,approved:approved,approvedPolicy:approvedPolicy};
+  window.COLORA_OPS={render:render,click:handleClick,change:handleChange,input:handleInput,score:score,approved:approved,approvedPolicy:approvedPolicy,parseProductCsv:parseProductCsv,sourceHeader:sourceHeader};
 })();
