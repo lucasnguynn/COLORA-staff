@@ -111,8 +111,8 @@ assert.equal(config.exam.minimum_pillar,70);
 assert.equal(facts.positioning.price_range_expected_vnd.min,2300000);
 assert.equal(facts.positioning.price_range_expected_vnd.max,8000000);
 assert.equal(facts.metal_system.brand_name,'COLORA SILVER');
-assert.equal(facts.metal_system.silver_fineness_permille,930);
-assert(facts.metal_system.launch_all_products_use_genia276_ag930);
+assert.equal(facts.metal_system.silver_fineness_permille,null);
+assert.equal(facts.metal_system.launch_all_products_use_genia276_ag930,false);
 const photos=new Set();
 for(const l of lessons){
  assert(l.title&&l.points.length>=8&&l.visual?.cards?.length>=3,'Lesson incomplete '+l.id);
