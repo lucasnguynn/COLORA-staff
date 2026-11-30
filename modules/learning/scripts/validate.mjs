@@ -137,7 +137,9 @@ assert.equal(lessons.reduce((n,l)=>n+(l.practice_lab?.length||0),0),4,'Four CUG 
 for(const l of lessons)for(const x of (l.practice_lab||[]))assert(x.scenario?.length>80&&x.task?.length>50&&x.guide?.length>90,'Weak learning simulation '+l.id);
 assert(!lessons.find(l=>l.id==='12').points.some(p=>p.includes('100% post-consumer recycled')),'Unverified post-consumer claim');
 assert(lessons.find(l=>l.id==='01').title.includes('DEMI-FINE'));
-assert(lessons.find(l=>l.id==='07').points.some(p=>p.includes('100%')&&p.includes('launch')));
+const materialPoints=lessons.find(l=>l.id==='07').points;
+assert(materialPoints.some(p=>p.includes('GENIA276')&&p.includes('925‰')&&p.includes('sterling 925')&&p.includes('SKU')),'Chapter 07 must teach the supplier alloy and SKU-specific material standard');
+assert(!materialPoints.some(p=>/100%.*(?:launch|GENIA276)/i.test(p)),'Chapter 07 must not teach an unverified universal alloy claim');
 assert(lessons.find(l=>l.id==='04').points[0].includes('CHỜ DUYỆT'));
 assert(lessons.find(l=>l.id==='17').points.some(p=>p.includes('COLORA SILVER')));
 assert(!JSON.stringify(questions).includes('2,3–5 triệu'));
