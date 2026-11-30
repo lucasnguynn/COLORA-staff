@@ -1669,6 +1669,21 @@ window.COLORA_DATA = {
       "name": "Quyền riêng tư",
       "url": "https://colora.vn/pages/chinh-sach-bao-mat",
       "desc": "Tuân thủ quyền chọn liên hệ, thu thập tối thiểu và bảo vệ dữ liệu."
+    },
+    {
+      "name": "Thanh toán",
+      "url": "https://colora.vn/pages/chinh-sach-thanh-toan",
+      "desc": "Chuyển khoản, VNQR, MoMo và Ví Trả Sau; xác nhận phương thức và điều kiện cọc tại checkout."
+    },
+    {
+      "name": "Điều khoản dịch vụ",
+      "url": "https://colora.vn/pages/dieu-khoan-dich-vu",
+      "desc": "Giá, điều kiện đặt hàng và quyền lợi của khách."
+    },
+    {
+      "name": "FAQ & voucher tư vấn",
+      "url": "https://colora.vn/pages/faq",
+      "desc": "Voucher 8%, hiệu lực 3 ngày, một mã mỗi số điện thoại; xác nhận khả năng kết hợp ưu đãi."
     }
   ],
   "links": [
