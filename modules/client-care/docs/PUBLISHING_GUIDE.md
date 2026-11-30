@@ -7,7 +7,7 @@
 1. **Private source of truth**: BOM, CAD, phiếu QC, hồ sơ đá, mua hàng, treatment, phiên bản coating, kết quả kiểm tra, chính sách ký duyệt. Lưu trong hệ thống có quyền truy cập phù hợp, **không lưu tại repo này**.
 2. **Approved public projection**: bản trích xuất thông tin sản phẩm hoặc điều khoản đã được phê duyệt để có thể công khai. Chỉ bản trích xuất này được đưa vào `data/approved-public.js`.
 
-Website hiện cố ý để trống `products` và `policies`. Không tự dùng thông số mẫu khác để điền. Không lấy lời hứa bảo hành từ trang `colora.vn` khi website đang yêu cầu mật khẩu.
+Registry `products` và `policies` chỉ được điền sau phê duyệt thực tế. Tài liệu chính sách công khai và snapshot sản phẩm được ghi nhận riêng, không phải hồ sơ QC đã duyệt. CSV do nhân viên nạp được xử lý cục bộ; không ghi vào repository, lịch sử Git, search index hay log. Đối chiếu nội dung đang có hiệu lực trên colora.vn và điều kiện theo đơn; không suy ra ngày hiệu lực từ ngày cập nhật.
 
 ## Workflow chuẩn: 7 bước
 

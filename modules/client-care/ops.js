@@ -70,7 +70,7 @@
     // Mixed-layout combo/discount sheets contain multiple header rows.
     // Preserve those rows and use column letters to avoid misleading labels.
     var uniform=sourceState.active==="retail"||sourceState.active==="story";
-    return '<p class="source-line">'+h(item.name)+' · '+data.length+' / '+nonempty.length+' dòng dữ liệu không rỗng · Chưa xác minh QC</p>'+
+    return '<p class="source-line">'+h(item.name)+' · Nạp lúc '+h(item.loadedAt?new Date(item.loadedAt).toLocaleString('vi-VN'):'không xác định')+' · '+data.length+' / '+nonempty.length+' dòng dữ liệu không rỗng · Chưa xác minh QC</p>'+
       '<div style="overflow-x:auto;max-width:100%" tabindex="0" role="region" aria-label="Bảng sản phẩm có thể cuộn ngang"><table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th scope="col" style="padding:10px;text-align:left">Dòng</th>'+
       Array.from({length:width},function(_,i){return '<th scope="col" style="padding:10px;text-align:left;min-width:105px;border-bottom:1px solid #ccc">'+h(uniform&&header[i]?header[i]:letters(i))+'</th>';}).join("")+'</tr></thead><tbody>'+
       (uniform?"":'<tr><th scope="row" style="padding:10px">Tiêu đề</th>'+Array.from({length:width},function(_,i){return '<td style="padding:10px;font-weight:600">'+h(header[i]||"")+'</td>';}).join("")+'</tr>')+
@@ -81,9 +81,9 @@
   // Only compare exact, unique SKU codes. Never join on design name or a parent price.
   function parseVnd(v){
     var s=String(v==null?"":v).trim().replace(/\s*(?:₫|đ|VND)$/i,"").trim();
-    if(/^\d+$/.test(s))return Number.isSafeInteger(Number(s))?Number(s):null;
+    if(/^\d+$/.test(s))return Number.isSafeInteger(Number(s))&&Number(s)>0?Number(s):null;
     if(/^\d{1,3}(?:[.,]\d{3})+$/.test(s)&&!(s.includes(".")&&s.includes(","))){
-      var n=Number(s.replace(/[.,]/g,""));return Number.isSafeInteger(n)?n:null;
+      var n=Number(s.replace(/[.,]/g,""));return Number.isSafeInteger(n)&&n>0?n:null;
     }
     return null;
   }
@@ -93,7 +93,7 @@
     var si=keys.indexOf(skuKey),pi=keys.indexOf(priceKey);
     if(si<0||pi<0)return [];
     var groups=Object.create(null),site=Object.create(null);
-    (snapshot||websiteCatalog).forEach(function(a){if(a[3]&&a[3]!=="Chưa hiển thị")site[a[3].toUpperCase()]=a;});
+    (snapshot||websiteCatalog).forEach(function(a){if(a[3]&&a[3]!=="Chưa hiển thị"){var id=a[3].toUpperCase();if(!site[id])site[id]=[];site[id].push(a);}});
     rows.slice(headerIndex+1).forEach(function(r){
       var id=String(r[si]||"").trim().toUpperCase();
       if(!/^[A-Z]\d{2}-[A-Z0-9-]+$/.test(id))return;
@@ -101,8 +101,9 @@
       groups[id].push(parseVnd(r[pi]));
     });
     return Object.keys(groups).map(function(id){
-      var g=groups[id],pub=site[id],p=pub?parseVnd(pub[4]):null,s=g.length===1?g[0]:null,delta=p!==null&&s!==null?p-s:null;
-      return {sku:id,source:s,website:p,delta:delta,status:g.length!==1?"Mã trùng trong CSV":s===null?"Giá CSV không hợp lệ":!pub?"Chưa có mã trùng trên snapshot":p===null?"Website chưa có giá số":delta===0?"Khớp giá tham chiếu":"Chênh giá - cần kiểm tra"};
+      var g=groups[id],matches=site[id]||[],pub=matches.length===1?matches[0]:null,p=pub?parseVnd(pub[4]):null,s=g.length===1?g[0]:null,delta=p!==null&&s!==null?p-s:null;
+      var issue=pub&&websiteIssues[pub[0]];
+      return {sku:id,source:s,website:p,delta:delta,issue:issue||"",status:matches.length>1?"Mã trùng trên website snapshot":g.length!==1?"Mã trùng trong CSV":s===null?"Giá CSV không hợp lệ":!pub?"Chưa có mã trùng trên snapshot":p===null?"Website chưa có giá số":issue?"Cần xác minh hồ sơ trước khi báo giá":delta===0?"Khớp giá tham chiếu":"Chênh giá - cần kiểm tra"};
     });
   }
   function priceAuditPanel(){
@@ -111,7 +112,50 @@
     if(sourceState.files.combo){var b=sourceState.files.combo,idx=b.rows.findIndex(function(row){var fields=row.map(function(v){return String(v).trim().toLowerCase();});return fields.includes("sku combo con")&&fields.includes("giá combo thương mại");});if(idx>=0)results=results.concat(comparePriceRows(b.rows,idx,"combo"));}
     var fmt=function(v){return v===null?"—":v.toLocaleString("vi-VN")+" ₫";};
     if(!results.length)return '<p class="care-note">Nạp CSV giá lẻ hoặc bảng combo có phần SKU combo con để đối chiếu tự động giá theo đúng mã SKU.</p>';
-    return '<p class="source-line">'+results.length+' SKU trong CSV · '+results.filter(function(x){return x.delta!==null;}).length+' mã có giá số từ cả hai nguồn · '+results.filter(function(x){return x.delta!==null&&x.delta!==0;}).length+' chênh giá</p><p class="care-note">So với giá website lưu ngày 30/11/2026, không phải giá checkout trực tiếp. Không suy diễn mã thiếu, không so giá SKU cha, không tự báo giá hoặc thay đổi nguồn. Khớp giá không xác nhận đá, finish hoặc QC.</p><div style="overflow-x:auto" role="region" aria-label="Đối chiếu giá theo SKU" tabindex="0"><table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th scope="col">SKU</th><th scope="col">CSV</th><th scope="col">Website</th><th scope="col">Chênh website - CSV</th><th scope="col">Kết quả</th></tr></thead><tbody>'+results.map(function(x){return '<tr>'+[x.sku,fmt(x.source),fmt(x.website),x.delta===null?"—":(x.delta>0?"+":"")+fmt(x.delta),x.status].map(function(v){return '<td style="padding:8px;border-bottom:1px solid #ddd">'+h(v)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';
+    return '<p class="source-line">'+results.length+' SKU trong CSV · '+results.filter(function(x){return x.delta!==null;}).length+' mã có giá số từ cả hai nguồn · '+results.filter(function(x){return x.delta!==null&&x.delta!==0;}).length+' chênh giá</p><p class="care-note">So với giá website lưu ngày 30/11/2026, không phải giá checkout trực tiếp. Không suy diễn mã thiếu, không so giá SKU cha, không tự báo giá hoặc thay đổi nguồn. Khớp giá không xác nhận đá, finish hoặc QC.</p><div style="overflow-x:auto" role="region" aria-label="Đối chiếu giá theo SKU" tabindex="0"><table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th scope="col">SKU</th><th scope="col">CSV</th><th scope="col">Website</th><th scope="col">Chênh website - CSV</th><th scope="col">Kết quả</th></tr></thead><tbody>'+results.map(function(x){return '<tr>'+[x.sku,fmt(x.source),fmt(x.website),x.delta===null?"—":(x.delta>0?"+":"")+fmt(x.delta),x.status+(x.issue?" · "+x.issue:"")].map(function(v){return '<td style="padding:8px;border-bottom:1px solid #ddd">'+h(v)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';
+  }
+
+
+  // Check arithmetic of imported retail and commercial combo CSVs in memory.
+  // Nothing in this result authorizes a price, a discount, or a product release.
+  function sheetSection(rows,required){
+    var idx=rows.findIndex(function(row){var h=row.map(function(v){return String(v).trim().toLowerCase();});return required.every(function(k){return h.includes(k);});});
+    if(idx<0)return null;
+    return {header:rows[idx].map(function(v){return String(v).trim().toLowerCase();}),data:rows.slice(idx+1)};
+  }
+  function readSkuGroups(section,idKey,priceKey){
+    var groups=Object.create(null),idIndex=section.header.indexOf(idKey),priceIndex=section.header.indexOf(priceKey);
+    section.data.forEach(function(row){var id=String(row[idIndex]||"").trim().toUpperCase();if(!/^[A-Z]\d{2}-[A-Z0-9-]+$/.test(id))return;
+      if(!groups[id])groups[id]=[];groups[id].push({price:parseVnd(row[priceIndex]),row:row});});
+    return groups;
+  }
+  function auditComboRows(retailRows,comboRows){
+    var retail=sheetSection(retailRows,["sku con (mã mới)","giá áp dụng"]),combo=sheetSection(comboRows,["sku combo con","sku con 1","sku con 2","sku con 3","tổng giá lẻ sku con","giá combo thương mại"]);
+    if(!retail||!combo)return null;
+    var r=readSkuGroups(retail,"sku con (mã mới)","giá áp dụng"),c=readSkuGroups(combo,"sku combo con","giá combo thương mại");
+    return Object.keys(c).map(function(id){
+      var entries=c[id],entry=entries[0],row=entry.row,flags=[];
+      if(entries.length!==1)flags.push("Mã combo trùng");
+      var parts=["sku con 1","sku con 2","sku con 3"].map(function(k){return String(row[combo.header.indexOf(k)]||"").trim().toUpperCase();}).filter(Boolean);
+      if(parts.length<2)flags.push("Thiếu SKU thành phần");
+      var sum=0,valid=parts.length>=2;
+      parts.forEach(function(k){var found=r[k];if(!found||found.length!==1||found[0].price===null){valid=false;flags.push("SKU thành phần chưa xác định: "+k);}else sum+=found[0].price;});
+      if(!valid||!Number.isSafeInteger(sum))sum=null;
+      var stated=parseVnd(row[combo.header.indexOf("tổng giá lẻ sku con")]);
+      if(stated===null)flags.push("Tổng lẻ ghi trong combo không hợp lệ");
+      if(sum!==null&&stated!==null&&sum!==stated)flags.push("Tổng giá lẻ lệch");
+      if(entry.price===null)flags.push("Giá combo không hợp lệ");
+      if(sum!==null&&entry.price!==null&&entry.price>=sum)flags.push("Combo không tiết kiệm so với lẻ");
+      return {sku:id,sum:sum,stated:stated,price:entry.price,savings:sum!==null&&entry.price!==null?sum-entry.price:null,flags:flags};
+    });
+  }
+  function comboIntegrityPanel(){
+    if(!sourceState.files.retail||!sourceState.files.combo)return '<p class="care-note">Nạp cả CSV giá lẻ và combo để kiểm tra tổng cấu hình. Không dùng giá SKU cha.</p>';
+    var data=auditComboRows(sourceState.files.retail.rows,sourceState.files.combo.rows);
+    if(!data||!data.length)return '<p class="notice">Thiếu bảng chi tiết SKU combo con hoặc trường thành phần. Không thể xác nhận đối chiếu.</p>';
+    var fmt=function(v){return v===null?"—":v.toLocaleString("vi-VN")+" ₫";};
+    var bad=data.filter(function(a){return a.flags.length;}).length;
+    return '<p class="source-line">'+data.length+' cấu hình · '+(data.length-bad)+' không phát hiện lệch số học · '+bad+' cần kiểm tra</p><p class="care-note">Chỉ so số học theo hai CSV đã nạp. Chưa xác nhận điều kiện voucher, mức giảm được duyệt, tồn kho, thành phần kỹ thuật hoặc giá checkout.</p><div style="overflow-x:auto" role="region" aria-label="Đối chiếu cấu hình combo" tabindex="0"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th scope="col">SKU combo</th><th scope="col">Tổng lẻ tính lại</th><th scope="col">Tổng lẻ ghi nhận</th><th scope="col">Giá combo</th><th scope="col">Tiết kiệm</th><th scope="col">Kết quả</th></tr></thead><tbody>'+data.map(function(a){return '<tr>'+[a.sku,fmt(a.sum),fmt(a.stated),fmt(a.price),fmt(a.savings),a.flags.length?a.flags.join("; "):"Khớp số học"].map(function(v){return '<td style="padding:8px;border-bottom:1px solid #ddd">'+h(v)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';
   }
 
   function sourcePanel(){
@@ -121,28 +165,30 @@
       '<label for="product-source-file">Nạp CSV hoặc TSV</label><input id="product-source-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" style="display:block;max-width:100%;margin:8px 0">'+
       '<div class="progress-actions"><button type="button" class="btn btn-ghost" data-product-source-clear="1">Xóa dữ liệu phiên này</button></div>'+
       '<p id="product-source-error" role="alert">'+h(sourceState.error)+'</p><label for="product-source-search">Tìm tên, mã SKU, đá hoặc giá</label><input id="product-source-search" type="search" class="roleplay-textarea" style="min-height:0" value="'+h(sourceState.query)+'" placeholder="Tìm kiếm trong tab đã nạp">'+
-      '<div id="product-source-results" aria-live="polite">'+sourceResults()+'</div><h3 style="margin-top:24px">Đối chiếu giá theo đúng SKU</h3>'+priceAuditPanel()+'</article>';
+      '<div id="product-source-results" aria-live="polite">'+sourceResults()+'</div><h3 style="margin-top:24px">Đối chiếu giá theo đúng SKU</h3>'+priceAuditPanel()+'<h3 style="margin-top:24px">Kiểm tra tổng giá lẻ của combo</h3>'+comboIntegrityPanel()+'</article>';
   }
   function renderSource(){var main=document.getElementById("main-content");if(main&&document.getElementById("product-source-results"))main.innerHTML=catalog();}
   function loadSourceFile(file,type){
     var generation=++sourceState.generation;
     if(!file)return;
     sourceState.error="";
+    delete sourceState.files[type];sourceState.query="";renderSource();
     if(file.size>2000000){sourceState.error="Tệp vượt giới hạn 2 MB.";renderSource();return;}
     file.text().then(function(content){
       if(generation!==sourceState.generation)return;
       var rows=parseProductCsv(content),idx=sourceHeader(rows,type);
       if(idx<0)throw Error("Tiêu đề không khớp tab đã chọn. Kiểm tra đúng CSV xuất từ bảng sản phẩm.");
-      sourceState.files[type]={name:file.name,rows:rows,header:idx};sourceState.query="";renderSource();
+      sourceState.files[type]={name:file.name,rows:rows,header:idx,loadedAt:new Date().toISOString()};sourceState.query="";renderSource();
     }).catch(function(err){if(generation!==sourceState.generation)return;sourceState.error=String(err.message||"Không đọc được CSV.");renderSource();});
   }
 
 
   // Public-facing snapshot only; no internal price list or QC approval is asserted.
   var websiteCatalog=[["R01","Dương","duong","R01-RUB-RED","5.300.000 ₫","Ruby đỏ; Oval 5,4 × 3,5 × 2,7 mm; 6 CZ; xử lý nhiệt; 19 mặt vát; 4,97 g tham khảo."],["R02","Thầm","tham","R02-SAP-MIX","2.300.000 ₫","Sapphire phối màu ngẫu nhiên; Round 1,5 mm; xử lý nhiệt; 18 mặt vát; 5,15 g tham khảo."],["R03","Lượn","luon","Chưa hiển thị","3.100.000 ₫","Topaz London Blue hoặc Tourmaline xanh; Marquise 5,4 × 2,7 × 2,5 mm; 4,18 g. Topaz chưa xác định xử lý."],["R04","Sắc","sac","Chưa hiển thị","Liên hệ","Garnet Rhodolite, Spinel hoặc Peridot; Oval 5 × 3 × 2,5 mm; 3,30 g."],["R05","Đan","dan","Chưa hiển thị","Liên hệ","Spinel đỏ/hồng nhạt; Marquise 5,4 × 2,7 × 2,5 mm; 3,31 g; 3 CZ ở biến thể đỏ, hồng nhạt cần xác minh."],["R06","Ánh","anh","Chưa hiển thị","3.800.000 ₫","Sapphire trắng/trắng vàng; Oval 5,4 × 3,5 × 2,7 mm; 5,42 g."],["N01","An","an","Chưa hiển thị","4.900.000 ₫","Sapphire xanh cổ vịt hoặc Peridot xanh; Pear 8 × 5,5 × 3,8 mm; 2 CZ. Xác minh mã đúng loại đá."],["N02","Giao","giao","N02-NO-CENTER","2.100.000 ₫","Trang sản phẩm ghi 6 CZ; không khẳng định có đá chủ tự nhiên; xác minh cấu hình đá."],["N03","Tĩnh","tinh","N03-AQU-SKY","5.300.000 ₫","Trang mô tả Topaz/Amethyst, Oval 7 × 5 × 3,6 mm; mã AQU không khớp mô tả Topaz. Cần xác minh."],["N04","Hạt nắng","hat-nang","N04-SAP-SONGAE","8.900.000 ₫","Mô tả Royal Blue nhưng mã SONGAE; 97 CZ, 640 mặt vát, Oval 5,4 × 3,5 × 2,7 mm, 15 g. Xác minh màu, treatment và finish."],["N05","Yên","yen","N05-PER-LIME","5.100.000 ₫","Peridot xanh lá mạ; Pear 8 × 5,5 × 3,8 mm; 3 CZ; không xử lý theo danh mục."],["B03","Ban Mai","ban-mai","B03-MIX-TRIO","7.600.000 ₫","Citrine Palmeira + Garnet + Sapphire; 6 CZ; trang ghi 161 mặt vát, đá phụ 4,5 × 2,5 × 2 mm. Xác minh thông số kỹ thuật."],["B04","Sóng","song","B04-SPI-ROSEPINK","5.400.000 ₫","Spinel đỏ hồng pastel; Oval 6 × 4 × 3 mm; không xử lý theo danh mục; Rhodium."],["B05","1314","1314","B05-GAR-REDPINK","5.201.314 ₫","Garnet đỏ hồng; Oval; trang ghi 8 × 5,4 × 4 mm; 192 mặt vát. Xác minh kích thước."],["B06","Nhịp","nhip","B06-TOP-SWISS","6.000.000 ₫","Topaz Swiss Blue; Oval 6 × 4 × 3 mm; 12 CZ; Rhodium; xử lý cụ thể chưa xác định."],["C01","Đan & Dương","dan-duong","C01-01","7.900.000 ₫","Combo Spinel + Ruby; kiểm tra cấu hình, giá checkout và điều kiện voucher."]];
-  var websitePolicies=[["Voucher tư vấn","8% · 3 ngày · một mã mỗi số điện thoại","faq","Không mặc định cộng dồn combo; xác nhận tổng giá và điều kiện tại checkout."],["Giao hàng","Miễn phí tiêu chuẩn trong nước","chinh-sach-giao-hang","24–48 giờ làm việc chuẩn bị hàng sẵn; vận chuyển 1–2 hoặc 3–5 ngày làm việc. Ahamove/đối tác; quốc tế qua Client Care, phí xác nhận riêng; được kiểm hàng trước ký nhận."],["Đổi trả","48 giờ TP.HCM · hoàn tiền 24 giờ có điều kiện","chinh-sach-doi-tra","Trả do chưa phù hợp chỉ TP.HCM, đủ điều kiện; báo trong 24 giờ đầu hoàn trong 24 giờ tiếp theo; 24–48 giờ hoàn sau kiểm tra. Made-to-Order/custom/khắc/chỉnh size riêng loại trừ lý do chưa phù hợp. Sai/thiếu/hư khi nhận toàn quốc báo 48 giờ, gửi lại 14 ngày."],["Bảo hành","24 tháng · lỗi vật liệu/kết cấu/chế tác","chinh-sach-bao-hanh","Kiểm tra 3 ngày làm việc, sửa 5–7 ngày sau xác nhận; vận chuyển hai chiều trong phạm vi miễn phí; kiểm tra/vệ sinh cơ bản miễn phí; mạ lại và dịch vụ khác báo phí."],["Thanh toán","Chuyển khoản doanh nghiệp, VNQR, MoMo/Ví Trả Sau","chinh-sach-thanh-toan","Cọc nếu đủ điều kiện; không mặc định COD/thẻ, không yêu cầu OTP. Hoàn đầy đủ cọc nếu COLORA không thực hiện được đơn."],["Khiếu nại","Xác nhận tiếp nhận trong 3 ngày làm việc","phan-anh-khieu-nai","TP.HCM trả hàng phản hồi 24 giờ; đơn/thanh toán 5 ngày làm việc, giao/thất lạc 7 ngày dự kiến, kiểm tra lỗi 3 ngày từ khi nhận sản phẩm."],["Điều khoản","VND đã gồm VAT; giá báo trước khi đặt","dieu-khoan-dich-vu","Giá và thông số sai rõ ràng cần thông báo trước xử lý; không hứa giá cũ hoặc phí chưa xác nhận."]];
+  var websitePolicies=[["Voucher tư vấn","8% · 3 ngày · một mã mỗi số điện thoại","faq","Không mặc định cộng dồn combo; xác nhận tổng giá và điều kiện tại checkout."],["Giao hàng","Miễn phí tiêu chuẩn trong nước","chinh-sach-giao-hang","24–48 giờ làm việc chuẩn bị hàng sẵn; vận chuyển 1–2 hoặc 3–5 ngày làm việc. Ahamove/đối tác; quốc tế qua Client Care, phí xác nhận riêng; được kiểm hàng trước ký nhận."],["Đổi trả","48 giờ TP.HCM · hoàn tiền 24 giờ có điều kiện","chinh-sach-doi-tra","Trả do chưa phù hợp chỉ TP.HCM, đủ điều kiện; báo trong 24 giờ đầu kể từ nhận, hoàn trong 24 giờ tính từ lúc thông báo nếu đủ điều kiện; 24–48 giờ hoàn sau kiểm tra. Made-to-Order/custom/khắc/chỉnh size riêng loại trừ lý do chưa phù hợp. Sai/thiếu/hư khi nhận toàn quốc báo 48 giờ, gửi lại 14 ngày."],["Bảo hành","24 tháng · lỗi vật liệu/kết cấu/chế tác","chinh-sach-bao-hanh","Kiểm tra 3 ngày làm việc, sửa 5–7 ngày sau xác nhận; vận chuyển hai chiều trong phạm vi miễn phí; kiểm tra/vệ sinh cơ bản miễn phí; mạ lại và dịch vụ khác báo phí."],["Thanh toán","Chuyển khoản doanh nghiệp, VNQR, MoMo/Ví Trả Sau","chinh-sach-thanh-toan","Cọc nếu đủ điều kiện; không mặc định COD/thẻ, không yêu cầu OTP. Hoàn đầy đủ cọc nếu COLORA không thực hiện được đơn."],["Khiếu nại","Xác nhận tiếp nhận trong 3 ngày làm việc","phan-anh-khieu-nai","TP.HCM trả hàng phản hồi 24 giờ; đơn/thanh toán 5 ngày làm việc, giao/thất lạc 7 ngày dự kiến, kiểm tra lỗi 3 ngày từ khi nhận sản phẩm."],["Điều khoản","VND đã gồm VAT; giá báo trước khi đặt","dieu-khoan-dich-vu","Giá và thông số sai rõ ràng cần thông báo trước xử lý; không hứa giá cũ hoặc phí chưa xác nhận."]];
+  var websiteIssues={"R03":"Website thiếu SKU biến thể đang chọn.","R04":"Website thiếu SKU và giá số.","R05":"Website thiếu SKU và giá số; xác minh CZ theo cấu hình.","R06":"Website thiếu SKU.","N01":"Website thiếu SKU; xác minh loại đá và mã.","N02":"Xác minh cấu hình đá trang trí và không có đá chủ.","N03":"Mã AQU không khớp mô tả Topaz/Amethyst.","N04":"Mã SONGAE không khớp mô tả Royal Blue.","B03":"Xác minh phạm vi đếm mặt vát và kích thước đá phụ.","B05":"Xác minh kích thước đá.","B06":"Xác minh hồ sơ xử lý Topaz.","C01":"Xác minh cấu hình SKU thành phần và giá checkout."};
   function websiteCatalogPanel(){
-    return '<article class="ops-panel" style="margin:20px 0"><p class="eyebrow">WEBSITE REFERENCE · 30/11/2026</p><h2>15 thiết kế và combo Đan &amp; Dương trên colora.vn</h2><p>Ảnh chụp thông tin công khai tại thời điểm đối chiếu, không phải tồn kho, giá báo tự động hay hồ sơ QC. Giá có thể khác nguồn được phân quyền. Kiểm tra đúng biến thể và checkout trước khi báo; nếu sai khác, chuyển người phụ trách, không tự chọn giá.</p><div class="resource-grid">'+websiteCatalog.map(function(a){return '<div class="resource-card"><p class="eyebrow">'+h(a[0])+' · '+h(a[3])+'</p><h3>'+h(a[1])+'</h3><p><strong>'+h(a[4])+'</strong> · Giá website lúc đối chiếu</p><p>'+h(a[5])+'</p><a href="https://colora.vn/products/'+h(a[2])+'" target="_blank" rel="noopener noreferrer">Mở trang sản phẩm ↗</a></div>';}).join("")+'</div></article>';
+    return '<article class="ops-panel" style="margin:20px 0"><p class="eyebrow">WEBSITE REFERENCE · 30/11/2026</p><h2>15 thiết kế và combo Đan &amp; Dương trên colora.vn</h2><p>Ảnh chụp thông tin công khai tại thời điểm đối chiếu, không phải tồn kho, giá báo tự động hay hồ sơ QC. Giá có thể khác nguồn được phân quyền; thiếu mã, giá liên hệ hoặc mâu thuẫn cấu hình phải chuyển người phụ trách. Không coi trùng mã là trùng hồ sơ. Kiểm tra đúng biến thể và checkout trước khi báo; nếu sai khác, chuyển người phụ trách, không tự chọn giá.</p><div class="resource-grid">'+websiteCatalog.map(function(a){return '<div class="resource-card"><p class="eyebrow">'+h(a[0])+' · '+h(a[3])+'</p><h3>'+h(a[1])+'</h3><p><strong>'+h(a[4])+'</strong> · Giá website lúc đối chiếu</p><p>'+h(a[5])+'</p>'+(websiteIssues[a[0]]?'<p class="notice"><strong>Chưa đủ căn cứ báo giá/kỹ thuật:</strong> '+h(websiteIssues[a[0]])+'</p>':'')+'<a href="https://colora.vn/products/'+h(a[2])+'" target="_blank" rel="noopener noreferrer">Mở trang sản phẩm ↗</a></div>';}).join("")+'</div></article>';
   }
   function websitePolicyPanel(){
     return '<article class="ops-panel" style="margin:20px 0"><p class="eyebrow">PUBLIC WEBSITE · 30/11/2026</p><h2>Chính sách và ưu đãi hiện công bố</h2><p>Chính sách chính thức hiển thị ngày cập nhật 24/11/2026; voucher đối chiếu 30/11/2026. Đây là bản tham chiếu công khai, không xác nhận phê duyệt QC nội bộ hoặc ngày hiệu lực khác ngày cập nhật. Kiểm tra chính sách áp dụng theo đơn và nguồn trực tiếp.</p><div class="resource-grid">'+websitePolicies.map(function(a){return '<div class="resource-card"><h3>'+h(a[0])+'</h3><p><strong>'+h(a[1])+'</strong></p><p>'+h(a[3])+'</p><a href="https://colora.vn/pages/'+h(a[2])+'" target="_blank" rel="noopener noreferrer">Mở chính sách ↗</a></div>';}).join("")+'</div></article>';
@@ -237,7 +283,7 @@
     return false;
   }
   function handleChange(e){
-    if(e.target.id==="product-source-tab"){if(sourceTabs.some(function(t){return t[0]===e.target.value;})){sourceState.active=e.target.value;sourceState.query="";sourceState.error="";renderSource();}return true;}
+    if(e.target.id==="product-source-tab"){if(sourceTabs.some(function(t){return t[0]===e.target.value;})){sourceState.generation++;sourceState.active=e.target.value;sourceState.query="";sourceState.error="";renderSource();}return true;}
     if(e.target.id==="product-source-file"){loadSourceFile(e.target.files&&e.target.files[0],sourceState.active);return true;}
     var a=e.target.closest("[data-ops-score]");
     if(a){state.ratings[a.dataset.opsScore]=Number(a.value)||0;state.scored=false;return true;}
@@ -262,5 +308,5 @@
     if(name==="review")return review();
     return null;
   }
-  window.COLORA_OPS={render:render,click:handleClick,change:handleChange,input:handleInput,score:score,approved:approved,approvedPolicy:approvedPolicy,parseProductCsv:parseProductCsv,sourceHeader:sourceHeader,comparePriceRows:comparePriceRows,publicCatalog:function(){return websiteCatalog.map(function(a){return a.slice();});}};
+  window.COLORA_OPS={render:render,click:handleClick,change:handleChange,input:handleInput,score:score,approved:approved,approvedPolicy:approvedPolicy,parseProductCsv:parseProductCsv,sourceHeader:sourceHeader,comparePriceRows:comparePriceRows,publicCatalog:function(){return websiteCatalog.map(function(a){return a.slice();});},parseVnd:parseVnd,auditComboRows:auditComboRows};
 })();

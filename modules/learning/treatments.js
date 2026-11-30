@@ -23,7 +23,7 @@ function treatmentGuide(){
     +'<div class="treat-stone-grid">'+gemCards+'</div>'
     +'<div class="treat-section-head"><span class="eyebrow">04 / TƯ VẤN TÌNH HUỐNG</span><h2 class="h2">Khách hỏi, nhân viên trả lời</h2><p>Thử tự trả lời trước khi mở hướng dẫn. Chỉ áp dụng lời tư vấn theo thông tin đã duyệt của từng SKU.</p></div>'
     +'<div class="treat-case-list">'+cases+'</div>'
-    +'<section class="treat-panel treat-quiz-cta"><div><span class="eyebrow">05 / SELF CHECK</span><h2 class="h2">12 câu kiểm tra kiến thức</h2><p>Tự luyện có phản hồi ngay, không tính vào bài thi V10.2 hoặc chứng nhận nhân sự.</p></div><button class="btn" id="treatment-start">Luyện 12 câu →</button></section>'
+    +'<section class="treat-panel treat-quiz-cta"><div><span class="eyebrow">05 / SELF CHECK</span><h2 class="h2">12 câu kiểm tra kiến thức</h2><p>Tự luyện có phản hồi ngay, không tính vào bài thi V10.3 hoặc chứng nhận nhân sự.</p></div><button class="btn" id="treatment-start">Luyện 12 câu →</button></section>'
     +'<details class="treat-references"><summary>Nguồn chuyên môn và chính sách COLORA</summary><p>'+esc(d.scope)+'. Thông tin ngành dựa trên GIA, chuẩn công bố tham khảo CIBJO; tình trạng SKU của COLORA phải được xác minh riêng.</p><ol>'+cites+'</ol></details>'
     +'<div class="actions"><button class="btn secondary" id="treatment-back">Quay lại 9 dòng đá</button></div>');
   document.querySelectorAll('[data-treat-filter]').forEach(b=>b.onclick=()=>{
