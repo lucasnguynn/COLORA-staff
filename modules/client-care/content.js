@@ -223,7 +223,7 @@ window.COLORA_DATA = {
         },
         {
           "h": "Đổi trả và hoàn tiền",
-          "p": "TP.HCM: trả vì thiết kế chưa phù hợp trong 48 giờ, nguyên trạng đủ hộp, phụ kiện, giấy xác thực; báo trong 24 giờ đầu hoàn trong 24 giờ tiếp theo nếu đủ điều kiện. Không áp dụng trả vì chưa phù hợp cho Made-to-Order, custom, khắc hoặc chỉnh size riêng. Sai/thiếu/hư khi nhận toàn quốc: báo 48 giờ, gửi lại trong 14 ngày; lỗi của COLORA chịu phí vận chuyển."
+          "p": "TP.HCM: trả vì thiết kế chưa phù hợp trong 48 giờ, nguyên trạng đủ hộp, phụ kiện, giấy xác thực; báo trong 24 giờ đầu kể từ nhận, hoàn trong 24 giờ tính từ lúc thông báo nếu đủ điều kiện; tiền thực tế ghi có tùy ngân hàng hoặc ví. Không áp dụng trả vì chưa phù hợp cho Made-to-Order, custom, khắc hoặc chỉnh size riêng. Sai/thiếu/hư khi nhận toàn quốc: báo 48 giờ, gửi lại trong 14 ngày; lỗi của COLORA chịu phí vận chuyển."
         },
         {
           "h": "Giao hàng và thanh toán",
@@ -232,6 +232,10 @@ window.COLORA_DATA = {
         {
           "h": "Voucher, combo và giá",
           "p": "Voucher tư vấn 8% dành riêng, hiệu lực 3 ngày, mỗi số điện thoại một mã. Không mặc định cộng dồn combo, không tự gia hạn, không lấy giá bình quân thay giá đúng SKU. Đối chiếu giá, mã SKU, điều kiện ưu đãi tại checkout và nguồn giá được phân quyền; báo quản lý nếu hai nguồn khác nhau."
+        },
+        {
+          "h": "Chọn size và điều chỉnh kích thước",
+          "p": "Nhẫn: đo đường kính lòng trong của nhẫn vừa đúng ngón hoặc chu vi ngón, đo 2-3 lần ở nhiệt độ bình thường; nếu khớp lớn đo cả gốc và khớp. Vòng tay: ghi chu vi thực tế, không cộng dư nếu PDP yêu cầu số đo thực tế; vòng cứng kín đo phần rộng nhất bàn tay, cuff không tự bẻ. Dây chuyền: mô phỏng chiều dài bằng dây mềm. Ưu tiên bảng size đúng mẫu. Resize phải xác nhận khả năng, thời gian và phí; không hứa miễn phí. Nguồn https://colora.vn/pages/size-resizing."
         }
       ],
       "checks": [
@@ -645,6 +649,78 @@ window.COLORA_DATA = {
       "intent": "Tóm tắt minh bạch và xác nhận khách đã nhận",
       "reply": "Mình cập nhật để bạn yên tâm: món trang sức của bạn đã hoàn tất phần kiểm tra và xử lý theo phương án hai bên đã thống nhất. Mình gửi bạn các hạng mục đã thực hiện cùng thông tin nhận lại sản phẩm nhé. Nếu sau đó còn điều gì cần hỗ trợ, bạn cứ nhắn mình.",
       "check": "Chỉ gửi sau khi QC xác nhận và phương án thực tế hoàn tất."
+    },
+    {
+      "id": "s19",
+      "type": "Tư vấn",
+      "title": "Khách hỏi mã tư vấn 8%",
+      "intent": "Giải thích giá trị và điều kiện, không tạo kỳ vọng cộng dồn.",
+      "reply": "COLORA có ưu đãi 8% dành cho khách liên hệ tư vấn trực tiếp. Mã được cấp riêng theo số điện thoại và có hiệu lực 3 ngày. Mình sẽ kiểm tra thiết kế, biến thể và điều kiện áp dụng để xác nhận tổng thanh toán trước khi bạn đặt hàng nhé.",
+      "check": "Một mã mỗi số điện thoại; không tự gia hạn, không mặc định cộng dồn."
+    },
+    {
+      "id": "s20",
+      "type": "Tư vấn",
+      "title": "Khách hỏi combo và voucher có cộng dồn không",
+      "intent": "Kiểm tra giá theo từng cấu hình.",
+      "reply": "Mình sẽ kiểm tra đúng các thiết kế và loại đá bạn chọn trong combo, sau đó xác nhận mức giá và khả năng dùng voucher ở bước thanh toán. Bạn sẽ biết tổng số tiền trước khi quyết định.",
+      "check": "Không dùng giá từ hoặc giá bình quân; không áp dụng định mức nội bộ như ưu đãi công bố."
+    },
+    {
+      "id": "s21",
+      "type": "Tư vấn",
+      "title": "Giá website khác bảng sản phẩm",
+      "intent": "Dừng báo giá khi chưa xác định nguồn và SKU.",
+      "reply": "Mình thấy thông tin giá của mẫu này cần được đối chiếu thêm. Mình sẽ xác nhận đúng biến thể, mức giá và điều kiện ưu đãi hiện hành rồi phản hồi bạn, để bạn có đủ thông tin trước khi đặt hàng.",
+      "check": "Không tự chọn giá thấp hơn/cao hơn; chuyển người có thẩm quyền, không hứa kết quả."
+    },
+    {
+      "id": "s22",
+      "type": "Giao hàng",
+      "title": "Khách cần nhận gấp để tặng quà",
+      "intent": "Phân biệt chuẩn bị, vận chuyển và ngày hẹn.",
+      "reply": "Bạn cần nhận món quà vào ngày nào? Với hàng có sẵn, COLORA dự kiến chuẩn bị trong 24 - 48 giờ làm việc, sau đó thời gian vận chuyển tùy khu vực. Mình sẽ kiểm tra khả năng giao nhanh hoặc hẹn giờ và báo phí nếu có trước khi bạn xác nhận đơn.",
+      "check": "Không hứa ngày giao khi chưa xác nhận hàng sẵn và đối tác."
+    },
+    {
+      "id": "s23",
+      "type": "Đổi trả",
+      "title": "Khách TP.HCM muốn trả vì thiết kế chưa phù hợp",
+      "intent": "Xác định thời điểm thông báo và điều kiện.",
+      "reply": "Mình sẽ kiểm tra thời điểm bạn nhận hàng và tình trạng sản phẩm. Tại TP.HCM, yêu cầu trả vì thiết kế chưa phù hợp được tiếp nhận trong 48 giờ nếu đủ điều kiện. Nếu bạn báo trong 24 giờ đầu kể từ khi nhận, COLORA hoàn tiền trong 24 giờ tính từ lúc thông báo sau khi xác định đủ điều kiện. Mình sẽ hướng dẫn bạn chuẩn bị sản phẩm, hộp, phụ kiện và giấy xác thực để kiểm tra.",
+      "check": "Không áp dụng quyền trả vì chưa phù hợp cho Made-to-Order/custom/khắc/chỉnh size riêng; không loại trừ quyền lỗi sản phẩm. Tiền ghi có tùy ngân hàng."
+    },
+    {
+      "id": "s24",
+      "type": "Tư vấn",
+      "title": "Khách muốn đặt cọc thiết kế riêng",
+      "intent": "Xác nhận trước khi nhận cọc.",
+      "reply": "Mình sẽ kiểm tra khả năng thực hiện, thông số, thời gian, mức giá và điều kiện đặt cọc của thiết kế bạn mong muốn. Nếu đơn đủ điều kiện, COLORA sẽ xác nhận số tiền cọc, số tiền còn lại và thời điểm thanh toán trước khi bạn quyết định.",
+      "check": "Không tự quy định tỷ lệ cọc hoặc hứa hoàn cọc mọi trường hợp; COLORA hoàn đầy đủ nếu COLORA không thực hiện được đơn."
+    },
+    {
+      "id": "s25",
+      "type": "Đá quý",
+      "title": "Khách hỏi Swiss Blue Topaz đã xử lý chưa",
+      "intent": "Phân biệt chính sách thương hiệu và hồ sơ viên đá.",
+      "reply": "Topaz tự nhiên có thể được xử lý theo những phương pháp thông dụng được thừa nhận trong ngành, chẳng hạn chiếu xạ kết hợp nhiệt đối với Topaz xanh. COLORA cần đối chiếu hồ sơ của viên đá cụ thể để xác nhận phương pháp xử lý; tên Swiss Blue không đủ để kết luận.",
+      "check": "Ngoại lệ Topaz không áp dụng cho các đá khác; không nói untreated khi thiếu hồ sơ."
+    },
+    {
+      "id": "s26",
+      "type": "Tư vấn",
+      "title": "Khách không chắc kích thước nhẫn hoặc vòng tay",
+      "intent": "Tư vấn số đo theo cấu trúc sản phẩm.",
+      "reply": "Nếu là nhẫn, bạn có thể đo đường kính lòng trong của chiếc nhẫn đang vừa đúng ngón dự định đeo. Nếu là vòng tay, bạn gửi chu vi cổ tay thực tế, chưa cộng thêm khoảng dư. Mình sẽ đối chiếu bảng size của đúng thiết kế và kiểm tra thêm nếu bạn nằm giữa hai size.",
+      "check": "Không tự quy đổi size hãng khác, không hứa resize miễn phí; vòng cứng kín cần đo phần rộng nhất bàn tay."
+    },
+    {
+      "id": "s27",
+      "type": "Bảo hành",
+      "title": "Khách hỏi bạc xỉn màu có được bảo hành miễn phí?",
+      "intent": "Phân biệt lỗi sản xuất và hao mòn.",
+      "reply": "COLORA bảo hành 24 tháng kể từ ngày nhận đối với lỗi vật liệu, kết cấu hoặc chế tác được xác định sau kiểm tra. Bạc xỉn tự nhiên hoặc lớp phủ thay đổi trong quá trình sử dụng không mặc định là lỗi bảo hành. COLORA hỗ trợ kiểm tra và vệ sinh cơ bản miễn phí; nếu cần mạ lại hay sửa chữa, mình sẽ báo phương án và chi phí trước.",
+      "check": "Không kết luận nguyên nhân khi chưa kiểm tra; vận chuyển hai chiều miễn phí trong phạm vi bảo hành."
     }
   ],
   "questions": [
