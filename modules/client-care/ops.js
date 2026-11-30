@@ -28,7 +28,7 @@
   }
 
   // Read-only session viewer: no real product data is bundled, sent or persisted.
-  var sourceTabs=[["retail","Giá sản phẩm (lẻ)"],["story","Tên sản phẩm + ý nghĩa"],["combo","Giá sản phẩm (combo)"],["discount","Giá sản phẩm (định mức giảm giá)"]];
+  var sourceTabs=[["retail","Giá sản phẩm (lẻ)"],["story","Tên sản phẩm + ý nghĩa"],["combo","Giá sản phẩm (combo)"],["discount","Giá sản phẩm (định mức giảm giá)"],["haravan","Haravan Admin - SKU và giá bán"]];
   var sourceState={active:"retail",files:Object.create(null),query:"",error:"",generation:0};
   function parseProductCsv(text){
     text=String(text||"").replace(/^\uFEFF/,"");
@@ -56,6 +56,7 @@
   }
   function normalized(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();}
   function sourceHeader(rows,type){
+    if(type==="haravan")return 0;
     var expected={retail:["mã","tên","sku con (mã mới)","giá áp dụng"],story:["mã thiết kế","chốt","cảm hứng thiết kế"],combo:["mã","tên","giá áp dụng (lẻ)"],discount:["mã","tên","voucher 8%"]}[type];
     return rows.findIndex(function(r){var fields=r.map(function(v){return v.trim().toLowerCase();});return expected.every(function(v){return fields.indexOf(v)>=0;});});
   }
@@ -69,7 +70,7 @@
     var letters=function(i){var s="";for(i++;i>0;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s;};
     // Mixed-layout combo/discount sheets contain multiple header rows.
     // Preserve those rows and use column letters to avoid misleading labels.
-    var uniform=sourceState.active==="retail"||sourceState.active==="story";
+    var uniform=sourceState.active==="retail"||sourceState.active==="story"||sourceState.active==="haravan";
     return '<p class="source-line">'+h(item.name)+' · Nạp lúc '+h(item.loadedAt?new Date(item.loadedAt).toLocaleString('vi-VN'):'không xác định')+' · '+data.length+' / '+nonempty.length+' dòng dữ liệu không rỗng · Chưa xác minh QC</p>'+
       '<div style="overflow-x:auto;max-width:100%" tabindex="0" role="region" aria-label="Bảng sản phẩm có thể cuộn ngang"><table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th scope="col" style="padding:10px;text-align:left">Dòng</th>'+
       Array.from({length:width},function(_,i){return '<th scope="col" style="padding:10px;text-align:left;min-width:105px;border-bottom:1px solid #ccc">'+h(uniform&&header[i]?header[i]:letters(i))+'</th>';}).join("")+'</tr></thead><tbody>'+
@@ -158,14 +159,52 @@
     return '<p class="source-line">'+data.length+' cấu hình · '+(data.length-bad)+' không phát hiện lệch số học · '+bad+' cần kiểm tra</p><p class="care-note">Chỉ so số học theo hai CSV đã nạp. Chưa xác nhận điều kiện voucher, mức giảm được duyệt, tồn kho, thành phần kỹ thuật hoặc giá checkout.</p><div style="overflow-x:auto" role="region" aria-label="Đối chiếu cấu hình combo" tabindex="0"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th scope="col">SKU combo</th><th scope="col">Tổng lẻ tính lại</th><th scope="col">Tổng lẻ ghi nhận</th><th scope="col">Giá combo</th><th scope="col">Tiết kiệm</th><th scope="col">Kết quả</th></tr></thead><tbody>'+data.map(function(a){return '<tr>'+[a.sku,fmt(a.sum),fmt(a.stated),fmt(a.price),fmt(a.savings),a.flags.length?a.flags.join("; "):"Khớp số học"].map(function(v){return '<td style="padding:8px;border-bottom:1px solid #ddd">'+h(v)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';
   }
 
+
+  // Haravan admin export: retain only SKU and selling price. No API or store mutation.
+  function projectHaravan(rows){
+    var idx=-1,sku=-1,price=-1;
+    for(var i=0;i<rows.length;i++){
+      var h=rows[i].map(function(v){return normalized(v).trim();});
+      var a=h.indexOf("sku"),b=h.indexOf("gia ban");
+      if(a<0||b<0){a=h.indexOf("ma phien ban san pham");b=h.indexOf("gia");}
+      if(a>=0&&b>=0){idx=i;sku=a;price=b;break;}
+    }
+    if(idx<0)throw Error("Cần CSV Haravan có cột SKU + Giá bán hoặc Mã phiên bản sản phẩm + Giá; không dùng giá vốn hoặc giá so sánh.");
+    var out=[["SKU","Giá bán"]];
+    rows.slice(idx+1).forEach(function(r){if(r[sku]||r[price])out.push([String(r[sku]||"").trim(),String(r[price]||"").trim()]);});
+    if(out.length===1)throw Error("CSV Haravan không có dòng giá.");
+    return out;
+  }
+  function reconcileHaravan(retailRows,comboRows,adminRows){
+    var retail=sheetSection(retailRows,["sku con (mã mới)","giá áp dụng"]),combo=sheetSection(comboRows,["sku combo con","giá combo thương mại"]);
+    if(!retail||!combo)return null;
+    var r=readSkuGroups(retail,"sku con (mã mới)","giá áp dụng"),c=readSkuGroups(combo,"sku combo con","giá combo thương mại"),a=Object.create(null);
+    var unkeyed=0;
+    projectHaravan(adminRows).slice(1).forEach(function(row){var id=row[0].trim().toUpperCase();if(!id){unkeyed++;return;}if(!a[id])a[id]=[];a[id].push(parseVnd(row[1]));});
+    var ids=Array.from(new Set(Object.keys(r).concat(Object.keys(c),Object.keys(a))));
+    return {unkeyed:unkeyed,rows:ids.map(function(id){
+      var target=(r[id]||[]).concat(c[id]||[]),live=a[id]||[],sp=target.length===1?target[0].price:null,hp=live.length===1?live[0]:null;
+      var status=target.length>1?"Mã trùng nguồn nội bộ":live.length>1?"Mã trùng Haravan":!target.length?"Ngoài danh mục nguồn":!live.length?"Chưa có trong file Haravan":sp===null||hp===null?"Giá không hợp lệ":sp===hp?"Khớp số học":"Chênh giá - chờ duyệt";
+      var issue=websiteIssues[id.split("-")[0]]||"";
+      return {sku:id,source:sp,admin:hp,delta:sp!==null&&hp!==null?hp-sp:null,status:status,issue:issue};
+    })};
+  }
+  function haravanPanel(){
+    if(!sourceState.files.retail||!sourceState.files.combo||!sourceState.files.haravan)return '<p class="care-note">Nạp đủ CSV giá lẻ, combo và Haravan (chỉ SKU + giá bán). Đối chiếu file xuất tại Admin, không phải giá checkout trực tiếp.</p>';
+    var x=reconcileHaravan(sourceState.files.retail.rows,sourceState.files.combo.rows,sourceState.files.haravan.rows);
+    if(!x)return '<p class="notice">Thiếu header chi tiết của bảng nội bộ.</p>';
+    var fmt=function(v){return v===null?"—":v.toLocaleString("vi-VN")+" ₫";};
+    return '<p class="source-line">'+x.rows.length+' mã hợp nhất · '+x.rows.filter(function(r){return r.status==="Khớp số học";}).length+' khớp số học · '+x.rows.filter(function(r){return r.status==="Chênh giá - chờ duyệt";}).length+' chênh giá · '+x.unkeyed+' dòng Haravan thiếu SKU</p><p class="care-note">Không tự ghi đè Haravan. Xác nhận đúng biến thể, nguồn giá được duyệt, ưu đãi và quyền hạn. Không coi khớp số học là QC. Giá vốn, tồn kho và các cột khác không được giữ trong bộ nhớ bảng.</p><div style="overflow-x:auto" role="region" aria-label="Đối chiếu giá Haravan" tabindex="0"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th scope="col">SKU</th><th scope="col">Nguồn nội bộ</th><th scope="col">Haravan</th><th scope="col">Chênh Haravan - nguồn</th><th scope="col">Kết quả</th></tr></thead><tbody>'+x.rows.map(function(r){return '<tr>'+[r.sku,fmt(r.source),fmt(r.admin),fmt(r.delta),r.status+(r.issue?" · "+r.issue:"")].map(function(v){return '<td style="padding:8px;border-bottom:1px solid #ddd">'+h(v)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';
+  }
+
   function sourcePanel(){
-    return '<article class="ops-panel" style="margin:20px 0"><p class="eyebrow">PRODUCT SOURCE · STAFF REFERENCE</p><h2>Tra cứu dữ liệu sản phẩm từ Google Sheets</h2><p>Chọn đúng một trong bốn tab của bảng COLORA SẢN PHẨM. Trong Google Sheets, chọn Tệp → Tải xuống → Giá trị được phân tách bằng dấu phẩy (.csv, trang tính hiện tại). Nạp bản mới nhất để đối chiếu tên, SKU, đá, finish, kỹ thuật, giá lẻ, combo và định mức.</p>'+
+    return '<article class="ops-panel" style="margin:20px 0"><p class="eyebrow">PRODUCT SOURCE · STAFF REFERENCE</p><h2>Tra cứu dữ liệu sản phẩm từ Google Sheets</h2><p>Chọn một trong bốn tab của bảng COLORA SẢN PHẨM hoặc file giá xuất từ Haravan Admin. Với Haravan, ưu tiên file đã bỏ giá vốn, tồn kho và thông tin không cần thiết; chỉ giữ SKU và giá bán. Trong Google Sheets, chọn Tệp → Tải xuống → Giá trị được phân tách bằng dấu phẩy (.csv, trang tính hiện tại). Nạp bản mới nhất để đối chiếu tên, SKU, đá, finish, kỹ thuật, giá lẻ, combo và định mức.</p>'+
       notice('<strong>Chỉ dùng để đối chiếu nội bộ.</strong> Không phải bản công bố được Product/QC phê duyệt. Không nhập dữ liệu khách, BOM, giá vốn hoặc hồ sơ mật. Tệp được đọc trong trình duyệt, không gửi đi hoặc lưu vào bộ nhớ bền vững. Không tự động đồng bộ; tải CSV mới khi nguồn thay đổi. Ảnh nhúng và công thức không được CSV giữ lại.')+
       '<label for="product-source-tab">Bảng cần tra cứu</label><select id="product-source-tab" style="display:block;width:100%;margin:8px 0">'+sourceTabs.map(function(t){return '<option value="'+t[0]+'"'+(sourceState.active===t[0]?" selected":"")+'>'+h(t[1])+(sourceState.files[t[0]]?" · Đã nạp":"")+'</option>';}).join("")+'</select>'+
       '<label for="product-source-file">Nạp CSV hoặc TSV</label><input id="product-source-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" style="display:block;max-width:100%;margin:8px 0">'+
       '<div class="progress-actions"><button type="button" class="btn btn-ghost" data-product-source-clear="1">Xóa dữ liệu phiên này</button></div>'+
       '<p id="product-source-error" role="alert">'+h(sourceState.error)+'</p><label for="product-source-search">Tìm tên, mã SKU, đá hoặc giá</label><input id="product-source-search" type="search" class="roleplay-textarea" style="min-height:0" value="'+h(sourceState.query)+'" placeholder="Tìm kiếm trong tab đã nạp">'+
-      '<div id="product-source-results" aria-live="polite">'+sourceResults()+'</div><h3 style="margin-top:24px">Đối chiếu giá theo đúng SKU</h3>'+priceAuditPanel()+'<h3 style="margin-top:24px">Kiểm tra tổng giá lẻ của combo</h3>'+comboIntegrityPanel()+'</article>';
+      '<div id="product-source-results" aria-live="polite">'+sourceResults()+'</div><h3 style="margin-top:24px">Đối chiếu giá theo đúng SKU</h3>'+priceAuditPanel()+'<h3 style="margin-top:24px">Kiểm tra tổng giá lẻ của combo</h3>'+comboIntegrityPanel()+'<h3 style="margin-top:24px">Đối chiếu Haravan Admin với nguồn giá</h3>'+haravanPanel()+'</article>';
   }
   function renderSource(){var main=document.getElementById("main-content");if(main&&document.getElementById("product-source-results"))main.innerHTML=catalog();}
   function loadSourceFile(file,type){
@@ -176,7 +215,7 @@
     if(file.size>2000000){sourceState.error="Tệp vượt giới hạn 2 MB.";renderSource();return;}
     file.text().then(function(content){
       if(generation!==sourceState.generation)return;
-      var rows=parseProductCsv(content),idx=sourceHeader(rows,type);
+      var rows=parseProductCsv(content);if(type==="haravan")rows=projectHaravan(rows);var idx=sourceHeader(rows,type);
       if(idx<0)throw Error("Tiêu đề không khớp tab đã chọn. Kiểm tra đúng CSV xuất từ bảng sản phẩm.");
       sourceState.files[type]={name:file.name,rows:rows,header:idx,loadedAt:new Date().toISOString()};sourceState.query="";renderSource();
     }).catch(function(err){if(generation!==sourceState.generation)return;sourceState.error=String(err.message||"Không đọc được CSV.");renderSource();});
@@ -308,5 +347,5 @@
     if(name==="review")return review();
     return null;
   }
-  window.COLORA_OPS={render:render,click:handleClick,change:handleChange,input:handleInput,score:score,approved:approved,approvedPolicy:approvedPolicy,parseProductCsv:parseProductCsv,sourceHeader:sourceHeader,comparePriceRows:comparePriceRows,publicCatalog:function(){return websiteCatalog.map(function(a){return a.slice();});},parseVnd:parseVnd,auditComboRows:auditComboRows};
+  window.COLORA_OPS={render:render,click:handleClick,change:handleChange,input:handleInput,score:score,approved:approved,approvedPolicy:approvedPolicy,parseProductCsv:parseProductCsv,sourceHeader:sourceHeader,comparePriceRows:comparePriceRows,publicCatalog:function(){return websiteCatalog.map(function(a){return a.slice();});},parseVnd:parseVnd,auditComboRows:auditComboRows,projectHaravan:projectHaravan,reconcileHaravan:reconcileHaravan};
 })();
