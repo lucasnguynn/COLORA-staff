@@ -335,7 +335,7 @@ window.COLORA_LIBRARY = Object.freeze([
       "title": "Đá và chứng nhận",
       "points": [
         "Đá chủ tự nhiên ở thiết kế có đá chủ; đá trang trí CZ/moissanite không phải kim cương, không mặc định là đá tự nhiên. Tuyển đá thô theo vùng màu, độ trong, độ lành và hình khối, cắt riêng theo thiết kế.",
-        "Ruby/sapphire: không xử lý hoặc nhiệt theo danh mục. Topaz xanh có thể chiếu xạ và/hoặc nhiệt nhưng không suy ra phương pháp cụ thể; cần xác minh sự phù hợp tiêu chuẩn trước bán. Không mặc định COLORA chấp nhận các xử lý khác. Dấu '-' không đồng nghĩa untreated.",
+        "Ruby/sapphire: không xử lý hoặc nhiệt theo danh mục. Riêng topaz tự nhiên, COLORA chấp nhận xử lý thông dụng được thừa nhận, ví dụ chiếu xạ kết hợp nhiệt cho topaz xanh theo hồ sơ từng viên; không suy phương pháp từ tên màu. Không chấp nhận nhuộm/phủ màu hoặc mở rộng ngoại lệ sang đá khác. FAQ hiện chưa đồng bộ ngoại lệ này; đối chiếu trang Chất liệu & Tiêu chuẩn trước tư vấn. Dấu '-' không đồng nghĩa untreated.",
         "Cấp tuyển chọn Selected, Elevated, Exceptional; không tự suy cấp từ tên khoáng vật hay treatment. Certificate of Authenticity do COLORA phát hành, gồm thông tin sản phẩm, mã/loại đá, xử lý, bạc và finish; không phải chứng thư phòng lab."
       ]
     },

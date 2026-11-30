@@ -52,7 +52,12 @@ for(const m of treatment.methods){
  assert(m.title&&m.what&&m.price&&m.effect&&m.memory&&m.source.startsWith('https://www.gia.edu/'),'Incomplete method '+m.id);
  assert(['not-allowed','allowed-conditional'].includes(m.status),'Unknown COLORA policy for '+m.id);
 }
-assert.deepEqual(treatment.methods.filter(m=>m.status==='allowed-conditional').map(m=>m.id),['heat'],'Only heat can be accepted conditionally');
+assert.deepEqual(treatment.methods.filter(m=>m.status==='allowed-conditional').map(m=>m.id),['heat','irradiation'],'Heat and topaz-only irradiation can be accepted conditionally');
+assert.match(treatment.methods.find(m=>m.id==='irradiation').memory,/topaz tự nhiên/);
+assert.match(treatment.stoneProfiles.find(g=>g.id==='topaz').colora,/chiếu xạ kết hợp nhiệt/);
+assert.match(treatment.policy.allowed,/topaz tự nhiên/);
+assert.match(treatment.policy.notAllowed,/Ngoại lệ topaz không áp dụng cho các đá khác/);
+assert.equal(treatment.quiz.find(q=>q.id==='TR-05').correct,1);
 for(const q of treatment.quiz)assert(q.q.length>25&&q.options.length===4&&new Set(q.options).size===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&q.why.length>15);
 assert(treatment.policy.allowed.includes('sapphire')&&treatment.policy.allowed.includes('ruby'));
 assert(!/(\u2013|\u2014)/.test(JSON.stringify(treatment)),'Avoid long dash punctuation in COLORA treatment material');
