@@ -54,3 +54,12 @@ assert.deepEqual(JSON.parse(JSON.stringify(O.parseProductCsv('A\tB\n1\t2'))),[["
 assert.throws(()=>O.parseProductCsv('A,B\n"not closed'),/ngoặc kép/);
 assert.throws(()=>O.parseProductCsv(' \n'),/không có dữ liệu/);
 console.log("PASS product source viewer: CSV/TSV, multiline fields, source headers and invalid files");
+
+assert.match(O.render("catalog"),/15 thiết kế và combo/);
+assert.match(O.render("catalog"),/N03-AQU-SKY/);
+assert.match(O.render("catalog"),/Giá website lúc đối chiếu/);
+assert.match(O.render("release"),/8% · 3 ngày/);
+assert.match(O.render("release"),/chinh-sach-giao-hang/);
+assert.match(O.render("release"),/24 tháng/);
+assert.doesNotMatch(O.render("release"),/Coming Soon/);
+console.log("PASS: public commercial snapshot distinct from QC-approved registry");
