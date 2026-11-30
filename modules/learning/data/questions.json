@@ -800,14 +800,14 @@
     "q": "Khoảng giá dự kiến mới nhất của COLORA là bao nhiêu, và cần hiểu thế nào?",
     "a": [
       "Dải giá phổ biến trên thị trường demi-fine được COLORA dùng làm chuẩn đầu vào",
-      "Dải kế hoạch 2,3-8 triệu, không phải giá niêm yết mọi SKU.",
+      "Khung giá kế hoạch không phải giá niêm yết mọi SKU.",
       "Ngưỡng chi tiêu tối thiểu đã được xác nhận của khách hàng mục tiêu",
       "Kết quả khảo sát khách xác nhận mức sẵn lòng chi bình quân của nhóm tuổi chính"
     ],
     "key": [
       1
     ],
-    "why": "Định hướng giá được người sáng lập cập nhật thành 2,3-8 triệu đồng mỗi sản phẩm. Đây là vùng giá kế hoạch, còn giá bán chính thức xác định theo từng SKU.",
+    "why": "Khung kế hoạch không phải giá bán; giá chính thức xác định theo SKU và checkout hiện hành.",
     "apply": "Khi viết nội dung về giá, luôn đối chiếu giá SKU đang bán; đừng dùng dải dự kiến thay giá niêm yết.",
     "source": "PRICE",
     "status": "ĐÃ CẬP NHẬT NỘI BỘ",
@@ -1349,7 +1349,7 @@
     "chapter": "07",
     "q": "COLORA SILVER được COLORA xác định là gì?",
     "a": [
-      "Bạc tái chế GENIA276 Ag 930‰ với công nghệ mạ phủ độc quyền.",
+      "Tiêu chuẩn COLORA SILVER ưu tiên GENIA276, có thể dùng sterling 925 khác; finish theo SKU.",
       "Một tên khác của bạc 925 thông thường, không có khác biệt ở vật liệu hoặc lớp phủ",
       "Tên một chứng nhận RJC được cấp trực tiếp cho toàn bộ trang sức COLORA",
       "Tên gọi cho mọi loại đá màu tự nhiên mà COLORA lựa chọn để chế tác"
@@ -1357,7 +1357,7 @@
     "key": [
       0
     ],
-    "why": "COLORA SILVER là tên hệ kim loại/hoàn thiện được thương hiệu xác lập: nền bạc tái chế GENIA276 Ag 930‰ và công nghệ mạ phủ độc quyền. Không đồng nhất thương hiệu kim loại với tên nhà cung cấp hoặc giấy chứng nhận. Trong tài liệu chốt vật liệu ngày 19/09/2026, toàn bộ sản phẩm thuộc launch range dùng GENIA276 Ag 930‰; thông số hoàn thiện và QC từng mẫu vẫn phải đối chiếu.",
+    "why": "COLORA SILVER là tiêu chuẩn nội bộ, GENIA276 là nền chủ đạo và sterling 925 khác có thể được dùng. Hồ sơ SKU xác định hợp kim và finish, không đồng nhất với giấy chứng nhận.",
     "apply": "Giới thiệu đúng cấu trúc COLORA SILVER; mọi claim về tuổi thọ lớp phủ và thông số SKU phải đối chiếu hồ sơ kỹ thuật.",
     "source": "MATERIAL",
     "status": "ĐÃ CHỐT NỘI BỘ",
@@ -1372,7 +1372,7 @@
     "q": "Trong COLORA SILVER, công nghệ mạ phủ độc quyền khác vật liệu GENIA276 Ag 930‰ ở điểm nào?",
     "a": [
       "Lớp phủ quyết định hàm lượng bạc tinh khiết của hợp kim nền",
-      "GENIA276 Ag 930‰ là nền; mạ phủ độc quyền là công nghệ bề mặt.",
+      "GENIA276 là một hợp kim nền; mạ phủ là công nghệ bề mặt.",
       "GENIA276 là tên lớp phủ; Ag 930‰ chỉ màu hoàn thiện bên ngoài",
       "Lớp phủ độc quyền thay thế nhu cầu hướng dẫn chăm sóc và kiểm tra hao mòn"
     ],
@@ -1391,7 +1391,7 @@
     "pillar": "SẢN PHẨM",
     "topic": "Product Technical",
     "chapter": "07",
-    "q": "COLORA nói bạc tái chế GENIA276 Ag 930‰ có chứng nhận RJC. Nhân viên cần hiểu phạm vi tuyên bố thế nào?",
+    "q": "Khi đề cập chứng từ nguồn bạc tái chế và RJC, nhân viên cần hiểu phạm vi tuyên bố thế nào?",
     "a": [
       "RJC CoC của nguồn bạc đủ chứng minh cả đá và bao bì đạt chuẩn tái chế",
       "RJC là tên của quy chuẩn hàm lượng bạc Ag 930‰",
@@ -1402,7 +1402,7 @@
       2
     ],
     "why": "RJC Chain-of-Custody xác minh truy xuất và nguồn cung kim loại quý theo phạm vi chứng nhận; nội dung tái chế cần chứng từ tương ứng. Không đánh đồng chứng nhận của nhà cung cấp/nguyên liệu với chứng nhận toàn bộ sản phẩm COLORA.",
-    "apply": "Khi truyền thông, nói bạc tái chế GENIA276 Ag 930‰ với chứng nhận RJC thuộc nguồn nguyên liệu theo hồ sơ; xác minh chứng từ trước khi công bố chi tiết.",
+    "apply": "Khi truyền thông, xác minh chứng từ và phạm vi nguồn bạc tái chế; không tự gắn RJC cho thành phẩm.",
     "source": "MATERIAL",
     "status": "ĐÃ XÁC NHẬN NỘI BỘ / KIỂM CHỨNG TỪ RJC",
     "stage": 1
@@ -2051,7 +2051,7 @@
     "pillar": "KHÁCH HÀNG",
     "topic": "Income, ngân sách & giá trị",
     "chapter": "10",
-    "q": "Trong nghiên cứu khách hàng COLORA, dải giá dự kiến 2,3-8 triệu đồng/món được dùng như thế nào?",
+    "q": "Trong nghiên cứu khách hàng COLORA, khung giá kế hoạch được dùng như thế nào?",
     "a": [
       "Như dải thu nhập cá nhân mà COLORA đặt làm tiêu chí tuyển khách mục tiêu",
       "Như mức chi tiêu trung bình đã ghi nhận qua khách mua thực tế",
@@ -2061,7 +2061,7 @@
     "key": [
       3
     ],
-    "why": "Khung giá dự kiến 2,3-8 triệu đồng dùng để xây giả thuyết phân khúc, không thay dữ liệu thu nhập, willingness to pay hoặc giá của từng SKU.",
+    "why": "Khung giá kế hoạch dùng để xây giả thuyết phân khúc, không thay dữ liệu thu nhập, willingness to pay hoặc giá của từng SKU.",
     "apply": "Khi phân tích target customer, tách giá dự kiến, ngân sách khách tự cho biết và thu nhập đã được khảo sát.",
     "source": "PRICE",
     "status": "ĐÃ CẬP NHẬT NỘI BỘ",
@@ -2469,7 +2469,7 @@
     "pillar": "HÀNH TRÌNH",
     "topic": "Niềm tin & thông tin sản phẩm",
     "chapter": "12",
-    "q": "Vì sao COLORA SILVER vẫn cần hồ sơ kỹ thuật từng SKU, dù thương hiệu đã chốt GENIA276 Ag 930‰ và công nghệ mạ phủ độc quyền?",
+    "q": "Vì sao COLORA SILVER vẫn cần hồ sơ kỹ thuật từng SKU dù GENIA276 là hợp kim nền chủ đạo?",
     "a": [
       "Từng SKU/lô cần xác minh vật liệu, lớp phủ và chứng từ.",
       "Vì chỉ những sản phẩm trên 8 triệu mới có thể sử dụng COLORA SILVER",
@@ -3981,7 +3981,7 @@
     "topic": "Sản phẩm không rõ cấu hình",
     "q": "Khách hỏi: 'COLORA SILVER khác bạc 925 như thế nào? Đợt ra mắt dùng chất liệu gì và tôi cần xác minh gì ở chiếc nhẫn cụ thể?'",
     "a": [
-      "Giải thích COLORA SILVER dùng bạc tái chế GENIA276 Ag 930‰ trên toàn bộ launch range; kiểm tra hoàn thiện và hồ sơ đúng SKU",
+      "Giải thích COLORA SILVER ưu tiên GENIA276, có thể dùng sterling 925 khác; kiểm tra hợp kim, finish và hồ sơ đúng SKU",
       "Nêu GENIA276 Ag 930‰ là chất liệu của mọi sản phẩm tương lai, bất kể xưởng và bộ sưu tập",
       "Dùng chứng nhận RJC của nguồn bạc để khẳng định chất lượng, độ bền của toàn bộ thành phẩm",
       "Chỉ nói chung về đá màu, không cần cung cấp vật liệu hay thông tin kỹ thuật"
@@ -3989,7 +3989,7 @@
     "key": [
       0
     ],
-    "why": "Hồ sơ P0.7 đã chốt GENIA276 Ag 930‰ cho toàn bộ sản phẩm launch. COLORA SILVER là tên brand-facing, còn hồ sơ lớp phủ, QC và thông số sản phẩm vẫn theo SKU; chứng nhận nguồn nguyên liệu không tự xác nhận toàn bộ thành phẩm.",
+    "why": "COLORA SILVER là tên brand-facing; GENIA276 là nền chủ đạo, có thể dùng sterling 925 khác. Hợp kim, lớp phủ và QC xác định theo SKU. Chứng từ nguyên liệu không tự xác nhận thành phẩm.",
     "apply": "Tư vấn đúng quyết định vật liệu launch, sau đó tra Product Master và hồ sơ hoàn thiện của mẫu khách đang xem.",
     "source": "SKU",
     "status": "ĐÃ CHỐT NỘI BỘ / THEO SKU",
