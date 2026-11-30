@@ -7,7 +7,7 @@ import vm from 'node:vm';
  * Do not include JD drafts, accounts, supplier records, costs, HR information
  * or any private file. This output is publicly downloadable on GitHub Pages.
  */
-export function makeSearchIndex(root){
+export function makeSearchIndex(root,{approvedOverride}={}){
   const readJson=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
   const readGlobal=(p,key)=>{
     const context={window:{}};
@@ -124,6 +124,11 @@ export function makeSearchIndex(root){
     portfolio.criteria.map(c=>c.title+' '+c.detail+' '+c.remember).join(' '),
     'learning/portfolio',4);
 
+  const treatments=readJson('modules/learning/data/gem-treatments.json');
+  put('learning-treatment-guide','Learning Studio',treatments.title,treatments.policy.allowed,
+    [treatments.policy.notAllowed,treatments.policy.evidence,...treatments.methods.map(m=>m.title+' '+m.memory)].join(' '),'learning/treatment',6);
+  for(const g of treatments.stoneProfiles)put('treatment-'+g.id,'Learning Studio',g.name+' - Chính sách xử lý đá',g.colora,
+    [g.name,g.common,g.verify,g.colora].join(' '),'learning/treatment',5);
   const colorGuide=portfolio.valueGuide;
   for(const gem of portfolio.gems){
     const x=colorGuide.gems[gem.id];
@@ -154,16 +159,16 @@ export function makeSearchIndex(root){
     a.reply,[a.question,a.reply,a.avoid].join(' '),
     'client-care/intelligence',3);
   // Only approved public records, if present. The library presently has none.
-  const approved=readGlobal('modules/client-care/data/approved-public.js','COLORA_PUBLIC_RELEASES');
+  const approved=approvedOverride??readGlobal('modules/client-care/data/approved-public.js','COLORA_PUBLIC_RELEASES');
   for(const a of approved.products||[]){
-    if(a.status!=='approved'||!a.id||!a.title)continue;
-    put('approved-product-'+a.id,'Hồ sơ đã duyệt',a.title,a.summary||'',
-      [a.sku,a.name,a.summary].join(' '),'client-care/catalog',5);
+    if(a.status!=='approved'||!a.sku||!a.name||!a.revision||!a.approvedOn||!a.reviewerRole||!a.gemstone||!a.metal||!a.finish||!a.care||!Array.isArray(a.claims)||!a.claims.length||!a.claims.every(c=>c.verified===true&&c.text&&c.approvedOn))continue;
+    put('approved-product-'+a.sku,'Hồ sơ đã duyệt',a.name,a.summary||'',
+      [a.sku,a.name,a.summary,a.gemstone,a.metal,a.finish].join(' '),'client-care/product/'+encodeURIComponent(a.sku),5);
   }
   for(const a of approved.policies||[]){
     if(a.status!=='approved'||!a.id||!a.title)continue;
     put('approved-policy-'+a.id,'Chính sách đã duyệt',a.title,a.summary||'',
-      [a.summary,a.version,a.effectiveDate].join(' '),'client-care/resources',5);
+      [a.summary,a.version,a.effectiveOn].join(' '),'client-care/resources',5);
   }
   // Make the entire 303-question public learning bank discoverable without
   // copying answer keys or confidential assessments into search snippets.
