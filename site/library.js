@@ -74,7 +74,7 @@ window.COLORA_LIBRARY = Object.freeze([
     sections:[
       {title:'Khái niệm cần ghi nhớ',points:[
         'COLORA hoạt động trong phân khúc trang sức demi-fine, lấy đá màu làm điểm nhận diện.',
-        'Thông tin nền vật liệu của dòng ra mắt: GENIA276 Ag 930‰ từ nguồn bạc tái chế; cấu trúc hoàn thiện gồm lớp mạ phủ.',
+        'COLORA SILVER ưu tiên GENIA276 Progold từ nguồn bạc tái chế; hợp kim sterling 925 khác có thể dùng theo yêu cầu. Thành phần và finish kiểm tra theo từng SKU.',
         'Đá màu tự nhiên (natural) không có nghĩa mặc định là chưa xử lý (untreated). Luôn kiểm tra hồ sơ đá và thông tin công bố.',
         'Thông tin về nguồn bạc hay nhà cung ứng không tự động đồng nghĩa mọi thành phẩm COLORA đều được cấp cùng chứng nhận.',
         'Khi giao tiếp với khách hàng, chỉ sử dụng thông số được xác nhận cho SKU đang bán.'
@@ -164,5 +164,190 @@ window.COLORA_LIBRARY = Object.freeze([
         'Kết quả học và nội dung soạn thảo không đồng bộ giữa thiết bị; tự xuất file để sao lưu nếu tính năng cho phép.'
       ]}
     ]
-  }
+  },
+{
+  "id": "commerce-offers",
+  "category": "Khách hàng",
+  "title": "Ưu đãi, voucher & chiến dịch bán hàng",
+  "summary": "Tra cứu quy tắc voucher tư vấn, giá combo, chiến dịch quà tặng và kiểm tra trước khi báo giá.",
+  "tags": [
+    "voucher",
+    "discount",
+    "combo",
+    "8%",
+    "giảm giá",
+    "chiến dịch",
+    "sales",
+    "gifting"
+  ],
+  "sections": [
+    {
+      "title": "Voucher tư vấn 8% | đối chiếu 30/11/2026",
+      "points": [
+        "Tư vấn trực tiếp cùng chuyên viên COLORA: mã giảm 8% dành riêng cho khách, hiệu lực 3 ngày, mỗi số điện thoại một mã theo điều kiện chương trình.",
+        "Xác nhận SKU, giá hiện hành, số tiền giảm và tổng thanh toán trước khi gửi khách. Không mặc định mã cộng dồn với combo hoặc ưu đãi khác. Kiểm tra điều kiện chương trình và checkout.",
+        "Không tự gia hạn, cấp lại mã hoặc hứa mức 10%/15% từ bảng định mức. Chỉ xác nhận chiến dịch đang có hiệu lực và được cấp quyền."
+      ]
+    },
+    {
+      "title": "Chiến dịch & hành trình bán hàng",
+      "points": [
+        "Các nội dung hiện thấy trên website: thiết kế mới, quà tặng sinh nhật, kỷ niệm, tự thưởng, Facets of Feeling, tư vấn phối trang sức 1:1 và cá nhân hóa. Không mặc định đây là chương trình giảm giá.",
+        "Combo là cấu hình nhiều sản phẩm; kiểm tra mã từng món, giá combo thực tế, giấy xác thực riêng từng món. Nếu trả một món, chuyển Client Care xác định ưu đãi và giá trị đơn còn lại; không hạn chế quyền đối với lỗi sản phẩm.",
+        "Hộp quà signature được giới thiệu trên PDP. Tùy biến thiết kế chỉ xác nhận sau khi đối chiếu khả năng, chi phí và thời gian."
+      ]
+    },
+    {
+      "title": "Nguồn chính thức",
+      "body": [
+        "https://colora.vn/pages/faq",
+        "https://colora.vn/products/duong",
+        "https://colora.vn/products/dan-duong",
+        "https://colora.vn/pages/gift-guide",
+        "https://colora.vn/pages/dieu-khoan-dich-vu"
+      ]
+    }
+  ]
+},
+{
+  "id": "commerce-delivery",
+  "category": "Khách hàng",
+  "title": "Giao nhận, thanh toán & kiểm hàng",
+  "summary": "Chính sách công bố cập nhật 24/11/2026; đối chiếu 30/11/2026.",
+  "tags": [
+    "giao hàng",
+    "Ahamove",
+    "shipping",
+    "quốc tế",
+    "VNQR",
+    "MoMo",
+    "đặt cọc",
+    "COD"
+  ],
+  "sections": [
+    {
+      "title": "Giao nhận",
+      "points": [
+        "Miễn phí giao tiêu chuẩn nội địa. Giao nhanh/hỏa tốc/hẹn giờ, quốc tế và dịch vụ đặc biệt: xác nhận phí trước thanh toán.",
+        "Hàng sẵn chuẩn bị 24–48 giờ làm việc, sau đó vận chuyển dự kiến 1–2 ngày làm việc khu vực chính/nội thành hoặc 3–5 ngày khu vực khác. Vùng xa và cao điểm có thể lâu hơn. Made-to-Order và custom xác nhận riêng.",
+        "Ahamove hoặc đối tác; gửi mã vận đơn khi bàn giao, thông báo nếu thời gian thay đổi đáng kể. Không tự cam kết giao tức thì hay chỉ định Lalamove khi chưa được xác nhận.",
+        "Quốc tế đặt qua Client Care; xác nhận hãng, phí, thời gian và thuế/phí hải quan do người nhận chịu nếu phát sinh.",
+        "Khách được mở hộp kiểm tra trước ký nhận, từ chối kiện hư hỏng hoặc sai đơn. Video hỗ trợ xác minh, không bắt buộc. Kiểm hàng không đồng nghĩa COD. Đổi địa chỉ sau bàn giao phụ thuộc hãng và có thể mất phí."
+      ]
+    },
+    {
+      "title": "Thanh toán",
+      "points": [
+        "Chuyển khoản doanh nghiệp, VNQR, MoMo và Ví Trả Sau MoMo theo tùy chọn checkout; không mặc định COD/thẻ. Điều kiện Ví Trả Sau do MoMo/đối tác quy định.",
+        "Trả đủ hoặc đặt cọc nếu sản phẩm đủ điều kiện; số cọc, dư và thời điểm thanh toán xác nhận theo đơn. Nếu COLORA không thực hiện được đơn, hoàn đầy đủ cọc.",
+        "Giá VND đã gồm VAT theo điều khoản; phí đặc biệt xác nhận trước. Không yêu cầu OTP, mật khẩu, thông tin thẻ; không chuyển tài khoản cá nhân. Hoàn tiền theo phương thức ban đầu hoặc tài khoản xác nhận; thời điểm tiền về tùy ngân hàng/ví."
+      ]
+    },
+    {
+      "title": "Nguồn chính thức",
+      "body": [
+        "https://colora.vn/pages/chinh-sach-giao-hang",
+        "https://colora.vn/pages/chinh-sach-thanh-toan",
+        "https://colora.vn/pages/dieu-khoan-dich-vu"
+      ]
+    }
+  ]
+},
+{
+  "id": "commerce-aftercare",
+  "category": "Khách hàng",
+  "title": "Đổi trả, hoàn tiền, bảo hành & COLORA Care",
+  "summary": "Các mốc và điều kiện theo chính sách công bố 24/11/2026.",
+  "tags": [
+    "24 tháng",
+    "48 giờ",
+    "24 giờ",
+    "hoàn tiền",
+    "warranty",
+    "returns",
+    "care",
+    "khiếu nại"
+  ],
+  "sections": [
+    {
+      "title": "Đổi trả",
+      "points": [
+        "TP.HCM: trả do thiết kế chưa phù hợp trong 48 giờ từ nhận, nguyên trạng, đủ hộp, phụ kiện và Certificate of Authenticity; miễn phí. Báo trong 24 giờ đầu: hoàn trong 24 giờ tiếp theo nếu đủ điều kiện; báo sau 24 đến 48 giờ: hoàn sau kiểm tra.",
+        "Không áp dụng trả do chưa phù hợp cho Made-to-Order, custom, khắc riêng hoặc điều chỉnh size theo yêu cầu. Không loại bỏ quyền liên quan lỗi sản phẩm.",
+        "Sai, thiếu, hư hỏng khi nhận: toàn quốc, báo trong 48 giờ và gửi lại trong 14 ngày từ nhận; COLORA chịu vận chuyển nếu lỗi thuộc trách nhiệm COLORA. Lỗi phát hiện sau đó xử lý theo bảo hành. Không từ chối chỉ vì thiếu video."
+      ]
+    },
+    {
+      "title": "Bảo hành & chăm sóc",
+      "points": [
+        "24 tháng từ ngày nhận, lỗi vật liệu/kết cấu/chế tác được xác định sau kiểm tra; vận chuyển hai chiều miễn phí trong phạm vi bảo hành.",
+        "Không miễn phí mặc định đối với xỉn tự nhiên, hao mòn, trầy móp, lớp phủ thay đổi, va đập, hóa chất, thất lạc do tác động ngoài, can thiệp bên khác hoặc đặc điểm tự nhiên đã công bố.",
+        "Kiểm tra và vệ sinh cơ bản miễn phí; đánh bóng sâu, mạ lại, sửa biến dạng, thay linh kiện/đá báo phí trước. Kiểm tra trong 3 ngày làm việc từ tiếp nhận, sửa 5–7 ngày làm việc từ xác nhận phương án, có thể lâu hơn khi cần linh kiện.",
+        "Thời gian bảo hành không tính thời hạn bảo hành; từ 3 lần bảo hành vẫn không khắc phục lỗi trong hạn: đổi tương tự hoặc hoàn tiền theo chính sách."
+      ]
+    },
+    {
+      "title": "Khiếu nại & hỗ trợ",
+      "points": [
+        "Tiếp nhận qua support@colora.vn, Zalo OA, Fanpage hoặc form chính thức; xác minh mã đơn/Product ID và tình trạng. Không nhập dữ liệu khách thật vào Staff.",
+        "Xác nhận tiếp nhận trong 3 ngày làm việc; trả hàng TP.HCM phản hồi trong 24 giờ. Dự kiến xử lý đơn/thanh toán 5 ngày làm việc, giao hàng/thất lạc 7 ngày tùy tra soát, lỗi đổi trả thông báo kết quả kiểm tra trong 3 ngày làm việc từ khi nhận sản phẩm.",
+        "Thông báo lý do và mốc mới nếu cần thêm thời gian; không tự hứa hoặc từ chối quyền lợi ngoài thẩm quyền."
+      ]
+    },
+    {
+      "title": "Nguồn chính thức",
+      "body": [
+        "https://colora.vn/pages/chinh-sach-doi-tra",
+        "https://colora.vn/pages/chinh-sach-bao-hanh",
+        "https://colora.vn/pages/phan-anh-khieu-nai",
+        "https://colora.vn/pages/client-care"
+      ]
+    }
+  ]
+},
+{
+  "id": "commerce-product-standards",
+  "category": "Sản phẩm",
+  "title": "COLORA SILVER, đá quý & xác thực - tiêu chuẩn hiện hành",
+  "summary": "Thay thế hướng dẫn cũ về toàn bộ launch dùng Ag 930‰.",
+  "tags": [
+    "GENIA276",
+    "925",
+    "COLORA SILVER",
+    "Selected",
+    "Elevated",
+    "Exceptional",
+    "certificate",
+    "Palladium",
+    "Rhodium",
+    "CZ"
+  ],
+  "sections": [
+    {
+      "title": "Vật liệu và hoàn thiện",
+      "points": [
+        "COLORA SILVER là tiêu chuẩn nội bộ, ưu tiên GENIA276 Progold (Ý); hợp kim sterling 925 khác có thể dùng theo yêu cầu. Không khẳng định mọi SKU là Ag 930‰ hoặc xuất xứ thành phẩm Ý.",
+        "Ánh bạc: lớp lót palladium, lớp hoàn thiện rhodium; ánh vàng: gold-plated trên bạc; tùy cấu hình. Không sử dụng nickel trong quy trình hoàn thiện; không đồng nghĩa đảm bảo không dị ứng.",
+        "Tài liệu nguồn bạc tái chế không phải chứng nhận độc lập cho toàn bộ thành phẩm."
+      ]
+    },
+    {
+      "title": "Đá và chứng nhận",
+      "points": [
+        "Đá chủ tự nhiên ở thiết kế có đá chủ; đá trang trí CZ/moissanite không phải kim cương, không mặc định là đá tự nhiên. Tuyển đá thô theo vùng màu, độ trong, độ lành và hình khối, cắt riêng theo thiết kế.",
+        "Ruby/sapphire: không xử lý hoặc nhiệt theo danh mục. Topaz xanh có thể chiếu xạ và/hoặc nhiệt nhưng không suy ra phương pháp cụ thể; cần xác minh sự phù hợp tiêu chuẩn trước bán. Không mặc định COLORA chấp nhận các xử lý khác. Dấu '-' không đồng nghĩa untreated.",
+        "Cấp tuyển chọn Selected, Elevated, Exceptional; không tự suy cấp từ tên khoáng vật hay treatment. Certificate of Authenticity do COLORA phát hành, gồm thông tin sản phẩm, mã/loại đá, xử lý, bạc và finish; không phải chứng thư phòng lab."
+      ]
+    },
+    {
+      "title": "Nguồn chính thức",
+      "body": [
+        "https://colora.vn/pages/faq",
+        "https://colora.vn/pages/colora-materials",
+        "https://colora.vn/pages/authenticity",
+        "https://colora.vn/pages/the-craft-of-light"
+      ]
+    }
+  ]
+}
 ]);
