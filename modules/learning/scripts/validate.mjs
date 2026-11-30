@@ -37,7 +37,7 @@ for(const gem of portfolio.gems){
  assert(entry.source.startsWith('https://www.gia.edu/'),'Missing official source '+gem.id);
 }
 assert(!/[\u2013\u2014]/.test(JSON.stringify(portfolio)),'Only plain hyphens permitted in gemstone curriculum');
-console.log('PASS gemstone supplement: 9 profiles, 24 self-review questions and 100-point color value rubric; V10.2 exam unchanged');
+console.log('PASS gemstone supplement: 9 profiles, 24 self-review questions and 100-point color value rubric; V10.3 exam unchanged');
 
 const treatment=read('gem-treatments.json');
 assert.equal(treatment.schema,1);
@@ -63,7 +63,7 @@ assert(treatment.policy.allowed.includes('sapphire')&&treatment.policy.allowed.i
 assert(!/(\u2013|\u2014)/.test(JSON.stringify(treatment)),'Avoid long dash punctuation in COLORA treatment material');
 assert(!treatment.priceRules.some(x=>/\d+%/.test(x)),'No fabricated uniform treatment-price premiums');
 execFileSync('node',['--check',new URL('../treatments.js',import.meta.url).pathname],{stdio:'pipe'});
-console.log('PASS treatment guide: 12 methods, 9 gem profiles, six counseling cases, 12 self-review questions. V10.2 exam remains unchanged.');
+console.log('PASS treatment guide: 12 methods, 9 gem profiles, six counseling cases, 12 self-review questions. V10.3 exam remains unchanged.');
 
 assert.equal(base.length,206);
 assert.equal(gem.length,53);
@@ -134,7 +134,7 @@ for(const l of lessons){
 }
 assert(photos.size>=4);
 assert.equal(new Set(lessons.map(l=>l.learning_objective)).size,17,'All 17 chapters need distinct observable objectives');
-assert.equal(lessons.reduce((n,l)=>n+l.essential_point_indices.length,0),117,'V10.2 Essentials lesson scope');
+assert.equal(lessons.reduce((n,l)=>n+l.essential_point_indices.length,0),117,'V10.3 Essentials lesson scope');
 assert(lessons.find(l=>l.id==='09').essential_point_indices.includes(4),'Self-reward in Essentials');
 assert(lessons.find(l=>l.id==='11').essential_point_indices.includes(1),'Desire in Essentials');
 assert(lessons.find(l=>l.id==='11').essential_point_indices.includes(7),'Relationship in Essentials');
@@ -160,7 +160,7 @@ assert(app.includes('optionOrders')&&app.includes('order.map((i,shown)'),'Exam o
 assert(app.includes('LEGACY_KEY')&&app.includes('legacyAttempts'),'V9 migration missing');
 assert(app.includes('countRecheck')&&app.includes('reviewedAfterWeek'),'7-day review not implemented');
 assert(app.includes('countNeedReview')&&app.includes('firstCorrect'),'Progress states missing');
-assert(app.includes("ASSESSMENT_VERSION='10.2'")&&app.includes('ASSESSMENT_BANK_ID'),'Version-aware assessments missing');
+assert(app.includes("ASSESSMENT_VERSION='10.3'")&&app.includes('ASSESSMENT_BANK_ID'),'Version-aware assessments missing');
 assert(app.includes('latestCurrentAttempt')&&app.includes('latestHistoricalAttempt'),'Historical/current results mixed');
 assert(app.includes('practiceKey(q.id)')&&app.includes("CORE_PROGRESS_PREFIX='CORE:'"),'CORE progress not shared');
 assert(app.includes('TÌNH HUỐNG CUG MÔ PHỎNG'),'Simulated customer learning cases not visible');
@@ -221,7 +221,7 @@ audit.saveObj.practice={
 };
 audit.saveObj.contentVersion='10.1';
 audit.markAssessmentVersion();
-assert.equal(audit.saveObj.contentVersion,'10.2');
+assert.equal(audit.saveObj.contentVersion,'10.3');
 assert.equal(audit.saveObj.practice['CORE:FN-001'].correct,true,'Shared CORE result should come from latest prior response');
 assert.equal(audit.saveObj.practice['CORE:FN-001'].firstCorrect,false,'Known prior incorrect first attempt must remain');
 assert(!audit.saveObj.practice['BASIC:AC-001'],'Revised Applied Cases must not inherit old responses');
@@ -231,22 +231,38 @@ assert(audit.saveObj.practice['CARE:ON-041'],'Role-specific results must remain'
 audit.state.role='BASIC';assert.equal(audit.answered('FN-001').correct,true);
 audit.state.role='CARE';assert.equal(audit.answered('FN-001').correct,true);
 assert.equal(audit.answered('ON-041').correct,true);
-assert.equal(audit.latestCurrentAttempt('BASIC'),undefined,'Old attempts cannot pass V10.2');
+assert.equal(audit.latestCurrentAttempt('BASIC'),undefined,'Old attempts cannot pass V10.3');
 assert.equal(audit.latestHistoricalAttempt('BASIC').score,92,'Historical attempts preserved');
+// V10.2 to V10.3: do not discard unchanged practice, but archive changed IDs and stale exam.
+audit.saveObj.contentVersion='10.2';
+audit.saveObj.attempts.unshift({role:'BASIC',score:96,passed:true,assessmentVersion:'10.2',bankId:'colora-v10.2-20261031',date:new Date(epochMigration+1).toISOString()});
+audit.saveObj.practice['CORE:FN-062']={correct:true,at:epochMigration};
+audit.saveObj.practice['CARE:AC-004']={correct:true,at:epochMigration};
+audit.saveObj.practice['CARE:AC-001']={correct:true,at:epochMigration};
+audit.saveObj.exam={role:'CARE',contentVersion:'10.2',bankId:'colora-v10.2-20261031'};
+audit.markAssessmentVersion();
+assert.equal(audit.saveObj.contentVersion,'10.3');
+assert(!audit.saveObj.practice['CORE:FN-062']&&!audit.saveObj.practice['CARE:AC-004']);
+assert(audit.saveObj.legacyPractice['CORE:FN-062']&&audit.saveObj.legacyPractice['CARE:AC-004']);
+assert(audit.saveObj.practice['CARE:AC-001']);
+assert.equal(audit.saveObj.exam,null);
+assert.equal(audit.latestCurrentAttempt('BASIC'),undefined);
+assert.equal(audit.latestHistoricalAttempt('BASIC').score,96);
+audit.saveObj.attempts.shift();
 // Behavioral regression: the exam records the role frozen at creation, not the profile role after navigation.
 audit.state.role='BASIC';
 const sample=audit.examBase();
-audit.state.exam={role:'BASIC',contentVersion:'10.2',bankId:'colora-v10.2-20261031',ids:sample.map(q=>q.id),answers:Object.fromEntries(sample.map(q=>[q.id,q.key])),started:Date.now(),deadline:Date.now()+55000,optionOrders:{}};
+audit.state.exam={role:'BASIC',contentVersion:'10.3',bankId:'colora-v10.3-20261130',ids:sample.map(q=>q.id),answers:Object.fromEntries(sample.map(q=>[q.id,q.key])),started:Date.now(),deadline:Date.now()+55000,optionOrders:{}};
 audit.state.role='MKT';
 audit.submitExam(false);
 assert.equal(audit.state.attempt.role,'BASIC','Exam must not be recorded for a switched profile');
 assert.equal(audit.state.attempt.score,100,'Fully correct exam scoring');
 assert.equal(audit.state.attempt.passed,true,'Fully correct exam passes');
-assert.equal(audit.state.attempt.assessmentVersion,'10.2');
-assert.equal(audit.state.attempt.bankId,'colora-v10.2-20261031');
-assert.equal(audit.latestCurrentAttempt('BASIC').assessmentVersion,'10.2');
+assert.equal(audit.state.attempt.assessmentVersion,'10.3');
+assert.equal(audit.state.attempt.bankId,'colora-v10.3-20261130');
+assert.equal(audit.latestCurrentAttempt('BASIC').assessmentVersion,'10.3');
 assert.equal(audit.latestHistoricalAttempt('BASIC').score,92);
-assert.equal(audit.isCurrentAttempt({role:'BASIC',assessmentVersion:'10.2',bankId:'invalid'}),false);
+assert.equal(audit.isCurrentAttempt({role:'BASIC',assessmentVersion:'10.3',bankId:'invalid'}),false);
 assert.equal(audit.examRole({role:'CARE'}),'CARE');
 assert.equal(audit.examRole({role:'INVALID'}),null);
 // Behavioral regression: preserve the first attempt and schedule 7-day and 30-day retrieval.
@@ -266,4 +282,4 @@ assert.equal(row.reviewStage,2,'30-day review stage');
 assert.equal(audit.reviewDue(row,epoch+150*day),false,'Completed schedule stays complete');
 const migrated=audit.practiceUpdate({correct:true,at:epoch,firstCorrect:null,attempts:2},true,epoch+8*day);
 assert.equal(migrated.firstCorrect,null,'Do not claim first attempt for legacy data');
-console.log('V10.2 QA pass: 303 questions, 86 Essentials, 117 core learning points, 4 CUG labs, 17 objectives, 120 exams, shared CORE migration and versioned results.');
+console.log('V10.3 QA pass: 303 questions, 86 Essentials, 117 core learning points, 4 CUG labs, 17 objectives, 120 exams, shared CORE migration and versioned results.');
