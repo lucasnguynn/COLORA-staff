@@ -88,7 +88,7 @@
     "chapter": "A",
     "q": "Khách đã xem giới thiệu COLORA SILVER nhưng trang chiếc nhẫn chưa nêu rõ lớp hoàn thiện bề mặt. Nhân viên cần phản hồi thế nào?",
     "a": [
-      "Xác nhận bạc nền GENIA276 Ag 930‰ thuộc launch; kiểm tra lớp hoàn thiện của SKU trước khi nói chi tiết.",
+      "Giải thích GENIA276 là nền chủ đạo; xác nhận hợp kim và lớp hoàn thiện của SKU trước khi nói chi tiết.",
       "Trình bày GENIA276 Ag 930‰ và brochure COLORA SILVER; tạm dùng thông số lớp phủ của mẫu cùng bộ sưu tập.",
       "Gửi thông tin COLORA SILVER đã duyệt và lời hẹn phản hồi; chưa nói gì về vật liệu nền tới khi có CAD.",
       "Khẳng định vật liệu bạc của đợt ra mắt, nhưng diễn giải tính năng phủ từ thử nghiệm vật liệu nền."
@@ -96,7 +96,7 @@
     "key": [
       0
     ],
-    "why": "Hồ sơ nội bộ đã xác nhận GENIA276 Ag 930‰ cho toàn bộ launch, nhưng loại lớp phủ/tính năng phải có hồ sơ phù hợp.",
+    "why": "GENIA276 là nền chủ đạo, không mặc định toàn bộ launch dùng Ag 930‰. Hợp kim và lớp phủ cần hồ sơ phù hợp.",
     "apply": "Phân biệt quyết định vật liệu nền với các thông tin cần đối chiếu của thành phẩm.",
     "source": "INTERNAL_CASE",
     "status": "TÌNH HUỐNG MÔ PHỎNG - KHÔNG PHẢI CASE KHÁCH THỰC",
