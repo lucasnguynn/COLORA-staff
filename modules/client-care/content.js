@@ -1,7 +1,7 @@
 /* COLORA Academy public education content. No customer records. */
 window.COLORA_DATA = {
   "version": "2.0",
-  "updated": "31.10.2026",
+  "updated": "30.11.2026",
   "roles": [
     {
       "id": "all",
@@ -141,7 +141,7 @@ window.COLORA_DATA = {
       "sections": [
         {
           "h": "Kiểm tra kim loại và finish",
-          "p": "Tài liệu kỹ thuật từng đề cập GENIA276, bạc 925‰/930‰, palladium, rhodium và nano topcoat. Đây không phải bằng chứng rằng mọi SKU có cùng cấu hình. Khi khách hỏi, đọc hồ sơ vật liệu và lớp hoàn thiện đúng sản phẩm đã được QC xác nhận; không lấy thông số từ bản nháp bao bì."
+          "p": "COLORA SILVER ưu tiên GENIA276 Progold, có thể sử dụng sterling 925 theo yêu cầu kỹ thuật. Ánh bạc: lót palladium, hoàn thiện rhodium; ánh vàng: gold-plated trên nền bạc theo cấu hình. Không dùng nickel trong quy trình hoàn thiện. Đối chiếu vật liệu và finish từng SKU; không bảo đảm không kích ứng hoặc chống xỉn tuyệt đối."
         },
         {
           "h": "Chăm sóc mỗi ngày",
@@ -211,7 +211,7 @@ window.COLORA_DATA = {
         },
         {
           "h": "Mốc công bố và mốc nội bộ",
-          "p": "Bản đào tạo trước có tham chiếu mốc bảo hành 24 tháng, nhưng các trang chính sách trên colora.vn hiện chuyển đến trang Coming Soon nên không thể xác minh công khai mốc này. Nhân viên chỉ được xác nhận thời hạn, phạm vi, điều kiện và phí khi có bản chính sách COLORA đã phê duyệt, có ngày hiệu lực và hồ sơ đơn hàng. Nếu chưa tiếp cận được, tiếp nhận trường hợp, báo rõ đang xác minh, không tự hứa hoặc tự từ chối quyền lợi."
+          "p": "Chính sách công bố ngày 24/11/2026: bảo hành 24 tháng từ nhận đối với lỗi vật liệu, kết cấu hoặc chế tác sau kiểm tra; kiểm tra trong 3 ngày làm việc, sửa dự kiến 5–7 ngày làm việc sau xác nhận phương án. Kiểm tra và vệ sinh cơ bản miễn phí; vận chuyển hai chiều miễn phí trong phạm vi bảo hành. Đối chiếu https://colora.vn/pages/chinh-sach-bao-hanh và hồ sơ đơn."
         },
         {
           "h": "Một người chịu trách nhiệm",
@@ -220,6 +220,18 @@ window.COLORA_DATA = {
         {
           "h": "Kết thúc là đã thực sự giải quyết",
           "p": "Gửi tóm tắt những gì được kiểm tra, xử lý, phí đã xác nhận và hướng dẫn chăm sóc phù hợp. Sau khi giao lại, kiểm tra khách đã nhận được và vấn đề có tái diễn không. Không gửi nhắc mua thêm trong khi sự cố chưa xử lý xong."
+        },
+        {
+          "h": "Đổi trả và hoàn tiền",
+          "p": "TP.HCM: trả vì thiết kế chưa phù hợp trong 48 giờ, nguyên trạng đủ hộp, phụ kiện, giấy xác thực; báo trong 24 giờ đầu hoàn trong 24 giờ tiếp theo nếu đủ điều kiện. Không áp dụng trả vì chưa phù hợp cho Made-to-Order, custom, khắc hoặc chỉnh size riêng. Sai/thiếu/hư khi nhận toàn quốc: báo 48 giờ, gửi lại trong 14 ngày; lỗi của COLORA chịu phí vận chuyển."
+        },
+        {
+          "h": "Giao hàng và thanh toán",
+          "p": "Giao tiêu chuẩn trong nước miễn phí; chuẩn bị hàng sẵn 24–48 giờ làm việc, vận chuyển dự kiến 1–2 ngày khu vực chính hoặc 3–5 ngày khu vực khác. Ahamove/đối tác; quốc tế qua Client Care. Kiểm hàng trước ký nhận không đồng nghĩa COD. Thanh toán chuyển khoản doanh nghiệp, VNQR, MoMo/Ví Trả Sau theo checkout; cọc với đơn đủ điều kiện."
+        },
+        {
+          "h": "Voucher, combo và giá",
+          "p": "Voucher tư vấn 8% dành riêng, hiệu lực 3 ngày, mỗi số điện thoại một mã. Không mặc định cộng dồn combo, không tự gia hạn, không lấy giá bình quân thay giá đúng SKU. Đối chiếu giá, mã SKU, điều kiện ưu đãi tại checkout và nguồn giá được phân quyền; báo quản lý nếu hai nguồn khác nhau."
         }
       ],
       "checks": [
@@ -355,7 +367,7 @@ window.COLORA_DATA = {
         },
         {
           "h": "Version control cho chính sách",
-          "p": "Chính sách bảo hành và đổi trả phải có mã phiên bản, ngày hiệu lực, người duyệt và cách truy cập đáng tin cậy. Khi website bán hàng ở trạng thái Coming Soon, nhân viên cần bản chính sách nội bộ được cấp quyền, không thể khẳng định một liên kết yêu cầu mật khẩu đã được kiểm tra công khai. Khi có thay đổi, cập nhật đồng thời FAQ, PDP, thư viện kịch bản, thẻ bảo hành và nội dung quảng cáo."
+          "p": "Chính sách bảo hành và đổi trả phải có mã phiên bản, ngày hiệu lực, người duyệt và cách truy cập đáng tin cậy. Các chính sách colora.vn đã truy cập được khi đối chiếu 30/11/2026; dùng ngày cập nhật và nội dung trực tiếp, không suy diễn ngày hiệu lực nếu chưa nêu. Khi có thay đổi, cập nhật đồng thời FAQ, PDP, thư viện kịch bản, thẻ bảo hành và nội dung quảng cáo."
         }
       ],
       "checks": [
@@ -474,7 +486,7 @@ window.COLORA_DATA = {
         },
         {
           "h": "Bằng chứng chính sách phải có hiệu lực",
-          "p": "Thông tin giao hàng, đổi trả, sửa chữa, bảo hành 24 tháng hoặc dịch vụ miễn phí phải trích từ bản điều khoản đã duyệt có ngày áp dụng. Khi các trang colora.vn còn chuyển đến Coming Soon, nhóm nội dung cần nhận một bản policy nội bộ xác thực và không đưa chi tiết chưa kiểm chứng vào quảng cáo. Nếu policy thay đổi, cập nhật tất cả điểm chạm: PDP, FAQ, landing page, email, Zalo và kịch bản tư vấn."
+          "p": "Thông tin giao hàng, đổi trả, sửa chữa, bảo hành 24 tháng hoặc dịch vụ miễn phí phải trích từ bản điều khoản đã duyệt có ngày áp dụng. Chính sách công khai cập nhật 24/11/2026 đã được đối chiếu ngày 30/11/2026; giữ đúng điều kiện và phạm vi, không suy diễn quyền lợi hoặc điều khoản chưa công bố. Nếu policy thay đổi, cập nhật tất cả điểm chạm: PDP, FAQ, landing page, email, Zalo và kịch bản tư vấn."
         },
         {
           "h": "Xử lý xung đột giữa tăng chuyển đổi và sự thật",
@@ -1570,7 +1582,7 @@ window.COLORA_DATA = {
       "id": 63,
       "track": "marketing",
       "lesson": "claim-review",
-      "prompt": "Marketing muốn in 'bảo hành 24 tháng' từ bản concept, website đang Coming Soon. Phương án?",
+      "prompt": "Marketing muốn in 'bảo hành 24 tháng' nhưng chưa đối chiếu điều kiện chính sách công bố. Phương án?",
       "options": [
         "Duyệt theo trí nhớ",
         "Nói một thương hiệu khác cũng có",
@@ -1709,7 +1721,7 @@ window.COLORA_DATA = {
             "Từ chối vì khách đã đeo khoảng hai tuần."
           ],
           "best": 1,
-          "why": "Điều kiện, nguyên nhân và quyền lợi cần được kiểm tra. Website chính sách hiện ở sau trang Coming Soon nên càng không được tự công bố mốc chưa duyệt.",
+          "why": "Điều kiện, nguyên nhân và quyền lợi cần được kiểm tra. Bảo hành 24 tháng được công bố nhưng chỉ miễn phí với lỗi thuộc trách nhiệm COLORA sau kiểm tra.",
           "risk": "Không đưa lời hứa tài chính hoặc kết luận lỗi khi chưa có thẩm quyền."
         },
         {
@@ -1855,7 +1867,7 @@ window.COLORA_DATA = {
           "risk": "Không chỉ dẫn sửa chữa tại nhà."
         },
         {
-          "question": "Chưa rõ chính sách đổi trả hiện hành do web Coming Soon. Câu cam kết nào hợp lý?",
+          "question": "Chưa xác định trường hợp khách thuộc điều kiện đổi trả nào. Câu cam kết nào hợp lý?",
           "choices": [
             "Bảo đảm hoàn tiền toàn bộ ngay vì đã báo lỗi.",
             "Không nhận bất cứ trường hợp nào sau 48 giờ.",
