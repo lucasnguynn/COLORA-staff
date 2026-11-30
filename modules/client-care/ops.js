@@ -77,6 +77,43 @@
       data.map(function(x){return '<tr><th scope="row" style="padding:10px;vertical-align:top;text-align:left">'+(x.i+1)+'</th>'+Array.from({length:width},function(_,i){return '<td style="padding:10px;vertical-align:top;white-space:pre-wrap;border-bottom:1px solid #ddd">'+h(x.r[i]||"")+'</td>';}).join("")+'</tr>';}).join("")+
       '</tbody></table></div>'+(data.length?"":'<p>Không tìm thấy dòng phù hợp.</p>');
   }
+
+  // Only compare exact, unique SKU codes. Never join on design name or a parent price.
+  function parseVnd(v){
+    var s=String(v==null?"":v).trim().replace(/\s*(?:₫|đ|VND)$/i,"").trim();
+    if(/^\d+$/.test(s))return Number.isSafeInteger(Number(s))?Number(s):null;
+    if(/^\d{1,3}(?:[.,]\d{3})+$/.test(s)&&!(s.includes(".")&&s.includes(","))){
+      var n=Number(s.replace(/[.,]/g,""));return Number.isSafeInteger(n)?n:null;
+    }
+    return null;
+  }
+  function comparePriceRows(rows,headerIndex,kind,snapshot){
+    var header=rows[headerIndex]||[],keys=header.map(function(v){return String(v).trim().toLowerCase();});
+    var skuKey=kind==="combo"?"sku combo con":"sku con (mã mới)",priceKey=kind==="combo"?"giá combo thương mại":"giá áp dụng";
+    var si=keys.indexOf(skuKey),pi=keys.indexOf(priceKey);
+    if(si<0||pi<0)return [];
+    var groups=Object.create(null),site=Object.create(null);
+    (snapshot||websiteCatalog).forEach(function(a){if(a[3]&&a[3]!=="Chưa hiển thị")site[a[3].toUpperCase()]=a;});
+    rows.slice(headerIndex+1).forEach(function(r){
+      var id=String(r[si]||"").trim().toUpperCase();
+      if(!/^[A-Z]\d{2}-[A-Z0-9-]+$/.test(id))return;
+      if(!groups[id])groups[id]=[];
+      groups[id].push(parseVnd(r[pi]));
+    });
+    return Object.keys(groups).map(function(id){
+      var g=groups[id],pub=site[id],p=pub?parseVnd(pub[4]):null,s=g.length===1?g[0]:null,delta=p!==null&&s!==null?p-s:null;
+      return {sku:id,source:s,website:p,delta:delta,status:g.length!==1?"Mã trùng trong CSV":s===null?"Giá CSV không hợp lệ":!pub?"Chưa có mã trùng trên snapshot":p===null?"Website chưa có giá số":delta===0?"Khớp giá tham chiếu":"Chênh giá - cần kiểm tra"};
+    });
+  }
+  function priceAuditPanel(){
+    var results=[];
+    if(sourceState.files.retail){var r=sourceState.files.retail;results=results.concat(comparePriceRows(r.rows,r.header,"retail"));}
+    if(sourceState.files.combo){var b=sourceState.files.combo,idx=b.rows.findIndex(function(row){var fields=row.map(function(v){return String(v).trim().toLowerCase();});return fields.includes("sku combo con")&&fields.includes("giá combo thương mại");});if(idx>=0)results=results.concat(comparePriceRows(b.rows,idx,"combo"));}
+    var fmt=function(v){return v===null?"—":v.toLocaleString("vi-VN")+" ₫";};
+    if(!results.length)return '<p class="care-note">Nạp CSV giá lẻ hoặc bảng combo có phần SKU combo con để đối chiếu tự động giá theo đúng mã SKU.</p>';
+    return '<p class="source-line">'+results.length+' SKU trong CSV · '+results.filter(function(x){return x.delta!==null;}).length+' mã có giá số từ cả hai nguồn · '+results.filter(function(x){return x.delta!==null&&x.delta!==0;}).length+' chênh giá</p><p class="care-note">So với giá website lưu ngày 30/11/2026, không phải giá checkout trực tiếp. Không suy diễn mã thiếu, không so giá SKU cha, không tự báo giá hoặc thay đổi nguồn. Khớp giá không xác nhận đá, finish hoặc QC.</p><div style="overflow-x:auto" role="region" aria-label="Đối chiếu giá theo SKU" tabindex="0"><table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th scope="col">SKU</th><th scope="col">CSV</th><th scope="col">Website</th><th scope="col">Chênh website - CSV</th><th scope="col">Kết quả</th></tr></thead><tbody>'+results.map(function(x){return '<tr>'+[x.sku,fmt(x.source),fmt(x.website),x.delta===null?"—":(x.delta>0?"+":"")+fmt(x.delta),x.status].map(function(v){return '<td style="padding:8px;border-bottom:1px solid #ddd">'+h(v)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';
+  }
+
   function sourcePanel(){
     return '<article class="ops-panel" style="margin:20px 0"><p class="eyebrow">PRODUCT SOURCE · STAFF REFERENCE</p><h2>Tra cứu dữ liệu sản phẩm từ Google Sheets</h2><p>Chọn đúng một trong bốn tab của bảng COLORA SẢN PHẨM. Trong Google Sheets, chọn Tệp → Tải xuống → Giá trị được phân tách bằng dấu phẩy (.csv, trang tính hiện tại). Nạp bản mới nhất để đối chiếu tên, SKU, đá, finish, kỹ thuật, giá lẻ, combo và định mức.</p>'+
       notice('<strong>Chỉ dùng để đối chiếu nội bộ.</strong> Không phải bản công bố được Product/QC phê duyệt. Không nhập dữ liệu khách, BOM, giá vốn hoặc hồ sơ mật. Tệp được đọc trong trình duyệt, không gửi đi hoặc lưu vào bộ nhớ bền vững. Không tự động đồng bộ; tải CSV mới khi nguồn thay đổi. Ảnh nhúng và công thức không được CSV giữ lại.')+
@@ -84,7 +121,7 @@
       '<label for="product-source-file">Nạp CSV hoặc TSV</label><input id="product-source-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" style="display:block;max-width:100%;margin:8px 0">'+
       '<div class="progress-actions"><button type="button" class="btn btn-ghost" data-product-source-clear="1">Xóa dữ liệu phiên này</button></div>'+
       '<p id="product-source-error" role="alert">'+h(sourceState.error)+'</p><label for="product-source-search">Tìm tên, mã SKU, đá hoặc giá</label><input id="product-source-search" type="search" class="roleplay-textarea" style="min-height:0" value="'+h(sourceState.query)+'" placeholder="Tìm kiếm trong tab đã nạp">'+
-      '<div id="product-source-results" aria-live="polite">'+sourceResults()+'</div></article>';
+      '<div id="product-source-results" aria-live="polite">'+sourceResults()+'</div><h3 style="margin-top:24px">Đối chiếu giá theo đúng SKU</h3>'+priceAuditPanel()+'</article>';
   }
   function renderSource(){var main=document.getElementById("main-content");if(main&&document.getElementById("product-source-results"))main.innerHTML=catalog();}
   function loadSourceFile(file,type){
@@ -116,8 +153,8 @@
     var cards=p.map(function(x){
       return '<a class="lesson-card" href="#/product/'+encodeURIComponent(x.sku)+'"><div class="lesson-top"><span class="lesson-no">◈</span><span class="lesson-status">ĐÃ DUYỆT CÔNG KHAI</span></div><p class="lesson-tag">'+h(x.category||"Trang sức")+' · '+h(x.sku)+'</p><h3>'+h(x.name)+'</h3><p>'+h(x.summary||"Thông tin công khai đã được kiểm tra theo hồ sơ sản phẩm.")+'</p><div class="lesson-bottom"><span>Version '+h(x.revision)+'</span><b>Xem thông tin ↗</b></div></a>';
     }).join("");
-    return page(title("PUBLIC PRODUCT KNOWLEDGE","Thư viện sản phẩm đã xác minh","Chỉ hiển thị thông tin SKU có trạng thái phê duyệt công khai. Đây là nơi nhân viên tra cứu thông số được phép tư vấn, không phải nơi lưu hồ sơ QC nội bộ.")+
-      notice('<strong>Giới hạn nguồn:</strong> GitHub Pages là public. Mọi SKU xuất hiện tại đây đều công khai cho khách truy cập. Không đưa BOM mật, giá nhập, số lô, dữ liệu cá nhân hay thông tin chưa được COLORA duyệt vào repository.')+
+    return page(title("PRODUCT KNOWLEDGE & SOURCE CHECK","Thư viện sản phẩm & đối chiếu giá","Ba lớp tách biệt: tham chiếu công khai, CSV nạp cục bộ và hồ sơ đã duyệt. Không dùng giá tham chiếu thay báo giá hoặc hồ sơ QC.")+
+      notice('<strong>Giới hạn nguồn:</strong> GitHub Pages là public. Các SKU được đóng gói trong mã nguồn là thông tin công khai; CSV nạp cục bộ chỉ dùng trong phiên trình duyệt. Không đưa BOM mật, giá nhập, số lô, dữ liệu cá nhân hay thông tin chưa được COLORA duyệt vào repository.')+
       websitePolicyPanel()+websiteCatalogPanel()+sourcePanel()+
       '<div class="ops-summary"><div><strong>'+p.length+'</strong><span>Hồ sơ SKU đã duyệt</span></div><div><strong>'+policies().length+'</strong><span>Phiên bản chính sách đã duyệt</span></div><div><strong>7</strong><span>Nhóm chứng cứ bắt buộc</span></div></div>'+
       (p.length?'<div class="lesson-grid">'+cards+'</div>':'<div class="ops-empty"><span class="ops-emblem">◇</span><h2>Chưa có SKU đã được phê duyệt công khai.</h2><p>Không có sản phẩm hư cấu hay thông số giả định. Hệ thống đang chờ bản trích xuất thông tin được Product/QC và người phụ trách phê duyệt để xuất bản.</p><a class="btn btn-navy" href="#/release">Xem quy trình phê duyệt ↗</a></div>')+
@@ -225,5 +262,5 @@
     if(name==="review")return review();
     return null;
   }
-  window.COLORA_OPS={render:render,click:handleClick,change:handleChange,input:handleInput,score:score,approved:approved,approvedPolicy:approvedPolicy,parseProductCsv:parseProductCsv,sourceHeader:sourceHeader};
+  window.COLORA_OPS={render:render,click:handleClick,change:handleChange,input:handleInput,score:score,approved:approved,approvedPolicy:approvedPolicy,parseProductCsv:parseProductCsv,sourceHeader:sourceHeader,comparePriceRows:comparePriceRows,publicCatalog:function(){return websiteCatalog.map(function(a){return a.slice();});}};
 })();
