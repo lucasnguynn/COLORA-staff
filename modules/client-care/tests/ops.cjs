@@ -94,3 +94,17 @@ assert.match(flagged[0].status,/Cần xác minh hồ sơ/);
 assert.match(flagged[0].issue,/Royal Blue/);
 assert.match(O.render('catalog'),/Chưa đủ căn cứ báo giá\/kỹ thuật/);
 console.log('PASS price audit guardrails: zero prices, duplicate public IDs, unresolved SKU meaning');
+
+const auditRetail=O.parseProductCsv('SKU con (mã mới),Giá áp dụng\nT01-ONE,2000\nT02-TWO,3000\nT03-THREE,4000\nT03-THREE,5000');
+const auditCombos=O.parseProductCsv('SKU combo con,SKU con 1,SKU con 2,SKU con 3,Tổng giá lẻ SKU con,GIÁ COMBO THƯƠNG MẠI\nC99-01,T01-ONE,T02-TWO,,5000,4800\nC99-02,T01-ONE,T02-TWO,,4000,5100\nC99-03,T01-ONE,T03-THREE,,6000,5000\nC99-04,T01-ONE,T05-MISSING,,5000,4800');
+const auditResults=O.auditComboRows(auditRetail,auditCombos);
+assert.equal(auditResults[0].sum,5000);
+assert.equal(auditResults[0].savings,200);
+assert.equal(auditResults[0].flags.length,0);
+assert(auditResults[1].flags.includes('Tổng giá lẻ lệch'));
+assert(auditResults[1].flags.includes('Combo không tiết kiệm so với lẻ'));
+assert.equal(auditResults[2].sum,null);
+assert.equal(auditResults[3].sum,null);
+assert.equal(O.auditComboRows(auditRetail,[['missing']]),null);
+assert.match(O.render('catalog'),/Kiểm tra tổng giá lẻ của combo/);
+console.log('PASS local combo arithmetic, duplicate and missing component codes');
