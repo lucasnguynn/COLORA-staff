@@ -158,6 +158,10 @@ export function makeSearchIndex(root,{approvedOverride}={}){
   for(const a of intel.conversations||[])put('care-answer-'+a.id,'Tư vấn đá',a.question,
     a.reply,[a.question,a.reply,a.avoid].join(' '),
     'client-care/intelligence',3);
+  const ops=readGlobal('modules/client-care/ops.js','COLORA_OPS');
+  for(const a of ops.publicCatalog())put('website-product-'+a[0],'Client Care',a[1]+' - '+a[0],
+    'Giá website tham chiếu ngày 30/11/2026: '+a[4]+'. '+a[5],
+    [a[0],a[1],a[3],a[4],a[5]].join(' '),'client-care/catalog',6);
   // Only approved public records, if present. The library presently has none.
   const approved=approvedOverride??readGlobal('modules/client-care/data/approved-public.js','COLORA_PUBLIC_RELEASES');
   for(const a of approved.products||[]){
