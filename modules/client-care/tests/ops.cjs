@@ -37,3 +37,20 @@ assert.match(elements["main-content"].innerHTML,/Cần coaching/);
 O.click(event("[data-ops-back]",{}));
 assert.match(elements["main-content"].innerHTML,/Khách phát hiện đá lỏng/);
 console.log("PASS V2.1 catalog, empty policy registry, human review threshold and critical guardrails");
+
+
+assert.match(O.render("catalog"),/Tra cứu dữ liệu sản phẩm từ Google Sheets/);
+assert.match(O.render("catalog"),/Không tự động đồng bộ/);
+assert.match(O.render("catalog"),/Xóa dữ liệu phiên này/);
+assert.deepEqual(JSON.parse(JSON.stringify(O.parseProductCsv('\uFEFFMã,Tên,Giá áp dụng,SKU con (mã mới)\r\nDEMO,"Tên, thử",1000,DEMO-1\r\n\r\nDEMO2,"Dòng 1\nDòng ""2""",2000,DEMO-2'))),[
+  ["Mã","Tên","Giá áp dụng","SKU con (mã mới)"],["DEMO","Tên, thử","1000","DEMO-1"],[""],["DEMO2",'Dòng 1\nDòng "2"',"2000","DEMO-2"]
+]);
+assert.equal(O.sourceHeader(O.parseProductCsv('Mã,Tên,Giá áp dụng,SKU con (mã mới)\nDEMO,Demo,100,DEMO-1'),"retail"),0);
+assert.equal(O.sourceHeader(O.parseProductCsv('Tài liệu\nMã thiết kế,CHỐT,CẢM HỨNG THIẾT KẾ'),"story"),1);
+assert.equal(O.sourceHeader(O.parseProductCsv('Mã,Tên,Giá áp dụng (lẻ)'),"combo"),0);
+assert.equal(O.sourceHeader(O.parseProductCsv('GIÁ LẺ\nMã,Tên,VOUCHER 8%'),"discount"),1);
+assert.equal(O.sourceHeader(O.parseProductCsv('Mã,Tên,Giá áp dụng (lẻ)'),"retail"),-1);
+assert.deepEqual(JSON.parse(JSON.stringify(O.parseProductCsv('A\tB\n1\t2'))),[["A","B"],["1","2"]]);
+assert.throws(()=>O.parseProductCsv('A,B\n"not closed'),/ngoặc kép/);
+assert.throws(()=>O.parseProductCsv(' \n'),/không có dữ liệu/);
+console.log("PASS product source viewer: CSV/TSV, multiline fields, source headers and invalid files");
