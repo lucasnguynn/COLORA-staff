@@ -231,7 +231,7 @@ window.COLORA_DATA = {
         },
         {
           "h": "Voucher, combo và giá",
-          "p": "Voucher tư vấn 8% dành riêng, hiệu lực 3 ngày, mỗi số điện thoại một mã. Không mặc định cộng dồn combo, không tự gia hạn, không lấy giá bình quân thay giá đúng SKU. Đối chiếu giá, mã SKU, điều kiện ưu đãi tại checkout và nguồn giá được phân quyền; báo quản lý nếu hai nguồn khác nhau."
+          "p": "Voucher tư vấn 8% dành riêng, hiệu lực 3 ngày, mỗi số điện thoại một mã. Không mặc định cộng dồn combo, không tự gia hạn, không lấy giá bình quân thay giá đúng SKU. Đối chiếu giá, mã SKU, điều kiện ưu đãi tại checkout và nguồn giá được phân quyền; báo quản lý nếu hai nguồn khác nhau. COLORA SẢN PHẨM là nguồn giá chuẩn duy nhất theo từng SKU lẻ và combo thương mại; giá công khai khác phải được chuyển Ecom đồng bộ sau xác minh đúng biến thể."
         },
         {
           "h": "Chọn size và điều chỉnh kích thước",
@@ -670,9 +670,9 @@ window.COLORA_DATA = {
       "id": "s21",
       "type": "Tư vấn",
       "title": "Giá website khác bảng sản phẩm",
-      "intent": "Dừng báo giá khi chưa xác định nguồn và SKU.",
+      "intent": "Giá chuẩn lấy từ COLORA SẢN PHẨM; xác minh đúng SKU và chuyển người có quyền cập nhật Haravan.",
       "reply": "Mình thấy thông tin giá của mẫu này cần được đối chiếu thêm. Mình sẽ xác nhận đúng biến thể, mức giá và điều kiện ưu đãi hiện hành rồi phản hồi bạn, để bạn có đủ thông tin trước khi đặt hàng.",
-      "check": "Không tự chọn giá thấp hơn/cao hơn; chuyển người có thẩm quyền, không hứa kết quả."
+      "check": "Không tự chọn giá website thay giá chuẩn COLORA SẢN PHẨM. Xác minh đúng biến thể và chuyển Ecom cập nhật; không tự hứa ưu đãi hoặc xử lý đơn đã phát sinh."
     },
     {
       "id": "s22",

@@ -127,3 +127,6 @@ assert.equal(hvBy['C99-03'].status,'Chưa có trong file Haravan');
 assert.equal(hvBy.EXTRA.status,'Ngoài danh mục nguồn');
 assert.match(O.render('catalog'),/Đối chiếu Haravan Admin với nguồn giá/);
 console.log('PASS Haravan local export projection and master reconciliation');
+
+assert.equal(hvBy['T02-TWO'].status,'Cần đồng bộ về giá chuẩn');
+assert.match(O.render('catalog'),/giá chuẩn COLORA SẢN PHẨM/);
