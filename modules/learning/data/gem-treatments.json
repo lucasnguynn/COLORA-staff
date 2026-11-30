@@ -5,8 +5,8 @@
   "subtitle": "Bài 14D - Từ cách xử lý đến cách đọc giá và tư vấn trung thực",
   "scope": "Học phần tự học, chưa phải kết quả giám định, bảng định giá hay phê duyệt SKU",
   "policy": {
-    "allowed": "COLORA chỉ sử dụng đá hình thành trong tự nhiên. Chấp nhận đá không xử lý, và chỉ có thể chấp nhận xử lý nhiệt thông thường đối với một số sapphire hoặc ruby khi được xác minh, duyệt theo SKU và công bố trung thực.",
-    "notAllowed": "Không chấp nhận đá tổng hợp, đá mô phỏng hay các xử lý ngoài phạm vi trên: khuếch tán màu, lấp thủy tinh, tẩm dầu/nhựa, nhuộm, chiếu xạ, phủ màu, ngâm tẩm, HPHT... Không được coi 'đá tự nhiên' là đủ điều kiện COLORA.",
+    "allowed": "Đá chủ tự nhiên: ruby và sapphire không xử lý hoặc chỉ xử lý nhiệt; topaz tự nhiên có thể xử lý theo phương pháp thông dụng được thừa nhận, như chiếu xạ kết hợp nhiệt đối với topaz xanh, theo hồ sơ từng viên. Các đá chủ khác không xử lý cải thiện màu hoặc độ trong. Xác minh trước khi công bố.",
+    "notAllowed": "Không sử dụng đá tổng hợp hoặc mô phỏng làm đá chủ; CZ trang trí được ghi riêng theo mẫu. Không chấp nhận khuếch tán màu, lấp thủy tinh, tẩm dầu/nhựa, nhuộm, phủ màu, ngâm tẩm, HPHT và xử lý ngoài phạm vi nêu trên. Ngoại lệ topaz không áp dụng cho các đá khác.",
     "evidence": "Cần tối thiểu tên đá, natural/synthetic, tình trạng xử lý do nguồn cung khai báo và hồ sơ QC tương ứng. Khi trạng thái chưa xác minh, ghi 'chưa xác minh' và chuyển người duyệt; không tự nhận 'untreated'. Với giá trị cao/khả năng nghi vấn, yêu cầu giám định độc lập phù hợp.",
     "nuance": "'No indications of heating' nghĩa là phòng giám định không phát hiện dấu hiệu xử lý nhiệt theo phép thử và phạm vi hiện tại; không phải lời bảo đảm tuyệt đối viên đá chưa từng chịu nhiệt."
   },
@@ -67,11 +67,11 @@
       "title": "Xử lý nhiệt thông thường",
       "term": "Conventional heat treatment",
       "what": "Gia nhiệt nhằm làm thay đổi màu, giảm sắc phụ hoặc cải thiện độ trong nhờ biến đổi bao thể tự nhiên.",
-      "examples": "Sapphire, ruby; ngoài chính sách COLORA còn gặp ở aquamarine, citrine và một số tourmaline.",
+      "examples": "Ruby, sapphire và topaz theo phạm vi đã công bố; aquamarine, citrine và tourmaline xử lý nhiệt không thuộc tiêu chuẩn COLORA.",
       "effect": "Thường bền trong điều kiện đeo bình thường đối với ruby/sapphire xử lý đúng cách; vẫn cần đánh giá độ dai của từng viên.",
       "price": "Sapphire/ruby đẹp không nhiệt có xác nhận có thể đắt hơn viên nhiệt tương đương; nhiệt thường không làm viên đá mất tính tự nhiên.",
       "status": "allowed-conditional",
-      "memory": "Nhiệt không biến natural thành synthetic",
+      "memory": "Nhiệt không biến natural thành synthetic; kiểm tra loại đá và hồ sơ.",
       "source": "https://www.gia.edu/sapphire/buyers-guide"
     },
     {
@@ -130,8 +130,8 @@
       "examples": "Blue topaz phổ thông, một số tourmaline hồng và sapphire màu.",
       "effect": "Một số màu xử lý có thể phai do ánh sáng hoặc nhiệt, tùy loại và quy trình.",
       "price": "Topaz xanh xử lý phổ biến không thể mặc nhiên có giá như đá xanh tự nhiên hiếm; không suy mức premium chung cho mọi loại.",
-      "status": "not-allowed",
-      "memory": "Chiếu xạ không phải đá tổng hợp, nhưng là xử lý ngoài chính sách",
+      "status": "allowed-conditional",
+      "memory": "Chỉ xét chiếu xạ thông dụng cho topaz tự nhiên có hồ sơ phù hợp; không suy rộng sang đá khác.",
       "source": "https://www.gia.edu/gem-treatment"
     },
     {
@@ -249,8 +249,8 @@
       "name": "Topaz",
       "common": "Chiếu xạ và nhiệt tạo blue topaz; một số màu phủ bề mặt",
       "price": "Blue topaz xử lý phổ biến khác với topaz tự nhiên màu hiếm; không lấy màu xanh làm căn cứ premium tự nhiên.",
-      "colora": "Chỉ tự nhiên, không xử lý; loại topaz xử lý xanh phổ thông không phù hợp chính sách.",
-      "verify": "Hỏi rõ natural color hay irradiation + heat, coating; đánh giá cát khai.",
+      "colora": "Topaz tự nhiên có thể được xử lý theo phương pháp thông dụng được thừa nhận, ví dụ chiếu xạ kết hợp nhiệt cho topaz xanh. Không tự suy ra phương pháp từ tên màu; không chấp nhận nhuộm hoặc phủ màu.",
+      "verify": "Xác nhận phương pháp xử lý thực tế theo hồ sơ từng viên, không suy từ tên Swiss/London/Sky Blue; chưa đủ hồ sơ thì chuyển xác minh trước cung cấp. Đánh giá cát khai.",
       "source": "https://www.gia.edu/gem-treatment"
     },
     {
@@ -258,7 +258,7 @@
       "name": "Aquamarine",
       "common": "Gia nhiệt để giảm sắc xanh lục; đôi khi lấp khe",
       "price": "Gia nhiệt phổ biến và được chấp nhận trong ngành, nhưng không có một premium untreated chung; màu, độ trong và cỡ vẫn chi phối.",
-      "colora": "Chỉ tự nhiên, không xử lý vì ngoại lệ nhiệt COLORA chỉ áp dụng sapphire/ruby.",
+      "colora": "Chỉ tự nhiên không xử lý; ngoại lệ cho ruby, sapphire và topaz không mở rộng sang aquamarine.",
       "verify": "Không mặc nhiên kết luận untreated khi màu xanh lam đẹp; cần khai báo nhà cung cấp.",
       "source": "https://www.gia.edu/gem-treatment"
     },
@@ -318,7 +318,7 @@
     {
       "id": "C5",
       "ask": "Shop có thể ghi 100% đá không xử lý để khách an tâm không?",
-      "reply": "Không. Chính sách của COLORA cho phép một số ruby/sapphire xử lý nhiệt. Với mỗi SKU, nhân viên phải dùng đúng thông tin được duyệt, không suy rộng toàn bộ danh mục.",
+      "reply": "Không. COLORA cho phép nhiệt với ruby/sapphire và xử lý thông dụng được thừa nhận đối với topaz tự nhiên. Không suy đoán treatment từ tên màu; dùng hồ sơ từng viên. CZ trang trí được phân biệt với đá chủ tự nhiên.",
       "rule": "KHÔNG CAM KẾT VƯỢT HỒ SƠ"
     },
     {
@@ -379,15 +379,15 @@
     },
     {
       "id": "TR-05",
-      "q": "Dòng đá nào được GIA lưu ý không nên quảng bá 'unheated' như một premium đặc biệt?",
+      "q": "Topaz Swiss Blue tự nhiên có thể được COLORA chấp nhận sau chiếu xạ kết hợp nhiệt không?",
       "options": [
-        "Ruby",
-        "Sapphire",
-        "Peridot",
-        "Citrine"
+        "Không, mọi chiếu xạ đều bị loại",
+        "Có điều kiện, nếu phương pháp thông dụng được thừa nhận và hồ sơ từng viên phù hợp",
+        "Có, mọi loại đá đều được chiếu xạ",
+        "Có, tên Swiss Blue đủ xác định xử lý"
       ],
-      "correct": 2,
-      "why": "GIA không biết thực hành gia nhiệt cải thiện peridot; nhấn điều này dễ gây hiểu lầm."
+      "correct": 1,
+      "why": "Ngoại lệ được công bố dành riêng cho topaz tự nhiên. Tên màu không thay thế hồ sơ xử lý."
     },
     {
       "id": "TR-06",
@@ -418,12 +418,12 @@
       "q": "Với aquamarine, COLORA có chấp nhận xử lý nhiệt theo chính sách hiện tại?",
       "options": [
         "Có vì ngành thường cho phép",
-        "Không, ngoại lệ nhiệt chỉ dành cho một số ruby/sapphire",
+        "Không; ngoại lệ cho ruby, sapphire và topaz không áp dụng aquamarine.",
         "Có nếu viên xanh đậm",
         "Có miễn không khai báo"
       ],
       "correct": 1,
-      "why": "Phạm vi chấp thuận của COLORA hẹp hơn thực hành chung của thị trường."
+      "why": "COLORA chỉ chấp nhận nhiệt đối với ruby/sapphire và các xử lý thông dụng được thừa nhận đối với topaz tự nhiên, có hồ sơ. Aquamarine không xử lý."
     },
     {
       "id": "TR-09",
@@ -510,6 +510,14 @@
     {
       "title": "CIBJO - Gemstone Blue Book disclosure",
       "url": "https://cibjo.org/wp-content/uploads/2022/08/CIBJO-Gemstone-Blue-Book-2020-12-01.pdf"
+    },
+    {
+      "title": "COLORA - Chất liệu & Tiêu chuẩn (đối chiếu 30/11/2026)",
+      "url": "https://colora.vn/pages/colora-materials"
+    },
+    {
+      "title": "COLORA - FAQ (cần thống nhất ngoại lệ topaz)",
+      "url": "https://colora.vn/pages/faq"
     }
   ]
 }
