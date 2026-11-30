@@ -38,7 +38,7 @@
     var first=text.split(/\r?\n/,1)[0];
     if(first.indexOf("\t")>=0)delim="\t";
     function cell(){row.push(field);field="";closed=false;}
-    function end(){cell();if(row.some(function(v){return v.trim()!=="";}))rows.push(row);row=[];if(rows.length>1500)throw Error("Tệp vượt 1.500 dòng.");}
+    function end(){cell();rows.push(row);row=[];if(rows.length>1500)throw Error("Tệp vượt 1.500 dòng.");}
     for(var i=0;i<text.length;i++){
       var ch=text[i];
       if(quoted){if(ch==='"'){if(text[i+1]==='"'){field+='"';i++;}else{quoted=false;closed=true;}}else field+=ch;continue;}
@@ -50,7 +50,7 @@
     }
     if(quoted)throw Error("CSV thiếu dấu ngoặc kép đóng.");
     if(field!==""||row.length||closed)end();
-    if(!rows.length)throw Error("Tệp không có dữ liệu.");
+    if(!rows.some(function(r){return r.some(function(v){return v.trim()!=="";});}))throw Error("Tệp không có dữ liệu.");
     if(rows.some(function(r){return r.length>60;}))throw Error("Tệp có quá nhiều cột.");
     return rows;
   }
@@ -63,13 +63,14 @@
     var item=sourceState.files[sourceState.active];
     if(!item)return '<p class="care-note">Chưa nạp bảng này. Tải CSV từ Google Sheets bằng tài khoản được COLORA cấp quyền, sau đó chọn tệp tại đây.</p>';
     var rows=item.rows,q=normalized(sourceState.query.trim()),headerIndex=item.header,header=rows[headerIndex];
-    var data=rows.map(function(r,i){return {r:r,i:i};}).filter(function(x){return x.i!==headerIndex&&(!q||normalized(x.r.join(" ")).indexOf(q)>=0);});
+    var nonempty=rows.map(function(r,i){return {r:r,i:i};}).filter(function(x){return x.i!==headerIndex&&x.r.some(function(v){return v.trim()!=="";});});
+    var data=nonempty.filter(function(x){return !q||normalized(x.r.join(" ")).indexOf(q)>=0;});
     var width=Math.max.apply(null,rows.map(function(r){return r.length;}));
-    var letters=function(i){return i<26?String.fromCharCode(65+i):"A"+String.fromCharCode(65+i-26);};
+    var letters=function(i){var s="";for(i++;i>0;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s;};
     // Mixed-layout combo/discount sheets contain multiple header rows.
     // Preserve those rows and use column letters to avoid misleading labels.
     var uniform=sourceState.active==="retail"||sourceState.active==="story";
-    return '<p class="source-line">'+h(item.name)+' · '+data.length+' / '+(rows.length-1)+' dòng dữ liệu không rỗng · Chưa xác minh QC</p>'+
+    return '<p class="source-line">'+h(item.name)+' · '+data.length+' / '+nonempty.length+' dòng dữ liệu không rỗng · Chưa xác minh QC</p>'+
       '<div style="overflow-x:auto;max-width:100%" tabindex="0" role="region" aria-label="Bảng sản phẩm có thể cuộn ngang"><table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th scope="col" style="padding:10px;text-align:left">Dòng</th>'+
       Array.from({length:width},function(_,i){return '<th scope="col" style="padding:10px;text-align:left;min-width:105px;border-bottom:1px solid #ccc">'+h(uniform&&header[i]?header[i]:letters(i))+'</th>';}).join("")+'</tr></thead><tbody>'+
       (uniform?"":'<tr><th scope="row" style="padding:10px">Tiêu đề</th>'+Array.from({length:width},function(_,i){return '<td style="padding:10px;font-weight:600">'+h(header[i]||"")+'</td>';}).join("")+'</tr>')+
