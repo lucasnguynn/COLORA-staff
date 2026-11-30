@@ -115,6 +115,49 @@
     return '<p class="source-line">'+results.length+' SKU trong CSV · '+results.filter(function(x){return x.delta!==null;}).length+' mã có giá số từ cả hai nguồn · '+results.filter(function(x){return x.delta!==null&&x.delta!==0;}).length+' chênh giá</p><p class="care-note">So với giá website lưu ngày 30/11/2026, không phải giá checkout trực tiếp. Không suy diễn mã thiếu, không so giá SKU cha, không tự báo giá hoặc thay đổi nguồn. Khớp giá không xác nhận đá, finish hoặc QC.</p><div style="overflow-x:auto" role="region" aria-label="Đối chiếu giá theo SKU" tabindex="0"><table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th scope="col">SKU</th><th scope="col">CSV</th><th scope="col">Website</th><th scope="col">Chênh website - CSV</th><th scope="col">Kết quả</th></tr></thead><tbody>'+results.map(function(x){return '<tr>'+[x.sku,fmt(x.source),fmt(x.website),x.delta===null?"—":(x.delta>0?"+":"")+fmt(x.delta),x.status+(x.issue?" · "+x.issue:"")].map(function(v){return '<td style="padding:8px;border-bottom:1px solid #ddd">'+h(v)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';
   }
 
+
+  // Check arithmetic of imported retail and commercial combo CSVs in memory.
+  // Nothing in this result authorizes a price, a discount, or a product release.
+  function sheetSection(rows,required){
+    var idx=rows.findIndex(function(row){var h=row.map(function(v){return String(v).trim().toLowerCase();});return required.every(function(k){return h.includes(k);});});
+    if(idx<0)return null;
+    return {header:rows[idx].map(function(v){return String(v).trim().toLowerCase();}),data:rows.slice(idx+1)};
+  }
+  function readSkuGroups(section,idKey,priceKey){
+    var groups=Object.create(null),idIndex=section.header.indexOf(idKey),priceIndex=section.header.indexOf(priceKey);
+    section.data.forEach(function(row){var id=String(row[idIndex]||"").trim().toUpperCase();if(!/^[A-Z]\d{2}-[A-Z0-9-]+$/.test(id))return;
+      if(!groups[id])groups[id]=[];groups[id].push({price:parseVnd(row[priceIndex]),row:row});});
+    return groups;
+  }
+  function auditComboRows(retailRows,comboRows){
+    var retail=sheetSection(retailRows,["sku con (mã mới)","giá áp dụng"]),combo=sheetSection(comboRows,["sku combo con","sku con 1","sku con 2","sku con 3","tổng giá lẻ sku con","giá combo thương mại"]);
+    if(!retail||!combo)return null;
+    var r=readSkuGroups(retail,"sku con (mã mới)","giá áp dụng"),c=readSkuGroups(combo,"sku combo con","giá combo thương mại");
+    return Object.keys(c).map(function(id){
+      var entries=c[id],entry=entries[0],row=entry.row,flags=[];
+      if(entries.length!==1)flags.push("Mã combo trùng");
+      var parts=["sku con 1","sku con 2","sku con 3"].map(function(k){return String(row[combo.header.indexOf(k)]||"").trim().toUpperCase();}).filter(Boolean);
+      if(parts.length<2)flags.push("Thiếu SKU thành phần");
+      var sum=0,valid=parts.length>=2;
+      parts.forEach(function(k){var found=r[k];if(!found||found.length!==1||found[0].price===null){valid=false;flags.push("SKU thành phần chưa xác định: "+k);}else sum+=found[0].price;});
+      if(!valid||!Number.isSafeInteger(sum))sum=null;
+      var stated=parseVnd(row[combo.header.indexOf("tổng giá lẻ sku con")]);
+      if(stated===null)flags.push("Tổng lẻ ghi trong combo không hợp lệ");
+      if(sum!==null&&stated!==null&&sum!==stated)flags.push("Tổng giá lẻ lệch");
+      if(entry.price===null)flags.push("Giá combo không hợp lệ");
+      if(sum!==null&&entry.price!==null&&entry.price>=sum)flags.push("Combo không tiết kiệm so với lẻ");
+      return {sku:id,sum:sum,stated:stated,price:entry.price,savings:sum!==null&&entry.price!==null?sum-entry.price:null,flags:flags};
+    });
+  }
+  function comboIntegrityPanel(){
+    if(!sourceState.files.retail||!sourceState.files.combo)return '<p class="care-note">Nạp cả CSV giá lẻ và combo để kiểm tra tổng cấu hình. Không dùng giá SKU cha.</p>';
+    var data=auditComboRows(sourceState.files.retail.rows,sourceState.files.combo.rows);
+    if(!data||!data.length)return '<p class="notice">Thiếu bảng chi tiết SKU combo con hoặc trường thành phần. Không thể xác nhận đối chiếu.</p>';
+    var fmt=function(v){return v===null?"—":v.toLocaleString("vi-VN")+" ₫";};
+    var bad=data.filter(function(a){return a.flags.length;}).length;
+    return '<p class="source-line">'+data.length+' cấu hình · '+(data.length-bad)+' không phát hiện lệch số học · '+bad+' cần kiểm tra</p><p class="care-note">Chỉ so số học theo hai CSV đã nạp. Chưa xác nhận điều kiện voucher, mức giảm được duyệt, tồn kho, thành phần kỹ thuật hoặc giá checkout.</p><div style="overflow-x:auto" role="region" aria-label="Đối chiếu cấu hình combo" tabindex="0"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th scope="col">SKU combo</th><th scope="col">Tổng lẻ tính lại</th><th scope="col">Tổng lẻ ghi nhận</th><th scope="col">Giá combo</th><th scope="col">Tiết kiệm</th><th scope="col">Kết quả</th></tr></thead><tbody>'+data.map(function(a){return '<tr>'+[a.sku,fmt(a.sum),fmt(a.stated),fmt(a.price),fmt(a.savings),a.flags.length?a.flags.join("; "):"Khớp số học"].map(function(v){return '<td style="padding:8px;border-bottom:1px solid #ddd">'+h(v)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';
+  }
+
   function sourcePanel(){
     return '<article class="ops-panel" style="margin:20px 0"><p class="eyebrow">PRODUCT SOURCE · STAFF REFERENCE</p><h2>Tra cứu dữ liệu sản phẩm từ Google Sheets</h2><p>Chọn đúng một trong bốn tab của bảng COLORA SẢN PHẨM. Trong Google Sheets, chọn Tệp → Tải xuống → Giá trị được phân tách bằng dấu phẩy (.csv, trang tính hiện tại). Nạp bản mới nhất để đối chiếu tên, SKU, đá, finish, kỹ thuật, giá lẻ, combo và định mức.</p>'+
       notice('<strong>Chỉ dùng để đối chiếu nội bộ.</strong> Không phải bản công bố được Product/QC phê duyệt. Không nhập dữ liệu khách, BOM, giá vốn hoặc hồ sơ mật. Tệp được đọc trong trình duyệt, không gửi đi hoặc lưu vào bộ nhớ bền vững. Không tự động đồng bộ; tải CSV mới khi nguồn thay đổi. Ảnh nhúng và công thức không được CSV giữ lại.')+
@@ -122,7 +165,7 @@
       '<label for="product-source-file">Nạp CSV hoặc TSV</label><input id="product-source-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" style="display:block;max-width:100%;margin:8px 0">'+
       '<div class="progress-actions"><button type="button" class="btn btn-ghost" data-product-source-clear="1">Xóa dữ liệu phiên này</button></div>'+
       '<p id="product-source-error" role="alert">'+h(sourceState.error)+'</p><label for="product-source-search">Tìm tên, mã SKU, đá hoặc giá</label><input id="product-source-search" type="search" class="roleplay-textarea" style="min-height:0" value="'+h(sourceState.query)+'" placeholder="Tìm kiếm trong tab đã nạp">'+
-      '<div id="product-source-results" aria-live="polite">'+sourceResults()+'</div><h3 style="margin-top:24px">Đối chiếu giá theo đúng SKU</h3>'+priceAuditPanel()+'</article>';
+      '<div id="product-source-results" aria-live="polite">'+sourceResults()+'</div><h3 style="margin-top:24px">Đối chiếu giá theo đúng SKU</h3>'+priceAuditPanel()+'<h3 style="margin-top:24px">Kiểm tra tổng giá lẻ của combo</h3>'+comboIntegrityPanel()+'</article>';
   }
   function renderSource(){var main=document.getElementById("main-content");if(main&&document.getElementById("product-source-results"))main.innerHTML=catalog();}
   function loadSourceFile(file,type){
@@ -265,5 +308,5 @@
     if(name==="review")return review();
     return null;
   }
-  window.COLORA_OPS={render:render,click:handleClick,change:handleChange,input:handleInput,score:score,approved:approved,approvedPolicy:approvedPolicy,parseProductCsv:parseProductCsv,sourceHeader:sourceHeader,comparePriceRows:comparePriceRows,publicCatalog:function(){return websiteCatalog.map(function(a){return a.slice();});},parseVnd:parseVnd};
+  window.COLORA_OPS={render:render,click:handleClick,change:handleChange,input:handleInput,score:score,approved:approved,approvedPolicy:approvedPolicy,parseProductCsv:parseProductCsv,sourceHeader:sourceHeader,comparePriceRows:comparePriceRows,publicCatalog:function(){return websiteCatalog.map(function(a){return a.slice();});},parseVnd:parseVnd,auditComboRows:auditComboRows};
 })();
