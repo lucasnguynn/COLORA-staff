@@ -326,7 +326,7 @@ window.COLORA_LIBRARY = Object.freeze([
     {
       "title": "Vật liệu và hoàn thiện",
       "points": [
-        "COLORA SILVER là tiêu chuẩn nội bộ, ưu tiên GENIA276 Progold (Ý); hợp kim sterling 925 khác có thể dùng theo yêu cầu. Không khẳng định mọi SKU là Ag 930‰ hoặc xuất xứ thành phẩm Ý.",
+        "COLORA SILVER là tiêu chuẩn nội bộ, ưu tiên GENIA276 Progold (Ý); hợp kim sterling 925 khác có thể dùng theo yêu cầu. Theo công bố Progold được trang Chất liệu & Tiêu chuẩn dẫn ngày 12/01/2026, GENIA276 là bạc 925‰; không khẳng định mọi SKU có cùng tuổi bạc hoặc xuất xứ thành phẩm Ý.",
         "Ánh bạc: lớp lót palladium, lớp hoàn thiện rhodium; ánh vàng: gold-plated trên bạc; tùy cấu hình. Không sử dụng nickel trong quy trình hoàn thiện; không đồng nghĩa đảm bảo không dị ứng.",
         "Tài liệu nguồn bạc tái chế không phải chứng nhận độc lập cho toàn bộ thành phẩm."
       ]
