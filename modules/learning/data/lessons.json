@@ -365,7 +365,7 @@
     "url": "https://colora.vn/",
     "origin": "Nội dung có thông tin nội bộ, giả định kinh doanh và các khái niệm ngành; chỉ áp dụng claim theo hồ sơ SKU/giá live đã duyệt.",
     "teachback": {
-      "prompt": "Giới thiệu COLORA SILVER cho người chưa biết trang sức: tên hệ kim loại, Ag 930‰, công nghệ mạ phủ độc quyền và phạm vi RJC khác nhau thế nào?",
+      "prompt": "Giới thiệu COLORA SILVER cho người chưa biết trang sức: tiêu chuẩn vật liệu, hợp kim theo SKU, lớp hoàn thiện và phạm vi chứng từ nguyên liệu khác nhau thế nào?",
       "sample": "COLORA SILVER là tiêu chuẩn nội bộ ưu tiên GENIA276 Progold từ nguồn bạc tái chế; sterling 925 khác có thể dùng. Chứng từ nguyên liệu không chứng nhận cả thành phẩm; vật liệu và finish phải kiểm tra từng SKU."
     },
     "visual": {
@@ -415,7 +415,7 @@
       7,
       11
     ],
-    "learning_objective": "Phân biệt hợp kim GENIA276 Ag 930‰, lớp phủ COLORA SILVER, chứng nhận nguồn bạc và bằng chứng riêng SKU."
+    "learning_objective": "Phân biệt hợp kim nền, lớp phủ COLORA SILVER, chứng từ nguồn bạc và bằng chứng riêng SKU."
   },
   {
     "id": "08",
@@ -561,7 +561,7 @@
       "PERCEIVED VALUE | Khách thấy món có “đáng tiền” không: thiết kế, đá, chất liệu, hoàn thiện, cảm giác đeo, thông tin, uy tín, quà tặng, hậu mãi cùng đóng góp.",
       "GIÁ COLORA | Giá theo SKU, biến thể, thời điểm và điều kiện chương trình; đối chiếu nguồn hiện hành trước khi tư vấn.",
       "THU NHẬP TARGET | Chưa có khoảng lương tháng tối thiểu hoặc thu nhập trung bình của khách COLORA được kiểm chứng và phê duyệt làm tiêu chuẩn bắt buộc. Đừng tự đặt “thu nhập 20-40 triệu” hoặc suy trực tiếp từ giá món hàng.",
-      "CHÂN DUNG ĐƯỢC PHÉP DẠY | “Nhóm khách chính ưu tiên phụ nữ trẻ trưởng thành có nhu cầu và mức sẵn sàng chi tiêu phù hợp món trang sức trong khoảng giá dự kiến khung giá kế hoạch trước đây” là giả thuyết thị trường, cần nghiên cứu thực tế.",
+      "CHÂN DUNG ĐƯỢC PHÉP DẠY | “Nhóm khách chính ưu tiên phụ nữ trẻ trưởng thành có nhu cầu và mức sẵn sàng chi tiêu phù hợp món trang sức phù hợp giá từng SKU hiện hành” là giả thuyết thị trường, cần nghiên cứu thực tế.",
       "HÀNH VI TỰ MUA VS TẶNG QUÀ | Một người có thể chi nhiều vào quà kỷ niệm nhưng ít cho món tự mua, hoặc ngược lại; không dùng thu nhập làm thước đo cảm xúc.",
       "PHẢN ĐỐI “ĐẮT” | Có thể là không đủ ngân sách, chưa hiểu kỹ thuật, không phù hợp gu, thiếu tin thương hiệu mới, hoặc đã có lựa chọn khác. Phải xác định nguyên nhân trước khi giải thích.",
       "NGHIÊN CỨU THU NHẬP | Nếu cần xây target income, hãy thu thập dữ liệu tự nguyện, đủ cỡ mẫu, xem nghề nghiệp, ngân sách, giá đã mua, mức sẵn trả và phân khúc thực tế. Không dùng số không có căn cứ làm đáp án.",
@@ -575,7 +575,7 @@
     },
     "visual": {
       "kicker": "GIÁ DỰ KIẾN • KHÁC VỚI INCOME",
-      "title": "khung giá kế hoạch trước đây là khoảng giá sản phẩm dự kiến của COLORA",
+      "title": "Khung giá kế hoạch không phải giá niêm yết",
       "layout": "compare",
       "metric": {
         "from": "2,3 triệu",
@@ -596,7 +596,7 @@
           "detail": "Mức khách sẵn trả khi cảm thấy sản phẩm phù hợp"
         }
       ],
-      "note": "Không suy ra mức thu nhập khách mục tiêu từ khoảng giá khung giá kế hoạch trước đây. Giá chính thức cần xem theo từng SKU."
+      "note": "Không suy ra mức thu nhập khách mục tiêu từ khung giá kế hoạch. Giá chính thức cần xem theo từng SKU."
     },
     "essential_point_indices": [
       0,
@@ -850,7 +850,7 @@
       "OPAL | Mohs khoảng 5-6,5, độ dai thấp đến vừa, nhạy với nhiệt/thay đổi môi trường ở một số dạng. Có thể phù hợp hoa tai/mặt dây hoặc đeo thận trọng, không tự hứa mọi nhẫn opal lý tưởng cho đeo liên tục.",
       "MÀU KHÔNG QUY ĐỊNH LOÀI | Sapphire có thể nhiều màu; spinel, garnet và tourmaline cũng có phổ màu rộng. Không xác định tên đá dựa trên một ảnh hoặc tên màu marketing.",
       "ƯU TIÊN THEO SỬ DỤNG | Đối với nhẫn đeo thường xuyên: ưu tiên đá có khả năng chịu trầy, chống mẻ và ổn định phù hợp; với hoa tai/mặt dây: có thể cân nhắc đa dạng hơn nếu thông tin chăm sóc rõ ràng.",
-      "KHOẢNG GIÁ KHÔNG QUY ĐỊNH LOÀI | Dải giá dự kiến COLORA khung giá kế hoạch trước đây cho sản phẩm hoàn thiện; chi phí viên đá chỉ là một phần, không tự xác định loại đá 'mặc định' cho mọi mẫu.",
+      "KHOẢNG GIÁ KHÔNG QUY ĐỊNH LOÀI | Giá COLORA được xác định theo từng SKU thành phẩm; chi phí viên đá chỉ là một phần, không tự xác định loại đá 'mặc định' cho mọi mẫu.",
       "REFRACTIVE INDEX (RI) | Chỉ số khúc xạ đo cách ánh sáng truyền và bị bẻ hướng trong khoáng vật; là thông số hỗ trợ định danh khi được đo bằng thiết bị phù hợp, không là điểm số chất lượng cao-thấp. Ví dụ tham chiếu GIA: sapphire RI 1,762-1,770; spinel khoảng 1,718; topaz 1,619-1,627.",
       "SPECIFIC GRAVITY (SG) | Tỷ trọng/khối lượng riêng tương đối giải thích vì sao hai viên cùng carat có thể khác thể tích. Ví dụ GIA: sapphire SG khoảng 4,00; spinel 3,60; topaz 3,53; aquamarine 2,72; quartz 2,66.",
       "KHÚC XẠ KÉP & PLEOCHROISM | Một số đá có birefringence và thể hiện màu theo hướng quan sát khác nhau. Ví dụ tourmaline RI khoảng 1,624-1,644, birefringence 0,018-0,040; một viên quay góc có thể cho màu và độ sáng khác.",
@@ -994,7 +994,7 @@
       "DEFECT GATE (ĐỀ XUẤT QC) | Đánh giá chips, vết nứt tới bề mặt, bao thể sát vùng chấu, vết trầy, girdle quá mỏng. Khuyết tật khác nhau về mức nguy hiểm; cần tiêu chí chấp nhận theo SKU, không từ chối mọi bao thể tự nhiên.",
       "WEARABILITY & SETTING | Mẫu nhẫn đeo nhiều cần chịu va đập tốt hơn mặt dây ít tiếp xúc; pear/marquise cần bảo vệ đầu nhọn; viên sâu có thể mâu thuẫn thiết kế low-profile. Quyết định trên cả viên và ổ đá.",
       "SUPPLIER TRACEABILITY (ĐỀ XUẤT QC) | Mã lô, ảnh viên thực tế, thông số, đơn giá, chứng từ và quyền kiểm tra/đổi trả là các cơ chế hữu ích để tránh mua sai; mức áp dụng còn cần chủ sở hữu quy trình phê duyệt.",
-      "GIÁ & KHẢ NĂNG NGUỒN CUNG | Dải giá thành phẩm dự kiến COLORA là khung giá kế hoạch trước đây, không phải ngân sách cho đá. Mỗi concept có dự toán viên đá riêng trong brief nội bộ, cần so với nguồn hàng, chất lượng, thời gian và khả năng hoàn thiện. Không công khai chi phí đầu vào hoặc điều khoản nhà cung cấp trên website học công khai.",
+      "GIÁ & KHẢ NĂNG NGUỒN CUNG | Giá bán thành phẩm không phải ngân sách cho đá. Mỗi concept có dự toán viên đá riêng trong brief nội bộ, cần so với nguồn hàng, chất lượng, thời gian và khả năng hoàn thiện. Không công khai chi phí đầu vào hoặc điều khoản nhà cung cấp trên website học công khai.",
       "CHỨNG THƯ & QUYỀN CÔNG BỐ | Product COA và gem lab report có phạm vi khác nhau. Yêu cầu chứng thư, testing/lấy mẫu, phân loại xử lý theo giá trị và rủi ro cần được duyệt. Không hứa mọi viên nhỏ đều có chứng thư GIA.",
       "THANG QUYẾT ĐỊNH ĐỀ XUẤT | 1) Đúng loài đá và chứng từ; 2) đúng màu/thẩm mỹ; 3) đúng L×W×D và cấu trúc giữ đá; 4) không có lỗi nghiêm trọng; 5) nguồn cung/giá/lead time phù hợp; 6) được duyệt và lưu phiên bản. Đây là checklist đề nghị để nhân viên học, chưa là tiêu chuẩn mua hàng chính thức."
     ],
