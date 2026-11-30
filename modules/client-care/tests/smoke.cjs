@@ -30,7 +30,9 @@ for(const g of intelligence.gems){assert.ok(g.sources.length>0);assert.ok(g.sour
 
 assert.ok(data && Array.isArray(data.lessons));
 assert.equal(data.lessons.length,13);
-assert.equal(data.scripts.length,18);
+assert.equal(data.scripts.length,27);
+assert.equal(new Set(data.scripts.map(s=>s.id)).size,27);
+for(const id of ['s19','s20','s21','s22','s23','s24','s25','s26','s27'])assert(data.scripts.some(s=>s.id===id&&s.reply&&s.check));
 assert.equal(data.questions.length,66);
 assert.equal(data.cases.length,6);
 const lessonIds=new Set(data.lessons.map(l=>l.id));
