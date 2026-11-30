@@ -800,7 +800,7 @@
     "q": "Khoảng giá dự kiến mới nhất của COLORA là bao nhiêu, và cần hiểu thế nào?",
     "a": [
       "Dải giá phổ biến trên thị trường demi-fine được COLORA dùng làm chuẩn đầu vào",
-      "Dải kế hoạch khung giá kế hoạch trước đây, không phải giá niêm yết mọi SKU.",
+      "Khung giá kế hoạch không phải giá niêm yết mọi SKU.",
       "Ngưỡng chi tiêu tối thiểu đã được xác nhận của khách hàng mục tiêu",
       "Kết quả khảo sát khách xác nhận mức sẵn lòng chi bình quân của nhóm tuổi chính"
     ],
@@ -1372,7 +1372,7 @@
     "q": "Trong COLORA SILVER, công nghệ mạ phủ độc quyền khác vật liệu GENIA276 Ag 930‰ ở điểm nào?",
     "a": [
       "Lớp phủ quyết định hàm lượng bạc tinh khiết của hợp kim nền",
-      "GENIA276 Ag 930‰ là nền; mạ phủ độc quyền là công nghệ bề mặt.",
+      "GENIA276 là một hợp kim nền; mạ phủ là công nghệ bề mặt.",
       "GENIA276 là tên lớp phủ; Ag 930‰ chỉ màu hoàn thiện bên ngoài",
       "Lớp phủ độc quyền thay thế nhu cầu hướng dẫn chăm sóc và kiểm tra hao mòn"
     ],
@@ -2051,7 +2051,7 @@
     "pillar": "KHÁCH HÀNG",
     "topic": "Income, ngân sách & giá trị",
     "chapter": "10",
-    "q": "Trong nghiên cứu khách hàng COLORA, dải giá dự kiến khung giá kế hoạch trước đây được dùng như thế nào?",
+    "q": "Trong nghiên cứu khách hàng COLORA, khung giá kế hoạch được dùng như thế nào?",
     "a": [
       "Như dải thu nhập cá nhân mà COLORA đặt làm tiêu chí tuyển khách mục tiêu",
       "Như mức chi tiêu trung bình đã ghi nhận qua khách mua thực tế",
@@ -2061,7 +2061,7 @@
     "key": [
       3
     ],
-    "why": "Khung giá dự kiến khung giá kế hoạch trước đây dùng để xây giả thuyết phân khúc, không thay dữ liệu thu nhập, willingness to pay hoặc giá của từng SKU.",
+    "why": "Khung giá kế hoạch dùng để xây giả thuyết phân khúc, không thay dữ liệu thu nhập, willingness to pay hoặc giá của từng SKU.",
     "apply": "Khi phân tích target customer, tách giá dự kiến, ngân sách khách tự cho biết và thu nhập đã được khảo sát.",
     "source": "PRICE",
     "status": "ĐÃ CẬP NHẬT NỘI BỘ",
