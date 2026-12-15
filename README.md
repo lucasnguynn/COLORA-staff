@@ -1,3 +1,11 @@
+## Đồng bộ dữ liệu 15/12/2026 - Drive nội bộ + colora.vn
+
+- Client Care › Thư viện sản phẩm: ảnh chụp colora.vn ngày 15/12/2026, 15 thiết kế + combo Đan & Dương, một dòng cho mỗi biến thể (28 dòng). Giá 27/27 biến thể khớp sheet COLORA SẢN PHẨM (sửa 14/12/2026). Các điểm lệch mã/thông số giữa website và sheet được gắn cảnh báo (R03, R04, R05, R06, N01 thiếu SKU trên website; N03, N05, B03 khác mã; trọng lượng R01/R03/R04/R06 lệch trong sheet).
+- Công cụ nạp CSV nhận tiêu đề cột mới "SKU" của tab Giá sản phẩm (lẻ), tương đương "SKU con (mã mới)" cũ.
+- Chính sách: thanh toán thêm ShopeePay/SPayLater (cập nhật 06/12/2026), phần còn lại của đơn cọc trả cho đơn vị giao hàng; COLORA Care mạ lại lần đầu miễn phí trong 24 tháng; FAQ hỗ trợ kiểm định cho sản phẩm từ 5.000.000 ₫.
+- Vật liệu: GENIA276 Progold Ag 930‰ là hợp kim chính (sửa ghi chú cũ "925‰"); không nêu tình trạng xử lý đá trong nội dung công khai.
+- Thư viện: thêm bài "Cập nhật vận hành tháng 12/2026" từ biên bản họp 02/12, 08/12, 15/12 (không đưa nhận xét cá nhân).
+
 ## Operations Playbook V3 - Action First
 
 - Six common work situations appear before the full Operations directory. Employees can search, filter or expand the complete 20-procedure list without opening additional websites.

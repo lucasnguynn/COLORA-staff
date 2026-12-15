@@ -220,8 +220,8 @@ try{
   await page.keyboard.press('Escape');
   await page.setViewportSize({width:1440,height:900});
   await page.locator('[data-view="library"].nav-btn').click();
-  assert.equal(await page.locator('.library-card').count(),12);
-  for(const id of ['commerce-offers','commerce-delivery','commerce-aftercare','commerce-product-standards'])assert.equal(await page.locator('.library-card[data-resource="'+id+'"]').count(),1,'Missing updated commercial reference '+id);
+  assert.equal(await page.locator('.library-card').count(),13);
+  for(const id of ['commerce-offers','commerce-delivery','commerce-aftercare','commerce-product-standards','ops-update-2026-12'])assert.equal(await page.locator('.library-card[data-resource="'+id+'"]').count(),1,'Missing updated commercial reference '+id);
   await page.locator('#library-search').fill('giac cat');
   assert((await page.locator('.library-card').count())>0);
   await page.locator('#library-search').fill('');

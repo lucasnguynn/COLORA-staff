@@ -153,7 +153,7 @@ window.COLORA_DATA = {
         },
         {
           "h": "Tại sao bạc có thể xỉn",
-          "p": "Bề mặt bạc có thể thay đổi khi tiếp xúc với môi trường, hóa chất và ma sát. Lớp phủ có thể cải thiện trải nghiệm nhưng không phải sự đảm bảo vĩnh viễn. Vệ sinh cơ bản khác với đánh bóng, mạ lại hay phục hồi chuyên sâu; dịch vụ có thể phải kiểm tra và báo phí."
+          "p": "Bề mặt bạc có thể thay đổi khi tiếp xúc với môi trường, hóa chất và ma sát. Lớp phủ có thể cải thiện trải nghiệm nhưng không phải sự đảm bảo vĩnh viễn. Vệ sinh cơ bản khác với đánh bóng hay phục hồi chuyên sâu. COLORA Care: kiểm tra và vệ sinh cơ bản miễn phí 24 tháng; mạ lại miễn phí lần đầu cho mỗi sản phẩm trong 24 tháng kể từ ngày nhận, các lần sau và dịch vụ chuyên sâu được kiểm tra, báo phí trước."
         }
       ],
       "checks": [
@@ -227,7 +227,7 @@ window.COLORA_DATA = {
         },
         {
           "h": "Giao hàng và thanh toán",
-          "p": "Giao tiêu chuẩn trong nước miễn phí; chuẩn bị hàng sẵn 24–48 giờ làm việc, vận chuyển dự kiến 1–2 ngày khu vực chính hoặc 3–5 ngày khu vực khác. Ahamove/đối tác; quốc tế qua Client Care. Kiểm hàng trước ký nhận không đồng nghĩa COD. Thanh toán chuyển khoản doanh nghiệp, VNQR, MoMo/Ví Trả Sau theo checkout; cọc với đơn đủ điều kiện."
+          "p": "Giao tiêu chuẩn trong nước miễn phí; chuẩn bị hàng sẵn 24–48 giờ làm việc, vận chuyển dự kiến 1–2 ngày khu vực chính hoặc 3–5 ngày khu vực khác. Ahamove/đối tác; quốc tế qua Client Care. Kiểm hàng trước ký nhận không đồng nghĩa COD. Thanh toán chuyển khoản doanh nghiệp, VNQR, MoMo (kèm Ví Trả Sau) hoặc ShopeePay (kèm SPayLater) theo checkout; trả đủ hoặc cọc với đơn đủ điều kiện, phần còn lại trả cho đơn vị giao hàng khi nhận."
         },
         {
           "h": "Voucher, combo và giá",
@@ -371,7 +371,7 @@ window.COLORA_DATA = {
         },
         {
           "h": "Version control cho chính sách",
-          "p": "Chính sách bảo hành và đổi trả phải có mã phiên bản, ngày hiệu lực, người duyệt và cách truy cập đáng tin cậy. Các chính sách colora.vn đã truy cập được khi đối chiếu 30/11/2026; dùng ngày cập nhật và nội dung trực tiếp, không suy diễn ngày hiệu lực nếu chưa nêu. Khi có thay đổi, cập nhật đồng thời FAQ, PDP, thư viện kịch bản, thẻ bảo hành và nội dung quảng cáo."
+          "p": "Chính sách bảo hành và đổi trả phải có mã phiên bản, ngày hiệu lực, người duyệt và cách truy cập đáng tin cậy. Các chính sách colora.vn đã truy cập được khi đối chiếu 15/12/2026; dùng ngày cập nhật và nội dung trực tiếp, không suy diễn ngày hiệu lực nếu chưa nêu. Khi có thay đổi, cập nhật đồng thời FAQ, PDP, thư viện kịch bản, thẻ bảo hành và nội dung quảng cáo."
         }
       ],
       "checks": [
@@ -490,7 +490,7 @@ window.COLORA_DATA = {
         },
         {
           "h": "Bằng chứng chính sách phải có hiệu lực",
-          "p": "Thông tin giao hàng, đổi trả, sửa chữa, bảo hành 24 tháng hoặc dịch vụ miễn phí phải trích từ bản điều khoản đã duyệt có ngày áp dụng. Chính sách công khai cập nhật 24/11/2026 đã được đối chiếu ngày 30/11/2026; giữ đúng điều kiện và phạm vi, không suy diễn quyền lợi hoặc điều khoản chưa công bố. Nếu policy thay đổi, cập nhật tất cả điểm chạm: PDP, FAQ, landing page, email, Zalo và kịch bản tư vấn."
+          "p": "Thông tin giao hàng, đổi trả, sửa chữa, bảo hành 24 tháng hoặc dịch vụ miễn phí phải trích từ bản điều khoản đã duyệt có ngày áp dụng. Chính sách công khai cập nhật 24/11/2026 (thanh toán 06/12/2026) đã được đối chiếu ngày 15/12/2026; giữ đúng điều kiện và phạm vi, không suy diễn quyền lợi hoặc điều khoản chưa công bố. Nếu policy thay đổi, cập nhật tất cả điểm chạm: PDP, FAQ, landing page, email, Zalo và kịch bản tư vấn."
         },
         {
           "h": "Xử lý xung đột giữa tăng chuyển đổi và sự thật",
@@ -719,7 +719,7 @@ window.COLORA_DATA = {
       "type": "Bảo hành",
       "title": "Khách hỏi bạc xỉn màu có được bảo hành miễn phí?",
       "intent": "Phân biệt lỗi sản xuất và hao mòn.",
-      "reply": "COLORA bảo hành 24 tháng kể từ ngày nhận đối với lỗi vật liệu, kết cấu hoặc chế tác được xác định sau kiểm tra. Bạc xỉn tự nhiên hoặc lớp phủ thay đổi trong quá trình sử dụng không mặc định là lỗi bảo hành. COLORA hỗ trợ kiểm tra và vệ sinh cơ bản miễn phí; nếu cần mạ lại hay sửa chữa, mình sẽ báo phương án và chi phí trước.",
+      "reply": "COLORA bảo hành 24 tháng kể từ ngày nhận đối với lỗi vật liệu, kết cấu hoặc chế tác được xác định sau kiểm tra. Bạc xỉn tự nhiên hoặc lớp phủ thay đổi trong quá trình sử dụng không mặc định là lỗi bảo hành. COLORA hỗ trợ kiểm tra và vệ sinh cơ bản miễn phí trong 24 tháng, và mạ lại miễn phí lần đầu cho mỗi sản phẩm trong 24 tháng kể từ ngày nhận. Nếu cần mạ lại lần sau hay sửa chữa, mình sẽ báo phương án và chi phí trước.",
       "check": "Không kết luận nguyên nhân khi chưa kiểm tra; vận chuyển hai chiều miễn phí trong phạm vi bảo hành."
     }
   ],
@@ -1749,7 +1749,7 @@ window.COLORA_DATA = {
     {
       "name": "Thanh toán",
       "url": "https://colora.vn/pages/chinh-sach-thanh-toan",
-      "desc": "Chuyển khoản, VNQR, MoMo và Ví Trả Sau; xác nhận phương thức và điều kiện cọc tại checkout."
+      "desc": "Chuyển khoản, VNQR, MoMo (Ví Trả Sau) và ShopeePay (SPayLater), cập nhật 06/12/2026; xác nhận phương thức và điều kiện cọc tại checkout."
     },
     {
       "name": "Điều khoản dịch vụ",
