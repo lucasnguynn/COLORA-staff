@@ -113,7 +113,7 @@ for(const page of ["home","learn","scripts","cases","resources","progress","prac
 }
 assert.ok(app.route("cases").includes("Viên đá có dấu hiệu lỏng"));
 assert.ok(app.route("resources").includes("Chính sách công khai"));
-assert.ok(app.route("resources").includes("30/11/2026"));
+assert.ok(app.route("resources").includes("15/12/2026"));
 assert.ok(app.route("resources").includes("chinh-sach-thanh-toan"));
 assert.ok(!app.route("resources").includes("Coming Soon"));
 assert.ok(app.route("intelligence").includes("Topaz"));

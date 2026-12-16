@@ -159,9 +159,12 @@ export function makeSearchIndex(root,{approvedOverride}={}){
     a.reply,[a.question,a.reply,a.avoid].join(' '),
     'client-care/intelligence',3);
   const ops=readGlobal('modules/client-care/ops.js','COLORA_OPS');
-  for(const a of ops.publicCatalog())put('website-product-'+a[0],'Client Care',a[1]+' - '+a[0],
-    'Giá website tham chiếu ngày 30/11/2026: '+a[4]+'. '+a[5],
-    [a[0],a[1],a[3],a[4],a[5]].join(' '),'client-care/catalog',6);
+  // The catalog lists one row per variant; index one entry per design code.
+  const designs=new Map();
+  for(const a of ops.publicCatalog()){if(!designs.has(a[0]))designs.set(a[0],[]);designs.get(a[0]).push(a);}
+  for(const [code,rows] of designs)put('website-product-'+code,'Client Care',rows[0][1]+' - '+code,
+    'Giá website tham chiếu ngày 15/12/2026: '+[...new Set(rows.map(a=>a[4]))].join(' / ')+'. '+rows.map(a=>a[5]).join(' | '),
+    rows.map(a=>[a[0],a[1],a[3],a[4],a[5]].join(' ')).join(' '),'client-care/catalog',6);
   // Only approved public records, if present. The library presently has none.
   const approved=approvedOverride??readGlobal('modules/client-care/data/approved-public.js','COLORA_PUBLIC_RELEASES');
   for(const a of approved.products||[]){

@@ -74,8 +74,8 @@ window.COLORA_LIBRARY = Object.freeze([
     sections:[
       {title:'Khái niệm cần ghi nhớ',points:[
         'COLORA hoạt động trong phân khúc trang sức demi-fine, lấy đá màu làm điểm nhận diện.',
-        'COLORA SILVER ưu tiên GENIA276 Progold từ nguồn bạc tái chế; hợp kim sterling 925 khác có thể dùng theo yêu cầu. Thành phần và finish kiểm tra theo từng SKU.',
-        'Đá màu tự nhiên (natural) không có nghĩa mặc định là chưa xử lý (untreated). Luôn kiểm tra hồ sơ đá và thông tin công bố.',
+        'COLORA SILVER dùng hợp kim chính GENIA276 của Progold (Ý), Ag 930‰, từ nguồn bạc tái chế; một số chi tiết có thể dùng bạc sterling 925 theo yêu cầu thẩm mỹ và kỹ thuật. Thành phần và finish kiểm tra theo từng SKU.',
+        'Công bố công khai: 100% đá chủ là đá quý/đá bán quý tự nhiên. Website không nêu đá có xử lý hay không; không tự nói “chưa xử lý” với khách. Khi khách hỏi, chuyển Product đối chiếu hồ sơ viên đá.',
         'Thông tin về nguồn bạc hay nhà cung ứng không tự động đồng nghĩa mọi thành phẩm COLORA đều được cấp cùng chứng nhận.',
         'Khi giao tiếp với khách hàng, chỉ sử dụng thông số được xác nhận cho SKU đang bán.'
       ]},
@@ -182,9 +182,10 @@ window.COLORA_LIBRARY = Object.freeze([
   ],
   "sections": [
     {
-      "title": "Voucher tư vấn 8% | đối chiếu 30/11/2026",
+      "title": "Voucher tư vấn 8% | đối chiếu 15/12/2026",
       "points": [
-        "Tư vấn trực tiếp cùng chuyên viên COLORA: mã giảm 8% dành riêng cho khách, hiệu lực 3 ngày, mỗi số điện thoại một mã theo điều kiện chương trình.",
+        "Tư vấn trực tiếp cùng chuyên viên COLORA: mã giảm 8% dành riêng cho khách, hiệu lực 3 ngày, mỗi số điện thoại một mã theo điều kiện chương trình. Thanh thông báo website đang ghi “GIẢM 8% khi liên hệ tư vấn”.",
+        "Giá hiện hành 15/12/2026 (khớp sheet COLORA SẢN PHẨM): Dương 6.690.000; Thầm 2.490.000; Lượn 3.390.000–3.590.000; Sắc 2.590.000–3.190.000; Đan 3.390.000–3.690.000; Ánh 4.290.000; An 3.890.000; Giao 1.990.000; Tĩnh 2.790.000; Hạt Nắng 8.890.000; Yên 3.890.000–4.090.000; Ban Mai 6.790.000; Sóng 5.690.000; 1314 5.201.314; Nhịp 4.690.000; combo Đan & Dương 9.880.000 ₫. Tra đúng biến thể trong Client Care › Thư viện sản phẩm.",
         "Xác nhận SKU, giá hiện hành, số tiền giảm và tổng thanh toán trước khi gửi khách. Không mặc định mã cộng dồn với combo hoặc ưu đãi khác. Kiểm tra điều kiện chương trình và checkout.",
         "Không tự gia hạn, cấp lại mã hoặc hứa mức 10%/15% từ bảng định mức. Chỉ xác nhận chiến dịch đang có hiệu lực và được cấp quyền."
       ]
@@ -213,7 +214,7 @@ window.COLORA_LIBRARY = Object.freeze([
   "id": "commerce-delivery",
   "category": "Khách hàng",
   "title": "Giao nhận, thanh toán & kiểm hàng",
-  "summary": "Chính sách công bố cập nhật 24/11/2026; đối chiếu 30/11/2026.",
+  "summary": "Giao hàng cập nhật 24/11/2026, thanh toán cập nhật 06/12/2026; đối chiếu 15/12/2026.",
   "tags": [
     "giao hàng",
     "Ahamove",
@@ -221,6 +222,8 @@ window.COLORA_LIBRARY = Object.freeze([
     "quốc tế",
     "VNQR",
     "MoMo",
+    "ShopeePay",
+    "SPayLater",
     "đặt cọc",
     "COD"
   ],
@@ -238,8 +241,8 @@ window.COLORA_LIBRARY = Object.freeze([
     {
       "title": "Thanh toán",
       "points": [
-        "Chuyển khoản doanh nghiệp, VNQR, MoMo và Ví Trả Sau MoMo theo tùy chọn checkout; không mặc định COD/thẻ. Điều kiện Ví Trả Sau do MoMo/đối tác quy định.",
-        "Trả đủ hoặc đặt cọc nếu sản phẩm đủ điều kiện; số cọc, dư và thời điểm thanh toán xác nhận theo đơn. Nếu COLORA không thực hiện được đơn, hoàn đầy đủ cọc.",
+        "Chuyển khoản doanh nghiệp, VNQR, ví MoMo (kèm Ví Trả Sau) và ví ShopeePay (kèm SPayLater) theo tùy chọn checkout; không mặc định COD/thẻ. Điều kiện Ví Trả Sau và SPayLater do MoMo, ShopeePay và đối tác quy định.",
+        "Trả đủ hoặc đặt cọc nếu đơn đủ điều kiện; số cọc và số còn lại hiển thị tại checkout, phần còn lại trả cho đơn vị giao hàng khi nhận. Nếu COLORA không thực hiện được đơn, hoàn đầy đủ cọc.",
         "Giá VND đã gồm VAT theo điều khoản; phí đặc biệt xác nhận trước. Không yêu cầu OTP, mật khẩu, thông tin thẻ; không chuyển tài khoản cá nhân. Hoàn tiền theo phương thức ban đầu hoặc tài khoản xác nhận; thời điểm tiền về tùy ngân hàng/ví."
       ]
     },
@@ -257,7 +260,7 @@ window.COLORA_LIBRARY = Object.freeze([
   "id": "commerce-aftercare",
   "category": "Khách hàng",
   "title": "Đổi trả, hoàn tiền, bảo hành & COLORA Care",
-  "summary": "Các mốc và điều kiện theo chính sách công bố 24/11/2026.",
+  "summary": "Các mốc và điều kiện theo chính sách công bố 24/11/2026, đối chiếu 15/12/2026 (gồm mạ lại lần đầu miễn phí).",
   "tags": [
     "24 tháng",
     "48 giờ",
@@ -282,7 +285,7 @@ window.COLORA_LIBRARY = Object.freeze([
       "points": [
         "24 tháng từ ngày nhận, lỗi vật liệu/kết cấu/chế tác được xác định sau kiểm tra; vận chuyển hai chiều miễn phí trong phạm vi bảo hành.",
         "Không miễn phí mặc định đối với xỉn tự nhiên, hao mòn, trầy móp, lớp phủ thay đổi, va đập, hóa chất, thất lạc do tác động ngoài, can thiệp bên khác hoặc đặc điểm tự nhiên đã công bố.",
-        "Kiểm tra và vệ sinh cơ bản miễn phí; đánh bóng sâu, mạ lại, sửa biến dạng, thay linh kiện/đá báo phí trước. Kiểm tra trong 3 ngày làm việc từ tiếp nhận, sửa 5–7 ngày làm việc từ xác nhận phương án, có thể lâu hơn khi cần linh kiện.",
+        "COLORA Care: kiểm tra và vệ sinh cơ bản miễn phí trong 24 tháng; mạ lại MIỄN PHÍ lần đầu cho mỗi sản phẩm trong 24 tháng kể từ ngày nhận, các lần sau báo phí. Đánh bóng sâu, sửa biến dạng, thay linh kiện/đá báo phí trước. Kiểm tra trong 3 ngày làm việc từ tiếp nhận, sửa 5–7 ngày làm việc từ xác nhận phương án, có thể lâu hơn khi cần linh kiện.",
         "Thời gian bảo hành không tính thời hạn bảo hành; từ 3 lần bảo hành vẫn không khắc phục lỗi trong hạn: đổi tương tự hoặc hoàn tiền theo chính sách."
       ]
     },
@@ -309,7 +312,7 @@ window.COLORA_LIBRARY = Object.freeze([
   "id": "commerce-product-standards",
   "category": "Sản phẩm",
   "title": "COLORA SILVER, đá quý & xác thực - tiêu chuẩn hiện hành",
-  "summary": "Thay thế hướng dẫn cũ về toàn bộ launch dùng Ag 930‰.",
+  "summary": "Đối chiếu trang Chất liệu & Tiêu chuẩn, FAQ và sheet COLORA SẢN PHẨM ngày 15/12/2026.",
   "tags": [
     "GENIA276",
     "925",
@@ -326,7 +329,7 @@ window.COLORA_LIBRARY = Object.freeze([
     {
       "title": "Vật liệu và hoàn thiện",
       "points": [
-        "COLORA SILVER là tiêu chuẩn nội bộ, ưu tiên GENIA276 Progold (Ý); hợp kim sterling 925 khác có thể dùng theo yêu cầu. Theo công bố Progold được trang Chất liệu & Tiêu chuẩn dẫn ngày 12/01/2026, GENIA276 là bạc 925‰; không khẳng định mọi SKU có cùng tuổi bạc hoặc xuất xứ thành phẩm Ý.",
+        "COLORA SILVER là hệ tiêu chuẩn vật liệu bạc và hoàn thiện của COLORA. Hợp kim chính là GENIA276 của Progold (Ý), Ag 930‰, từ nguồn bạc tái chế; bạc sterling 925 có thể dùng cho chi tiết theo yêu cầu kỹ thuật. Theo sheet: nhẫn, N04 Hạt Nắng và B04 Sóng ghi hợp kim bạc 930‰; các dây chuyền và vòng tay khác ghi GENIA276 930‰ chủ đạo, phối sterling 925‰ ở chi tiết phù hợp. Không gọi COLORA SILVER là một hàm lượng cố định; không nói thành phẩm sản xuất tại Ý.",
         "Ánh bạc: lớp lót palladium, lớp hoàn thiện rhodium; ánh vàng: gold-plated trên bạc; tùy cấu hình. Không sử dụng nickel trong quy trình hoàn thiện; không đồng nghĩa đảm bảo không dị ứng.",
         "Tài liệu nguồn bạc tái chế không phải chứng nhận độc lập cho toàn bộ thành phẩm."
       ]
@@ -334,9 +337,9 @@ window.COLORA_LIBRARY = Object.freeze([
     {
       "title": "Đá và chứng nhận",
       "points": [
-        "Đá chủ tự nhiên ở thiết kế có đá chủ; đá trang trí CZ/moissanite không phải kim cương, không mặc định là đá tự nhiên. Tuyển đá thô theo vùng màu, độ trong, độ lành và hình khối, cắt riêng theo thiết kế.",
-        "Ruby/sapphire: không xử lý hoặc nhiệt theo danh mục. Riêng topaz tự nhiên, COLORA chấp nhận xử lý thông dụng được thừa nhận, ví dụ chiếu xạ kết hợp nhiệt cho topaz xanh theo hồ sơ từng viên; không suy phương pháp từ tên màu. Không chấp nhận nhuộm/phủ màu hoặc mở rộng ngoại lệ sang đá khác. FAQ hiện chưa đồng bộ ngoại lệ này; đối chiếu trang Chất liệu & Tiêu chuẩn trước tư vấn. Dấu '-' không đồng nghĩa untreated.",
-        "Cấp tuyển chọn Selected, Elevated, Exceptional; không tự suy cấp từ tên khoáng vật hay treatment. Certificate of Authenticity do COLORA phát hành, gồm thông tin sản phẩm, mã/loại đá, xử lý, bạc và finish; không phải chứng thư phòng lab."
+        "Cam kết công khai: 100% đá chủ là đá quý hoặc đá bán quý tự nhiên. Đá trang trí hiện là Moissanite (đá nhân tạo), không phải kim cương và không thuộc cam kết đá chủ tự nhiên. Tuyển đá thô theo vùng màu, độ trong, độ lành và hình khối, cắt riêng theo thiết kế.",
+        "Từ 01/12/2026, website, PDP, FAQ và trang chất liệu không nêu đá có xử lý hay không. Khi tư vấn, không tự khẳng định “chưa xử lý” hay suy phương pháp xử lý từ tên màu; nếu khách hỏi, ghi nhận SKU và chuyển Product đối chiếu hồ sơ viên đá trước khi trả lời. Dấu '-' trong bảng không đồng nghĩa untreated.",
+        "Cấp tuyển chọn Selected, Elevated, Exceptional; không tự suy cấp từ tên khoáng vật hay treatment. Certificate of Authenticity do COLORA phát hành, ghi thông tin sản phẩm, mã đá, loại đá, vật liệu bạc và phương pháp hoàn thiện; không phải chứng thư phòng lab. FAQ: COLORA hỗ trợ kiểm định cho dòng sản phẩm từ 5.000.000 ₫ trở lên; xác nhận tài liệu hiện có trước khi hứa."
       ]
     },
     {
@@ -346,6 +349,60 @@ window.COLORA_LIBRARY = Object.freeze([
         "https://colora.vn/pages/colora-materials",
         "https://colora.vn/pages/authenticity",
         "https://colora.vn/pages/the-craft-of-light"
+      ]
+    }
+  ]
+},
+{
+  "id": "ops-update-2026-12",
+  "category": "Vận hành",
+  "title": "Cập nhật vận hành tháng 12/2026",
+  "summary": "Tổng hợp từ biên bản họp 02/12, 08/12 và 15/12/2026 trên Drive nội bộ; đối chiếu 15/12/2026.",
+  "tags": [
+    "cập nhật",
+    "họp",
+    "stock",
+    "media",
+    "content",
+    "tiktok",
+    "client care",
+    "tháng 12",
+    "deadline"
+  ],
+  "sections": [
+    {
+      "title": "Mốc thời gian sắp tới",
+      "points": [
+        "Thứ 7, 19/12/2026: hoàn thiện quy trình cập nhật thông tin khách hàng (Client Care).",
+        "Trước 31/12/2026: có clip giới thiệu COLORA; mục tiêu 7–8 video trong hai tuần cuối tháng 12 (Content).",
+        "Thứ 4, 30/12/2026 (dự kiến): buổi chụp STOCK 2, chụp các thiết kế còn lại và hoàn thiện ảnh đã chụp ở STOCK 1. Đang cân nhắc tách thành hai buổi để giữ chất lượng.",
+        "Chiến dịch 14/02 cần ảnh có người mẫu; lên kế hoạch riêng cho phần này (Media)."
+      ]
+    },
+    {
+      "title": "Việc đang triển khai theo nhóm",
+      "points": [
+        "Media: kế hoạch truyền thông hai tuần cuối tháng 12 (ảnh, carousel, video, seeding, quảng cáo) và kế hoạch chụp stock; đăng 2–3 bài mỗi tuần; tìm đơn vị color grading và seeding chất lượng.",
+        "Content: chốt định hướng nội dung kênh. TikTok khoảng 70% trả lời câu hỏi của khách về sản phẩm, 30% kể chuyện thương hiệu; trẻ trung, gần gũi, là nơi khách tin cậy thay vì chỉ giới thiệu sản phẩm.",
+        "Client Care: kịch bản trả lời và tin nhắn tự động; quy trình làm việc với khách gồm thời gian trả lời ước tính và phương án khi trả lời chậm, để không bỏ lỡ quyết định mua theo cảm xúc của khách.",
+        "Product & Website: hoàn thiện sản phẩm và cập nhật hình ảnh sản phẩm lên colora.vn.",
+        "Vận hành: liên kết thêm đơn vị thanh toán và giao hàng, nhập SKU, xuất nhập kho, thủ tục cuối năm và quy trình làm việc chung."
+      ]
+    },
+    {
+      "title": "Bài học từ buổi chụp STOCK 1 (13/12/2026)",
+      "points": [
+        "Ảnh đẹp nhưng trang sức chưa nổi bật: chủ thể phải là sản phẩm, trang phục người mẫu không được lấn át trang sức.",
+        "Set-up đèn và bối cảnh trước ngày chụp; thiếu đèn và ánh sáng chưa hợp với sản phẩm thật làm mất nhiều thời gian.",
+        "Tìm reference và thống nhất shot list, góc đẹp nhất của người mẫu, phần behind the scenes cho từng kênh trước buổi chụp.",
+        "Xếp lịch theo lịch người mẫu thay vì chia nhỏ; concept bàn tay chỉ thực hiện khi tìm được bàn tay phù hợp."
+      ]
+    },
+    {
+      "title": "Nguồn",
+      "body": [
+        "Drive nội bộ COLORA › Meeting Minutes: 26.12.02, 26.12.08, 26.12.15",
+        "Drive nội bộ COLORA › MEDIA BOARD, STOCK PHOTOSHOOT PLAN"
       ]
     }
   ]
