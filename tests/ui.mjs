@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import {chromium} from 'playwright';
+import jsQR from 'jsqr';
+import {PNG} from 'pngjs';
 const root=path.resolve('dist');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'};
 const server=http.createServer((req,res)=>{
@@ -21,7 +23,7 @@ try{
   page.on('requestfailed',r=>console.error('FAILED RESOURCE',r.url(),r.failure()?.errorText));
   await page.goto('http://127.0.0.1:'+server.address().port+'/');
   await page.locator('#dashboard').waitFor();
-  assert.equal(await page.locator('.feature-card').count(),7,'Staff dashboard should include Operations and Email Templates but not Senior JD');
+  assert.equal(await page.locator('.feature-card').count(),8,'Staff dashboard should include Payment QR, Operations and Email Templates but not Senior JD');
   assert.equal(await page.locator('[data-view="jd"]').count(),0,'Staff role must not show JD links');
   assert.equal(await page.locator('#bundled-jd').count(),0,'No decrypted JD source may be bundled in Staff content');
   assert.equal(await page.locator('[data-view="web"]').count(),0,'Website Generator links must be removed');
@@ -362,6 +364,36 @@ try{
   assert.equal(await page.locator('#brand-guide .identity-swatch').count(),7);
   assert.equal(await page.locator('#brand-guide .identity-package-card').count(),4);
   assert((await page.locator('#brand-guide').innerText()).includes('Túi giấy Ivory'));
+  // Payment QR: decode the actual downloadable image, not only form text.
+  await page.locator('.nav-btn[data-view="payment-qr"]').click();
+  await page.locator('#payment-tool').waitFor({state:'visible'});
+  await page.locator('#payment-kind').selectOption('TAT TOAN');
+  await page.locator('#payment-amount').fill('1.211.500');
+  await page.locator('#payment-design').fill('r03');
+  await page.locator('#payment-phone').fill('5008');
+  assert.equal(await page.locator('#payment-description').innerText(),'COLORA TAT TOAN R03 5008');
+  await page.locator('#payment-generate').click();
+  await page.locator('#payment-card').waitFor({state:'visible'});
+  const paymentDownload=page.waitForEvent('download');
+  await page.locator('#payment-download').click();
+  const receipt=await paymentDownload;
+  const png=PNG.sync.read(fs.readFileSync(await receipt.path()));
+  const decoded=jsQR(new Uint8ClampedArray(png.data),png.width,png.height);
+  assert(decoded,'The exported payment QR must scan');
+  assert.equal(decoded.data,'00020101021238530010A0000007270123000697040701098189888880208QRIBFTTA5303704540712115005802VN62280824COLORA TAT TOAN R03 500863044F4D');
+  await page.locator('#payment-amount').fill('0');
+  assert.equal(await page.locator('#payment-card').isVisible(),false,'Old QR must be invalidated immediately');
+  assert.equal(await page.locator('#payment-download').isDisabled(),true);
+  await page.locator('#payment-generate').click();
+  assert.equal(await page.locator('#payment-card').isVisible(),false);
+  await page.locator('#payment-amount').fill('1.500.000');
+  await page.locator('#payment-kind').selectOption('COC');
+  assert.equal(await page.locator('#payment-description').innerText(),'COLORA COC R03 5008');
+  await page.locator('#payment-form button[type="reset"]').click();
+  assert.equal(await page.locator('#payment-phone').inputValue(),'');
+  await page.setViewportSize({width:390,height:844});
+  assert(await page.locator('#payment-tool').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Payment tool must fit mobile');
+  await page.setViewportSize({width:1440,height:900});
   // Removed routes should safely resolve to dashboard; no orphaned generator.
   await page.evaluate(()=>location.hash='#web');
   await page.locator('#dashboard').waitFor({state:'visible'});
