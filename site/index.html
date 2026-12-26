@@ -53,6 +53,22 @@
   <link rel="stylesheet" href="./jd-integrated.css">
   <link rel="stylesheet" href="./mobile-ui.css">
   <link rel="stylesheet" href="./operations.css">
+<style>
+    #payment-tool .payment-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px;align-items:start}
+    #payment-tool .payment-account{padding:16px;background:#f4ede1;border:1px solid #dbc9b4;margin:0 0 24px;overflow-wrap:anywhere}
+    #payment-tool .payment-account strong{display:block;font-size:17px;margin:5px 0;font-variant-numeric:tabular-nums}
+    #payment-tool .payment-account small{font-size:11px;line-height:1.6}
+    #payment-tool .payment-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    #payment-tool .payment-description{font-size:12px;line-height:1.7;overflow-wrap:anywhere;background:#fff;border:1px solid #dbc9b4;padding:12px;margin:0 0 18px;min-height:46px}
+    #payment-tool .payment-result{display:grid;justify-items:center;gap:16px;min-height:240px}
+    #payment-tool canvas{display:block;width:100%;max-width:360px;height:auto;border:1px solid #dbc9b4;background:white}
+    #payment-tool button:disabled{opacity:.45;cursor:not-allowed}
+    #payment-tool .form-actions{display:flex;flex-wrap:wrap;gap:8px}
+    #payment-tool [hidden]{display:none!important}
+    @media(max-width:1050px){#payment-tool .payment-layout{grid-template-columns:1fr}}
+    @media(max-width:360px){#payment-tool .payment-pair{grid-template-columns:1fr}}
+  </style>
+  <script src="./apps/qr/vendor/qr-code-styling.js" defer></script>
   <script src="./library.js" defer></script>
   <script src="./module-host.js" defer></script>
   <!-- The JD bridge must exist before app.js resolves the initial #jd route.
@@ -64,9 +80,9 @@
   <script src="./email-templates.js" defer></script>
   <script src="./operations-data.js" defer></script>
   <script src="./operations.js" defer></script>
-  <script src="./quick-search-index.js" defer></script>
-  <script src="./quick-search.js" defer></script>
-  <script src="./app.js?v=20261101-jd-entry-fix2" defer></script>
+  <script src="./quick-search-index.js?v=20261226-payment-qr" defer></script>
+  <script src="./quick-search.js?v=20261226-payment-qr" defer></script>
+  <script src="./app.js?v=20261226-payment-qr" defer></script>
   <script src="./mobile-ui.js" defer></script>
 </head>
 <body style="visibility:hidden">
@@ -124,6 +140,7 @@
         <button data-view="client-care" class="nav-btn"><span class="nav-symbol">✧</span>Client Care Academy</button>
         <p class="menu-label">CREATIVE UTILITIES</p>
         <button data-view="qr" class="nav-btn"><span class="nav-symbol">▦</span>QR Generator</button>
+        <button type="button" data-view="payment-qr" class="nav-btn"><span class="nav-symbol">▦</span>Payment QR</button>
         <button data-view="signature" class="nav-btn"><span class="nav-symbol">✉︎</span>Email Signature</button>
         <button type="button" data-view="email-templates" class="nav-btn"><span class="nav-symbol">▤</span>Email Templates</button>
         <button type="button" data-view="mail-setup" class="nav-btn"><span class="nav-symbol">▣</span>Cài đặt Email</button>
@@ -148,6 +165,7 @@
             <button class="feature-card" data-view="library"><span class="card-index">03 / KNOWLEDGE</span><span class="card-mark">▤</span><strong>Resource Library</strong><span>Kiến thức cốt lõi về thương hiệu, sản phẩm, hình ảnh và văn hóa COLORA.</span><span class="card-cta">Browse library ↗︎</span></button>
             <button class="feature-card" data-view="operations"><span class="card-index">04 / OPERATIONS</span><strong>Operations Playbook</strong><span>Quy trình mua hàng, kiểm soát ngân sách, hợp đồng, media agency và vận hành.</span><span class="card-cta">Xem quy trình</span></button>
             <button class="feature-card" data-view="qr"><span class="card-index">05 / STUDIO TOOL</span><span class="card-mark">▦</span><strong>QR Generator</strong><span>Tạo mã QR theo bộ nhận diện COLORA và tải xuống.</span><span class="card-cta">Open tool ↗︎</span></button>
+            <button class="feature-card" data-view="payment-qr"><strong>Payment QR</strong><span>Tạo VietQR đặt cọc, tất toán và thanh toán đến COLORA.</span><span class="card-cta">Tạo mã thanh toán</span></button>
             <button class="feature-card" data-view="signature"><span class="card-index">06 / BRAND TOOL</span><span class="card-mark">✉</span><strong>Email Signature</strong><span>Tạo chữ ký email thống nhất cho đội ngũ.</span><span class="card-cta">Create ↗︎</span></button>
             
             <button class="feature-card" data-view="email-templates"><span class="card-index">07 / COMMUNICATION TOOL</span><span class="card-mark">✉︎</span><strong>Email Templates</strong><span>Mẫu email dành cho khách hàng, nội bộ và nhân sự; điều chỉnh rồi sao chép.</span><span class="card-cta">Explore templates ↗︎</span></button>
@@ -424,6 +442,30 @@
               </div>
               <p class="email-template-status" id="email-template-status" role="status" aria-live="polite"></p>
               <p id="email-template-privacy" class="email-template-privacy">Mẫu chỉ được xử lý trong trình duyệt, không lưu bản nháp hay tự gửi email. Kiểm tra các nội dung [trong ngoặc vuông], quyền truy cập, chính sách và người nhận trước khi gửi. Không nhập mật khẩu hoặc dữ liệu khách hàng nhạy cảm.</p>
+            </div>
+          </div>
+        </section>
+        <section id="payment-tool" class="tool-view view" hidden>
+          <div class="eyebrow">COLORA · PAYMENT UTILITIES</div>
+          <h1>Payment <em>QR</em></h1>
+          <p class="tool-intro">Tạo mã VietQR chuyển khoản đến COLORA với số tiền và nội dung đối soát chính xác. Không tự thực hiện hoặc xác nhận giao dịch.</p>
+          <div class="payment-layout">
+            <form id="payment-form" class="tool-panel" autocomplete="off">
+              <h2>Thông tin thanh toán</h2>
+              <div class="payment-account"><small>Techcombank · Tài khoản nhận cố định</small><strong id="payment-account-number">818988888</strong><small id="payment-account-name">CONG TY TNHH TRANG SUC VA DA QUY COLORA</small></div>
+              <label>Loại thanh toán<select id="payment-kind" required><option value="COC">Đặt cọc</option><option value="TAT TOAN">Tất toán phần còn lại</option><option value="THANH TOAN">Thanh toán toàn bộ</option><option value="TTBS">Thanh toán bổ sung</option></select></label>
+              <label>Số tiền cần chuyển (VND)<input id="payment-amount" inputmode="numeric" maxlength="20" required placeholder="VD: 1.211.500"></label>
+              <div class="payment-pair"><label>Mã thiết kế<input id="payment-design" required maxlength="3" autocapitalize="characters" placeholder="R03" pattern="[A-Za-z][0-9]{2}"></label><label>4 số cuối SĐT<input id="payment-phone" required inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="5008"></label></div>
+              <label for="payment-description">Nội dung chuyển khoản</label>
+              <div id="payment-description" class="payment-description" role="status">Điền đủ thông tin để xem nội dung.</div>
+              <div class="form-actions"><button type="submit" class="primary-button" id="payment-generate">Tạo QR thanh toán</button><button type="reset" class="outline-button">Làm mới</button></div>
+              <p id="payment-status" class="form-status" role="status"></p>
+              <p class="helper">Chỉ nhập 4 số cuối điện thoại. Dữ liệu được xử lý tại thiết bị, không lưu lịch sử, không gửi qua dịch vụ tạo QR bên ngoài.</p>
+            </form>
+            <div class="tool-panel"><h2>Xem trước mã thanh toán</h2>
+              <div class="payment-result"><p id="payment-empty" class="helper">Mã QR sẽ xuất hiện sau khi tạo.</p><canvas id="payment-card" width="720" height="940" hidden aria-label="Mã VietQR thanh toán COLORA"></canvas>
+              <div class="form-actions"><button type="button" id="payment-download" class="primary-button" disabled>Tải ảnh PNG</button><button type="button" id="payment-copy" class="outline-button" disabled>Sao chép nội dung</button></div></div>
+              <p class="helper">Trước khi gửi, đối chiếu số tiền, nội dung và tài khoản nhận. Khi quét, khách cần kiểm tra tên người thụ hưởng do ngân hàng hiển thị.</p>
             </div>
           </div>
         </section>

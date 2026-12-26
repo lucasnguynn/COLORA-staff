@@ -176,7 +176,7 @@
     ['templates','Biểu mẫu và email'],['knowledge','Bài học và kiến thức'],
     ['care','Chăm sóc khách hàng']
   ];
-  const defaultIds=['nav-qr','nav-signature','nav-email-templates','nav-operations','nav-learning','nav-client-care','nav-brand-guide','nav-mail-setup','nav-library','operations-purchase-intake'];
+  const defaultIds=['nav-qr','nav-payment-qr','nav-signature','nav-email-templates','nav-operations','nav-learning','nav-client-care','nav-brand-guide','nav-mail-setup','nav-library','operations-purchase-intake'];
   let shown=false,previousFocus=null,filter='all',limit=14;
   const filters=[...overlay.querySelectorAll('[data-quick-filter]')];
   function tokens(q){
@@ -255,7 +255,7 @@
     input.value='';results.replaceChildren();previousFocus?.focus?.();
   }
   function go(route){
-    if(!/^(?:home|library|learning|client-care|brand-guide|email-templates|operations|qr|signature|mail-setup|jd)(?:\/[a-z0-9_-]+){0,2}$/i.test(route))return;
+    if(!/^(?:home|library|learning|client-care|brand-guide|email-templates|operations|qr|payment-qr|signature|mail-setup|jd)(?:\/[a-z0-9_-]+){0,2}$/i.test(route))return;
     if(route==='jd'&&!senior)return;
     close();
     if(location.hash==='#'+route)window.dispatchEvent(new Event('hashchange'));
