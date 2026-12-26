@@ -32,13 +32,13 @@
   function isModuleName(view){return Object.prototype.hasOwnProperty.call(modules,view)}
 
   function navigate(view, initialDetail='') {
-    if (!Object.prototype.hasOwnProperty.call(labels,view) || (view==='jd'&&!isSenior)) view = 'home';
+    if (!Object.prototype.hasOwnProperty.call(labels,view) || (view==='jd'&&!isSenior) || (view==='payment-qr'&&!$('payment-tool'))) view = 'home';
     window.COLORA_MODULE_HOST?.cleanup();
     window.COLORA_JD_WORKSPACE?.dispose();
     $('jd-workspace-controls').hidden=true;
     $('module').dataset.activeModule=isModuleName(view)?view:'';
-    if(view!=='payment-qr'&& !$('payment-tool').hidden)clearPayment();
-    ['dashboard','library-view','operations','brand-guide','module','signature-tool','payment-tool','email-templates','mail-guide'].forEach(id=>$(id).hidden=true);
+    if(view!=='payment-qr'&& $('payment-tool')&&!$('payment-tool').hidden)clearPayment();
+    ['dashboard','library-view','operations','brand-guide','module','signature-tool','payment-tool','email-templates','mail-guide'].forEach(id=>{if($(id))$(id).hidden=true;});
     const isModule=Object.prototype.hasOwnProperty.call(modules,view);
     if (isModule) {
       const data=modules[view];
@@ -296,6 +296,7 @@
   function clearPayment(){
     paymentForm.reset();invalidatePayment();
   }
+  if(paymentForm&&paymentCanvas){
   paymentForm.addEventListener('input',invalidatePayment);
   paymentForm.addEventListener('change',invalidatePayment);
   paymentForm.addEventListener('reset',()=>queueMicrotask(invalidatePayment));
@@ -359,6 +360,7 @@
     try{await navigator.clipboard.writeText(paymentReady.description);if(generation===paymentGeneration)$('payment-status').textContent='Đã sao chép nội dung chuyển khoản.';}
     catch(_){if(generation===paymentGeneration)$('payment-status').textContent='Hãy chọn và sao chép nội dung chuyển khoản trong biểu mẫu.';}
   });
+  }
 
   applyRoute();
   // StatiCrypt replaces the whole document after a successful decrypt.
