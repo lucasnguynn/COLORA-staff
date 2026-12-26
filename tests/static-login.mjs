@@ -118,6 +118,24 @@ try{
   await emails.locator('#email-template-reset').click();
   assert.notEqual(await emails.locator('#email-template-subject').inputValue(),'COLORA | Test');
   assert.equal(await emails.locator('input[type="password"],form[action]').count(),0);
+  // srcdoc inherits the login CSP: verify the bundled fonts and original-logo
+  // Payment QR inside the ACTUAL encrypted Staff/Senior iframe, not just dist.
+  await wrapper.locator('.nav-btn[data-view="payment-qr"]').click();
+  await wrapper.locator('#payment-tool:not([hidden])').waitFor({state:'visible'});
+  await wrapper.locator('#payment-amount').fill('3990000');
+  await wrapper.locator('#payment-design').fill('R03');
+  await wrapper.locator('#payment-phone').fill('5008');
+  await wrapper.locator('#payment-generate').click();
+  await wrapper.locator('#payment-card').waitFor({state:'visible',timeout:15000});
+  const paymentData=await wrapper.locator('#payment-card').evaluate(canvas=>{
+    const fonts=[...canvas.ownerDocument.fonts];
+    if(!['COLORA Payment Serif','COLORA Payment Sans'].every(name=>fonts.some(f=>f.family.replace(/"/g,'')===name&&f.status==='loaded')))throw Error('Missing payment font under login CSP');
+    return canvas.toDataURL('image/png').split(',')[1];
+  });
+  const paymentPNG=PNG.sync.read(Buffer.from(paymentData,'base64'));
+  const paymentQR=jsQR(new Uint8ClampedArray(paymentPNG.data),paymentPNG.width,paymentPNG.height);
+  assert(paymentQR,'Encrypted workspace export must scan for '+role);
+  assert.equal(paymentQR.data,'00020101021238530010A0000007270123000697040701098189888880208QRIBFTTA5303704540739900005802VN62230819COLORA MUA R03 50086304F6E2');
   // Verify the visual field guide survives encrypted Staff/Senior login,
   // shows official vectors from Drive, and distinguishes current/planned packs.
   await wrapper.locator('.nav-btn[data-view="brand-guide"]').click();
