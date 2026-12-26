@@ -9,7 +9,7 @@
   // Role is part of the encrypted shell, not an access-control flag by
   // itself. Only Senior-encrypted HTML includes the actual bundled JD app.
   const isSenior=document.body.dataset.staffRole==='senior';
-  const labels = {home:'Staff Workspace',library:'Resource Library',operations:'Operations Playbook','brand-guide':'Brand & Packaging',learning:'Learning Studio','client-care':'Client Care Academy',qr:'QR Generator',signature:'Email Signature','email-templates':'Email Templates','mail-setup':'Cài đặt Email',jd:'JD Library'};
+  const labels = {home:'Staff Workspace',library:'Resource Library',operations:'Operations Playbook','brand-guide':'Brand & Packaging',learning:'Learning Studio','client-care':'Client Care Academy',qr:'QR Generator','payment-qr':'Payment QR',signature:'Email Signature','email-templates':'Email Templates','mail-setup':'Cài đặt Email',jd:'JD Library'};
   const $$ = s => [...document.querySelectorAll(s)];
   const $ = id => document.getElementById(id);
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -37,7 +37,8 @@
     window.COLORA_JD_WORKSPACE?.dispose();
     $('jd-workspace-controls').hidden=true;
     $('module').dataset.activeModule=isModuleName(view)?view:'';
-    ['dashboard','library-view','operations','brand-guide','module','signature-tool','email-templates','mail-guide'].forEach(id=>$(id).hidden=true);
+    if(view!=='payment-qr'&& !$('payment-tool').hidden)clearPayment();
+    ['dashboard','library-view','operations','brand-guide','module','signature-tool','payment-tool','email-templates','mail-guide'].forEach(id=>$(id).hidden=true);
     const isModule=Object.prototype.hasOwnProperty.call(modules,view);
     if (isModule) {
       const data=modules[view];
@@ -109,7 +110,7 @@
       frame.removeAttribute('srcdoc');
       frame.removeAttribute('src');
       $('module-status').hidden=true;
-      $(view==='home'?'dashboard':view==='library'?'library-view':view==='operations'?'operations':view==='brand-guide'?'brand-guide':view==='mail-setup'?'mail-guide':view==='email-templates'?'email-templates':'signature-tool').hidden=false;
+      $(view==='home'?'dashboard':view==='library'?'library-view':view==='operations'?'operations':view==='brand-guide'?'brand-guide':view==='mail-setup'?'mail-guide':view==='email-templates'?'email-templates':view==='payment-qr'?'payment-tool':'signature-tool').hidden=false;
     }
     document.body.classList.remove('module-immersive');
     $('module-expand').setAttribute('aria-pressed','false');
@@ -238,6 +239,125 @@
         $('signature-status').textContent='Hãy chọn nội dung trong khung xem trước và sao chép thủ công.';
       }
     } catch(err){$('signature-status').textContent='Không thể tự động sao chép. Chọn nội dung ở phần xem trước và sao chép thủ công.';}
+  });
+
+
+  // VietQR domestic account transfer: local QR, no customer records or network API.
+  const paymentForm=$('payment-form');
+  const paymentCanvas=$('payment-card');
+  const paymentFormat=new Intl.NumberFormat('vi-VN');
+  let paymentGeneration=0, paymentReady=null;
+  function paymentTLV(id,value){
+    if(!/^[\x20-\x7E]+$/.test(value)||value.length>99)throw Error('Trường VietQR không hợp lệ.');
+    return id+String(value.length).padStart(2,'0')+value;
+  }
+  function paymentCRC(value){
+    let crc=0xffff;
+    for(const byte of new TextEncoder().encode(value)){
+      crc^=byte<<8;
+      for(let bit=0;bit<8;bit++)crc=((crc<<1)^((crc&0x8000)?0x1021:0))&0xffff;
+    }
+    return crc.toString(16).toUpperCase().padStart(4,'0');
+  }
+  function paymentDescription(){
+    const kind=$('payment-kind').value, design=$('payment-design').value.trim().toUpperCase(), phone=$('payment-phone').value.trim();
+    if(!['COC','TAT TOAN','THANH TOAN','TTBS'].includes(kind)||! /^[A-Z][0-9]{2}$/.test(design)||! /^\d{4}$/.test(phone))return '';
+    const result='COLORA '+kind+' '+design+' '+phone;
+    return result.length<=25?result:'';
+  }
+  function paymentValues(){
+    const raw=$('payment-amount').value.trim();
+    if(!/^(?:\d+|\d{1,3}(?:[. ]\d{3})+)$/.test(raw))throw Error('Nhập số tiền VND nguyên, không dùng phần thập phân.');
+    const amount=Number(raw.replace(/[. ]/g,''));
+    if(!Number.isSafeInteger(amount)||amount<=0||amount>999999999999)throw Error('Số tiền phải lớn hơn 0 và tối đa 12 chữ số.');
+    const description=paymentDescription();
+    if(!description)throw Error('Kiểm tra mã thiết kế và 4 số cuối điện thoại.');
+    const account=$('payment-account-number').textContent.trim();
+    if(!/^\d{9}$/.test(account))throw Error('Cấu hình tài khoản nhận không hợp lệ.');
+    return {amount,description,account,name:$('payment-account-name').textContent.trim()};
+  }
+  function paymentPayload(values){
+    // NAPAS VietQR domestic transfer to account; Techcombank BIN 970407.
+    const t=paymentTLV;
+    const beneficiary=t('00','970407')+t('01',values.account);
+    const merchant=t('00','A000000727')+t('01',beneficiary)+t('02','QRIBFTTA');
+    const body=t('00','01')+t('01','12')+t('38',merchant)+t('53','704')+t('54',String(values.amount))+t('58','VN')+t('62',t('08',values.description))+'6304';
+    return body+paymentCRC(body);
+  }
+  function invalidatePayment(){
+    paymentGeneration++;paymentReady=null;
+    paymentCanvas.hidden=true;$('payment-empty').hidden=false;
+    paymentCanvas.getContext('2d').clearRect(0,0,paymentCanvas.width,paymentCanvas.height);
+    $('payment-download').disabled=true;$('payment-copy').disabled=true;
+    $('payment-generate').disabled=false;
+    $('payment-description').textContent=paymentDescription()||'Điền đủ thông tin để xem nội dung.';
+    $('payment-status').textContent='';
+  }
+  function clearPayment(){
+    paymentForm.reset();invalidatePayment();
+  }
+  paymentForm.addEventListener('input',invalidatePayment);
+  paymentForm.addEventListener('change',invalidatePayment);
+  paymentForm.addEventListener('reset',()=>queueMicrotask(invalidatePayment));
+  function loadPaymentImage(blob){
+    return new Promise((resolve,reject)=>{
+      const url=URL.createObjectURL(blob), image=new Image();
+      image.onload=()=>{URL.revokeObjectURL(url);resolve(image)};
+      image.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Không thể đọc ảnh QR.'))};
+      image.src=url;
+    });
+  }
+  function paintPaymentCard(image,values){
+    const ctx=paymentCanvas.getContext('2d');
+    ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,720,940);
+    ctx.fillStyle='#002451';ctx.fillRect(0,0,720,106);
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='600 36px Arial,sans-serif';ctx.fillStyle='#F4EDE1';ctx.fillText('COLORA',360,43);
+    ctx.font='15px Arial,sans-serif';ctx.fillText('THANH TOÁN CHUYỂN KHOẢN',360,82);
+    ctx.fillStyle='#002451';ctx.font='600 42px Arial,sans-serif';ctx.fillText(paymentFormat.format(values.amount)+' VND',360,154,655);
+    ctx.imageSmoothingEnabled=false;ctx.drawImage(image,108,186,504,504);
+    ctx.strokeStyle='#DBC9B4';ctx.beginPath();ctx.moveTo(48,704);ctx.lineTo(672,704);ctx.stroke();
+    ctx.font='17px Arial,sans-serif';ctx.fillText('TECHCOMBANK',360,732);
+    ctx.font='600 32px Arial,sans-serif';ctx.fillText(values.account,360,770);
+    ctx.font='17px Arial,sans-serif';ctx.fillText(values.name,360,807,650);
+    ctx.font='600 22px Arial,sans-serif';ctx.fillText(values.description,360,858,650);
+    ctx.font='16px Arial,sans-serif';ctx.fillStyle='#54677A';ctx.fillText('Kiểm tra thông tin người nhận trước khi xác nhận.',360,902,650);
+  }
+  paymentForm.addEventListener('submit',async event=>{
+    event.preventDefault();invalidatePayment();
+    const generation=paymentGeneration;
+    try{
+      const values=paymentValues();
+      if(typeof window.QRCodeStyling!=='function')throw Error('Thư viện QR chưa tải. Vui lòng tải lại trang.');
+      $('payment-generate').disabled=true;$('payment-status').textContent='Đang tạo mã thanh toán…';
+      const qr=new window.QRCodeStyling({width:504,height:504,type:'canvas',data:paymentPayload(values),margin:36,qrOptions:{errorCorrectionLevel:'M'},dotsOptions:{type:'square',color:'#000000'},backgroundOptions:{color:'#FFFFFF'}});
+      const blob=await qr.getRawData('png');
+      if(!blob)throw Error('Không thể tạo mã QR.');
+      const image=await loadPaymentImage(blob);
+      if(generation!==paymentGeneration)return;
+      paintPaymentCard(image,values);
+      paymentReady=values;paymentCanvas.hidden=false;$('payment-empty').hidden=true;
+      $('payment-download').disabled=false;$('payment-copy').disabled=false;
+      $('payment-status').textContent='Đã tạo mã QR. Hãy đối chiếu trước khi gửi.';
+    }catch(err){if(generation===paymentGeneration)$('payment-status').textContent=err.message||'Không thể tạo mã QR.';}
+    finally{if(generation===paymentGeneration)$('payment-generate').disabled=false;}
+  });
+  $('payment-download').addEventListener('click',()=>{
+    if(!paymentReady)return;
+    const generation=paymentGeneration;
+    paymentCanvas.toBlob(blob=>{
+      if(generation!==paymentGeneration||!paymentReady)return;
+      if(!blob){$('payment-status').textContent='Không thể tải ảnh PNG.';return;}
+      const url=URL.createObjectURL(blob),link=document.createElement('a');
+      link.href=url;link.download='COLORA-payment-qr.png';document.body.appendChild(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),2000);
+    },'image/png');
+  });
+  $('payment-copy').addEventListener('click',async()=>{
+    if(!paymentReady)return;
+    const generation=paymentGeneration;
+    try{await navigator.clipboard.writeText(paymentReady.description);if(generation===paymentGeneration)$('payment-status').textContent='Đã sao chép nội dung chuyển khoản.';}
+    catch(_){if(generation===paymentGeneration)$('payment-status').textContent='Hãy chọn và sao chép nội dung chuyển khoản trong biểu mẫu.';}
   });
 
   applyRoute();
