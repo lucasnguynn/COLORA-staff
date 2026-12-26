@@ -54,7 +54,7 @@ export function makeSearchIndex(root,{approvedOverride}={}){
     ['client-care-exam','Công cụ','Bài kiểm tra CSKH','Mở bài đánh giá tự học Client Care.','thi kiem tra cskh final assessment','client-care/exam'],
     ['client-care-progress','Công cụ','Tiến độ học Client Care','Xem tiến độ học và kết quả lưu trên máy.','progress tien do cskh','client-care/progress'],
     ['qr','Công cụ','QR Generator','Tạo, xem trước và tải QR mang nhận diện COLORA.','tao ma qr code png svg logo qr generator','qr'],
-    ['payment-qr','Công cụ','Payment QR - QR thanh toán','Tạo VietQR đặt cọc, tất toán hoặc thanh toán đến COLORA.','payment qr vietqr chuyen khoan thanh toan coc tat toan tien','payment-qr'],
+    ['payment-qr','Công cụ','Payment QR - QR thanh toán','Tạo VietQR mua sẵn, đặt riêng, thanh toán nhiều thiết kế theo mã đơn, đặt cọc hoặc tất toán.','payment qr vietqr mua san dat rieng nhan co san don hang chuyen khoan thanh toan coc tat toan tien phi','payment-qr'],
     ['signature','Công cụ','Email Signature','Tạo và sao chép chữ ký email theo nhận diện COLORA.','chu ky email tao signature cai chu ky','signature'],
     ['email-templates','Công cụ','Email Templates','Mở thư viện email mẫu dành cho khách hàng và nội bộ.','mau email tin nhan noi bo soan thu','email-templates'],
     ['mail-setup','Công cụ','Cài đặt Email - BKNS','Hướng dẫn cấu hình hộp thư và kết nối ứng dụng.','email setup mailbox imap smtp bkns webmail outlook apple','mail-setup/outlook'],
