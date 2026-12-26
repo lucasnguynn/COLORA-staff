@@ -245,8 +245,17 @@
   // VietQR domestic account transfer: local QR, no customer records or network API.
   const paymentForm=$('payment-form');
   const paymentCanvas=$('payment-card');
+  const paymentV2=Boolean($('payment-ref-type')&&$('payment-amount-mode')&&$('payment-total')&&$('payment-paid'));
   const paymentFormat=new Intl.NumberFormat('vi-VN');
-  let paymentGeneration=0, paymentReady=null;
+  const paymentKinds={
+    'MUA':'Thanh toán mua sẵn',
+    'THANH TOAN':'Thanh toán toàn bộ',
+    'COC':'Đặt cọc',
+    'TAT TOAN':'Tất toán phần còn lại',
+    'TTBS':'Thanh toán bổ sung',
+    'PHI':'Phí dịch vụ / vận chuyển'
+  };
+  let paymentGeneration=0,paymentReady=null,paymentWasCalc=false;
   function paymentTLV(id,value){
     if(!/^[\x20-\x7E]+$/.test(value)||value.length>99)throw Error('Trường VietQR không hợp lệ.');
     return id+String(value.length).padStart(2,'0')+value;
@@ -259,22 +268,85 @@
     }
     return crc.toString(16).toUpperCase().padStart(4,'0');
   }
+  function paymentReference(){
+    const raw=$('payment-design').value.trim().toUpperCase();
+    if($('payment-ref-type')?.value!=='order')return /^[A-Z][0-9]{2}$/.test(raw)?raw:'';
+    if(!/^[A-Z0-9]{3,8}$/.test(raw))return '';
+    // Haravan-style numerical order numbers get a DH prefix, so they can
+    // never be confused with a design code in bank statements.
+    const reference=/^\d+$/.test(raw)?'DH'+raw:raw;
+    return reference.length<=8?reference:'';
+  }
   function paymentDescription(){
-    const kind=$('payment-kind').value, design=$('payment-design').value.trim().toUpperCase(), phone=$('payment-phone').value.trim();
-    if(!['COC','TAT TOAN','THANH TOAN','TTBS'].includes(kind)||! /^[A-Z][0-9]{2}$/.test(design)||! /^\d{4}$/.test(phone))return '';
-    const result='COLORA '+kind+' '+design+' '+phone;
+    const kind=$('payment-kind').value, reference=paymentReference(), phone=$('payment-phone').value.trim();
+    const order=$('payment-ref-type')?.value==='order';
+    if(!Object.hasOwn(paymentKinds,kind)||!reference||(!phone&&!order)||(phone&&!/^\d{4}$/.test(phone)))return '';
+    const suffix=phone?' '+phone:'';
+    let result='COLORA '+kind+' '+reference+suffix;
+    if(result.length>25){
+      const shortened=kind==='TAT TOAN'?'TAT':kind==='THANH TOAN'?'TT':kind;
+      result='COLORA '+shortened+' '+reference+suffix;
+    }
     return result.length<=25?result:'';
   }
-  function paymentValues(){
-    const raw=$('payment-amount').value.trim();
+  function parsePaymentAmount(raw,allowZero=false){
+    raw=raw.trim();
     if(!/^(?:\d+|\d{1,3}(?:[. ]\d{3})+)$/.test(raw))throw Error('Nhập số tiền VND nguyên, không dùng phần thập phân.');
     const amount=Number(raw.replace(/[. ]/g,''));
-    if(!Number.isSafeInteger(amount)||amount<=0||amount>999999999999)throw Error('Số tiền phải lớn hơn 0 và tối đa 12 chữ số.');
+    if(!Number.isSafeInteger(amount)||amount<0||(!allowZero&&amount===0)||amount>999999999999)throw Error('Số tiền không hợp lệ (tối đa 12 chữ số).');
+    return amount;
+  }
+  function calculatePaymentBalance(){
+    const total=parsePaymentAmount($('payment-total').value);
+    const paid=parsePaymentAmount($('payment-paid').value,true);
+    if(paid>=total)throw Error('Số đã nhận phải nhỏ hơn tổng đơn; không tạo QR nếu không còn số tiền cần thu.');
+    return total-paid;
+  }
+  function syncPaymentUI(){
+    if(!paymentV2)return;
+    const order=$('payment-ref-type').value==='order';
+    const ref=$('payment-design');
+    $('payment-ref-label').textContent=order?'Mã đơn hàng':'Mã thiết kế';
+    ref.maxLength=order?8:3;
+    ref.pattern=order?'[A-Za-z0-9]{3,8}':'[A-Za-z][0-9]{2}';
+    ref.placeholder=order?'VD: 1001 hoặc DH1001':'R03';
+    $('payment-phone').required=!order;
+    $('payment-phone-label').textContent=order?'4 số cuối SĐT (nếu có)':'4 số cuối SĐT';
+    $('payment-ref-hint').textContent=order?'Tối đa 8 ký tự, chỉ chữ và số. Mã thuần số tối đa 6 chữ số sẽ thêm DH. Dùng mã đơn duy nhất.':'Dùng mã đơn hàng nếu mua nhiều thiết kế hoặc cần phân biệt các lần mua của cùng khách.';
+    const final=$('payment-kind').value==='TAT TOAN';
+    const mode=$('payment-amount-mode');
+    $('payment-mode-wrap').hidden=!final;mode.disabled=!final;
+    if(!final)mode.value='manual';
+    const calc=final&&mode.value==='balance';
+    $('payment-calc').hidden=!calc;
+    $('payment-total').disabled=$('payment-paid').disabled=!calc;
+    $('payment-total').required=$('payment-paid').required=calc;
+    $('payment-amount').readOnly=calc;
+    if(calc){
+      try{
+        const balance=calculatePaymentBalance();
+        $('payment-amount').value=paymentFormat.format(balance);
+        $('payment-calc-status').textContent='Còn cần thu: '+paymentFormat.format(balance)+' VND';
+      }catch(err){
+        $('payment-amount').value='';
+        $('payment-calc-status').textContent=($('payment-total').value&&$('payment-paid').value)?err.message:'Số còn lại = tổng đơn - đã nhận.';
+      }
+    }else if(paymentWasCalc){
+      // Do not leave a calculated balance behind for another transaction type.
+      $('payment-amount').value='';
+      $('payment-total').value='';$('payment-paid').value='';
+    }
+    paymentWasCalc=calc;
+  }
+  function paymentValues(){
+    if(!paymentV2)throw Error('Phiên bản giao diện cũ. Vui lòng tải lại Staff Workspace.');
+    const amount=$('payment-amount-mode').value==='balance'&&$('payment-kind').value==='TAT TOAN'?calculatePaymentBalance():parsePaymentAmount($('payment-amount').value);
     const description=paymentDescription();
-    if(!description)throw Error('Kiểm tra mã thiết kế và 4 số cuối điện thoại.');
+    if(!description)throw Error('Kiểm tra mã thiết kế hoặc mã đơn hàng; số điện thoại phải đủ 4 chữ số nếu nhập.');
     const account=$('payment-account-number').textContent.trim();
     if(!/^\d{9}$/.test(account))throw Error('Cấu hình tài khoản nhận không hợp lệ.');
-    return {amount,description,account,name:$('payment-account-name').textContent.trim()};
+    const kind=$('payment-kind').value;
+    return {amount,description,account,kind,kindLabel:paymentKinds[kind],name:$('payment-account-name').textContent.trim()};
   }
   function paymentPayload(values){
     // NAPAS VietQR domestic transfer to account; Techcombank BIN 970407.
@@ -286,6 +358,7 @@
   }
   function invalidatePayment(){
     paymentGeneration++;paymentReady=null;
+    syncPaymentUI();
     paymentCanvas.hidden=true;$('payment-empty').hidden=false;
     paymentCanvas.getContext('2d').clearRect(0,0,paymentCanvas.width,paymentCanvas.height);
     $('payment-download').disabled=true;$('payment-copy').disabled=true;
@@ -294,35 +367,64 @@
     $('payment-status').textContent='';
   }
   function clearPayment(){
-    paymentForm.reset();invalidatePayment();
+    paymentForm.reset();paymentWasCalc=false;invalidatePayment();
   }
   if(paymentForm&&paymentCanvas){
   paymentForm.addEventListener('input',invalidatePayment);
-  paymentForm.addEventListener('change',invalidatePayment);
-  paymentForm.addEventListener('reset',()=>queueMicrotask(invalidatePayment));
+  paymentForm.addEventListener('change',event=>{
+    if(event.target.id==='payment-ref-type')$('payment-design').value='';
+    invalidatePayment();
+  });
+  paymentForm.addEventListener('reset',()=>queueMicrotask(()=>{paymentWasCalc=false;invalidatePayment()}));
+  // Format on blur without altering the integer value typed by staff.
+  for(const id of ['payment-amount','payment-total','payment-paid']){
+    $(id)?.addEventListener('blur',event=>{
+      if(!event.target.value||event.target.readOnly)return;
+      try{event.target.value=paymentFormat.format(parsePaymentAmount(event.target.value,id==='payment-paid'));}
+      catch(_){}
+      // A blur is presentation-only: do not invalidate a correctly generated QR.
+    });
+  }
   function loadPaymentImage(blob){
     return new Promise((resolve,reject)=>{
-      const url=URL.createObjectURL(blob), image=new Image();
+      const url=URL.createObjectURL(blob),image=new Image();
       image.onload=()=>{URL.revokeObjectURL(url);resolve(image)};
       image.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Không thể đọc ảnh QR.'))};
       image.src=url;
     });
   }
-  function paintPaymentCard(image,values){
+  async function loadPaymentBrand(){
+    // Use the official original navy lettermark from archived brand assets.
+    // Canvas draws the PNG without the sidebar's CSS color filter.
+    const logo=document.querySelector('.brand-logo');
+    if(!logo)throw Error('Thiếu file logo COLORA. Vui lòng tải lại trang.');
+    await logo.decode();
+    if(!logo.naturalWidth||!logo.naturalHeight)throw Error('Không thể tải logo COLORA.');
+    const fonts=await Promise.all([
+      document.fonts.load('400 30px "COLORA Payment Serif"','Thanh toán mua sẵn'),
+      document.fonts.load('400 17px "COLORA Payment Sans"','Kiểm tra người nhận'),
+      document.fonts.load('600 42px "COLORA Payment Sans"','1.234.567 VND')
+    ]);
+    if(fonts.some(list=>list.length===0||list.some(face=>face.status!=='loaded')))throw Error('Không thể tải font chữ COLORA. Vui lòng tải lại trang.');
+    return logo;
+  }
+  function paintPaymentCard(image,values,logo){
     const ctx=paymentCanvas.getContext('2d');
-    ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,720,940);
-    ctx.fillStyle='#002451';ctx.fillRect(0,0,720,106);
+    ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,720,1000);
+    ctx.fillStyle='#F4EDE1';ctx.fillRect(0,0,720,140);
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    const logoWidth=310,logoHeight=logoWidth*logo.naturalHeight/logo.naturalWidth;
+    ctx.drawImage(logo,(720-logoWidth)/2,14,logoWidth,logoHeight);
     ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.font='600 36px Arial,sans-serif';ctx.fillStyle='#F4EDE1';ctx.fillText('COLORA',360,43);
-    ctx.font='15px Arial,sans-serif';ctx.fillText('THANH TOÁN CHUYỂN KHOẢN',360,82);
-    ctx.fillStyle='#002451';ctx.font='600 42px Arial,sans-serif';ctx.fillText(paymentFormat.format(values.amount)+' VND',360,154,655);
-    ctx.imageSmoothingEnabled=false;ctx.drawImage(image,108,186,504,504);
-    ctx.strokeStyle='#DBC9B4';ctx.beginPath();ctx.moveTo(48,704);ctx.lineTo(672,704);ctx.stroke();
-    ctx.font='17px Arial,sans-serif';ctx.fillText('TECHCOMBANK',360,732);
-    ctx.font='600 32px Arial,sans-serif';ctx.fillText(values.account,360,770);
-    ctx.font='17px Arial,sans-serif';ctx.fillText(values.name,360,807,650);
-    ctx.font='600 22px Arial,sans-serif';ctx.fillText(values.description,360,858,650);
-    ctx.font='16px Arial,sans-serif';ctx.fillStyle='#54677A';ctx.fillText('Kiểm tra thông tin người nhận trước khi xác nhận.',360,902,650);
+    ctx.fillStyle='#002451';ctx.font='400 30px "COLORA Payment Serif"';ctx.fillText(values.kindLabel,360,114,656);
+    ctx.fillStyle='#002451';ctx.font='600 42px "COLORA Payment Sans"';ctx.fillText(paymentFormat.format(values.amount)+' VND',360,183,655);
+    ctx.imageSmoothingEnabled=false;ctx.drawImage(image,108,215,504,504);
+    ctx.strokeStyle='#DBC9B4';ctx.beginPath();ctx.moveTo(48,737);ctx.lineTo(672,737);ctx.stroke();
+    ctx.font='400 17px "COLORA Payment Sans"';ctx.fillText('TECHCOMBANK',360,765);
+    ctx.font='600 32px "COLORA Payment Sans"';ctx.fillText(values.account,360,805);
+    ctx.font='400 17px "COLORA Payment Sans"';ctx.fillText(values.name,360,844,650);
+    ctx.font='600 22px "COLORA Payment Sans"';ctx.fillText(values.description,360,902,650);
+    ctx.font='400 16px "COLORA Payment Sans"';ctx.fillStyle='#54677A';ctx.fillText('Kiểm tra thông tin người nhận trước khi xác nhận.',360,955,650);
   }
   paymentForm.addEventListener('submit',async event=>{
     event.preventDefault();invalidatePayment();
@@ -334,9 +436,9 @@
       const qr=new window.QRCodeStyling({width:504,height:504,type:'canvas',data:paymentPayload(values),margin:36,qrOptions:{errorCorrectionLevel:'M'},dotsOptions:{type:'square',color:'#000000'},backgroundOptions:{color:'#FFFFFF'}});
       const blob=await qr.getRawData('png');
       if(!blob)throw Error('Không thể tạo mã QR.');
-      const image=await loadPaymentImage(blob);
+      const [image,logo]=await Promise.all([loadPaymentImage(blob),loadPaymentBrand()]);
       if(generation!==paymentGeneration)return;
-      paintPaymentCard(image,values);
+      paintPaymentCard(image,values,logo);
       paymentReady=values;paymentCanvas.hidden=false;$('payment-empty').hidden=true;
       $('payment-download').disabled=false;$('payment-copy').disabled=false;
       $('payment-status').textContent='Đã tạo mã QR. Hãy đối chiếu trước khi gửi.';
@@ -350,7 +452,7 @@
       if(generation!==paymentGeneration||!paymentReady)return;
       if(!blob){$('payment-status').textContent='Không thể tải ảnh PNG.';return;}
       const url=URL.createObjectURL(blob),link=document.createElement('a');
-      link.href=url;link.download='COLORA-payment-qr.png';document.body.appendChild(link);link.click();link.remove();
+      link.href=url;link.download='COLORA-payment-qr-'+paymentReady.kind.replace(/ /g,'-').toLowerCase()+'.png';document.body.appendChild(link);link.click();link.remove();
       setTimeout(()=>URL.revokeObjectURL(url),2000);
     },'image/png');
   });
@@ -360,6 +462,7 @@
     try{await navigator.clipboard.writeText(paymentReady.description);if(generation===paymentGeneration)$('payment-status').textContent='Đã sao chép nội dung chuyển khoản.';}
     catch(_){if(generation===paymentGeneration)$('payment-status').textContent='Hãy chọn và sao chép nội dung chuyển khoản trong biểu mẫu.';}
   });
+  syncPaymentUI();
   }
 
   applyRoute();
