@@ -364,33 +364,93 @@ try{
   assert.equal(await page.locator('#brand-guide .identity-swatch').count(),7);
   assert.equal(await page.locator('#brand-guide .identity-package-card').count(),4);
   assert((await page.locator('#brand-guide').innerText()).includes('Túi giấy Ivory'));
-  // Payment QR: decode the actual downloadable image, not only form text.
+  // Payment QR: ready stock, deposit, balance and multi-design order reference.
   await page.locator('.nav-btn[data-view="payment-qr"]').click();
   await page.locator('#payment-tool').waitFor({state:'visible'});
-  await page.locator('#payment-kind').selectOption('TAT TOAN');
-  await page.locator('#payment-amount').fill('1.211.500');
+  assert.equal(await page.locator('#payment-kind').inputValue(),'MUA','Ready-stock purchase is the default');
+  await page.locator('#payment-amount').fill('3990000');
   await page.locator('#payment-design').fill('r03');
   await page.locator('#payment-phone').fill('5008');
+  assert.equal(await page.locator('#payment-description').innerText(),'COLORA MUA R03 5008');
+  await page.locator('#payment-generate').click();
+  await page.locator('#payment-card').waitFor({state:'visible'});
+  assert(await page.evaluate(()=>{
+    const names=['COLORA Payment Serif','COLORA Payment Sans'];
+    return names.every(name=>[...document.fonts].some(font=>font.family.replace(/"/g,'')===name&&font.status==='loaded'));
+  }),'Bundled COLORA payment fonts must load');
+  assert(await page.evaluate(()=>{
+    const card=document.getElementById('payment-card'),logo=document.querySelector('.brand-logo');
+    const ref=document.createElement('canvas');ref.width=720;ref.height=95;
+    const ctx=ref.getContext('2d');ctx.fillStyle='#F4EDE1';ctx.fillRect(0,0,720,95);
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    ctx.drawImage(logo,205,14,310,310*logo.naturalHeight/logo.naturalWidth);
+    const expected=ctx.getImageData(0,0,720,95).data;
+    const actual=card.getContext('2d').getImageData(0,0,720,95).data;
+    let matching=0,ink=0;
+    for(let i=0;i<expected.length;i+=4){
+      if(expected[i]<110&&expected[i+1]<110&&expected[i+2]<140){
+        ink++;
+        if(actual[i]===expected[i]&&actual[i+1]===expected[i+1]&&actual[i+2]===expected[i+2])matching++;
+      }
+    }
+    return ink>1000&&matching/ink>.97;
+  }),'Export header must contain the original COLORA lettermark, not a text substitute');
+  async function readPaymentQR(){
+    const pending=page.waitForEvent('download');
+    await page.locator('#payment-download').click();
+    const receipt=await pending;
+    const png=PNG.sync.read(fs.readFileSync(await receipt.path()));
+    assert.equal(png.width,720);assert.equal(png.height,1000);
+    const qr=jsQR(new Uint8ClampedArray(png.data),png.width,png.height);
+    assert(qr,'The exported payment QR must scan');
+    return qr.data;
+  }
+  assert.equal(await readPaymentQR(),'00020101021238530010A0000007270123000697040701098189888880208QRIBFTTA5303704540739900005802VN62230819COLORA MUA R03 50086304F6E2');
+  // Existing deposit/settlement grammar remains compatible.
+  await page.locator('#payment-kind').selectOption('TAT TOAN');
+  assert.equal(await page.locator('#payment-card').isVisible(),false,'Old QR must be invalidated immediately');
+  await page.locator('#payment-amount').fill('1.211.500');
   assert.equal(await page.locator('#payment-description').innerText(),'COLORA TAT TOAN R03 5008');
   await page.locator('#payment-generate').click();
   await page.locator('#payment-card').waitFor({state:'visible'});
-  const paymentDownload=page.waitForEvent('download');
-  await page.locator('#payment-download').click();
-  const receipt=await paymentDownload;
-  const png=PNG.sync.read(fs.readFileSync(await receipt.path()));
-  const decoded=jsQR(new Uint8ClampedArray(png.data),png.width,png.height);
-  assert(decoded,'The exported payment QR must scan');
-  assert.equal(decoded.data,'00020101021238530010A0000007270123000697040701098189888880208QRIBFTTA5303704540712115005802VN62280824COLORA TAT TOAN R03 500863044F4D');
-  await page.locator('#payment-amount').fill('0');
-  assert.equal(await page.locator('#payment-card').isVisible(),false,'Old QR must be invalidated immediately');
+  assert.equal(await readPaymentQR(),'00020101021238530010A0000007270123000697040701098189888880208QRIBFTTA5303704540712115005802VN62280824COLORA TAT TOAN R03 500863044F4D');
+  // Multiple designs can use a unique order ID instead of a single product.
+  await page.locator('#payment-ref-type').selectOption('order');
+  await page.locator('#payment-design').fill('1001');
+  assert.equal(await page.locator('#payment-description').innerText(),'COLORA TAT DH1001 5008');
+  await page.locator('#payment-phone').fill('');
+  assert.equal(await page.locator('#payment-description').innerText(),'COLORA TAT TOAN DH1001');
+  assert.equal(await page.locator('#payment-phone').getAttribute('required'),null);
+  await page.locator('#payment-phone').fill('5008');
+  await page.locator('#payment-amount-mode').selectOption('balance');
+  await page.locator('#payment-total').fill('3.990.000');
+  await page.locator('#payment-paid').fill('1.500.000');
+  assert.equal(await page.locator('#payment-amount').inputValue(),'2.490.000');
+  assert.equal(await page.locator('#payment-amount').getAttribute('readonly'),'');
+  await page.locator('#payment-generate').click();
+  await page.locator('#payment-card').waitFor({state:'visible'});
+  assert.equal(await readPaymentQR(),'00020101021238530010A0000007270123000697040701098189888880208QRIBFTTA5303704540724900005802VN62260822COLORA TAT DH1001 50086304BA29');
+  await page.locator('#payment-paid').fill('4.000.000');
+  assert.equal(await page.locator('#payment-amount').inputValue(),'');
+  assert.equal(await page.locator('#payment-card').isVisible(),false);
   assert.equal(await page.locator('#payment-download').isDisabled(),true);
+  await page.locator('#payment-kind').selectOption('COC');
+  assert.equal(await page.locator('#payment-calc').isVisible(),false);
+  assert.equal(await page.locator('#payment-amount').inputValue(),'');
+  await page.locator('#payment-ref-type').selectOption('design');
+  await page.locator('#payment-design').fill('R03');
+  await page.locator('#payment-amount').fill('1.500.000');
+  assert.equal(await page.locator('#payment-description').innerText(),'COLORA COC R03 5008');
+  for(const [kind,expected] of [['TTBS','COLORA TTBS R03 5008'],['PHI','COLORA PHI R03 5008'],['THANH TOAN','COLORA TT R03 5008']]){
+    await page.locator('#payment-kind').selectOption(kind);
+    assert.equal(await page.locator('#payment-description').innerText(),expected);
+  }
+  await page.locator('#payment-amount').fill('0');
   await page.locator('#payment-generate').click();
   assert.equal(await page.locator('#payment-card').isVisible(),false);
-  await page.locator('#payment-amount').fill('1.500.000');
-  await page.locator('#payment-kind').selectOption('COC');
-  assert.equal(await page.locator('#payment-description').innerText(),'COLORA COC R03 5008');
   await page.locator('#payment-form button[type="reset"]').click();
   assert.equal(await page.locator('#payment-phone').inputValue(),'');
+  assert.equal(await page.locator('#payment-kind').inputValue(),'MUA');
   await page.setViewportSize({width:390,height:844});
   assert(await page.locator('#payment-tool').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Payment tool must fit mobile');
   await page.setViewportSize({width:1440,height:900});
