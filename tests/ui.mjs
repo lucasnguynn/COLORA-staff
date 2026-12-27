@@ -379,6 +379,12 @@ try{
     return names.every(name=>[...document.fonts].some(font=>font.family.replace(/"/g,'')===name&&font.status==='loaded'));
   }),'Bundled COLORA payment fonts must load');
   assert(await page.evaluate(()=>{
+    const heading=getComputedStyle(document.querySelector('#payment-tool .tool-panel h2')).fontFamily;
+    const input=getComputedStyle(document.getElementById('payment-amount')).fontFamily;
+    return heading.includes('COLORA Payment Serif')&&input.includes('COLORA Payment Sans')&&document.fonts.check('400 60px "COLORA Payment Serif"','0123456789');
+  }),'Use actual Cormorant Garamond for headings/display amounts and Open Sans for form data');
+
+  assert(await page.evaluate(()=>{
     const card=document.getElementById('payment-card'),logo=document.querySelector('.brand-logo');
     const ref=document.createElement('canvas');ref.width=720;ref.height=95;
     const ctx=ref.getContext('2d');ctx.fillStyle='#F4EDE1';ctx.fillRect(0,0,720,95);
@@ -401,6 +407,20 @@ try{
     const receipt=await pending;
     const png=PNG.sync.read(fs.readFileSync(await receipt.path()));
     assert.equal(png.width,720);assert.equal(png.height,1000);
+    // The exported card itself must use COLORA colors, not only the UI.
+    const px=(x,y)=>Array.from(png.data.subarray((y*png.width+x)*4,(y*png.width+x)*4+4));
+    assert.deepEqual(px(20,500),[244,237,225,255],'Ivory background across the card');
+    assert.deepEqual(px(20,900),[244,237,225,255],'Ivory background in recipient section');
+    assert.deepEqual(px(110,240),[255,255,255,255],'White QR quiet zone');
+    assert.deepEqual(px(100,759),[176,138,91,255],'Gold separator');
+    let navyPixels=0,blackPixels=0;
+    for(let y=238;y<742;y++)for(let x=108;x<612;x++){
+      const i=(y*png.width+x)*4;
+      if(png.data[i]===0&&png.data[i+1]===36&&png.data[i+2]===81)navyPixels++;
+      if(png.data[i]===0&&png.data[i+1]===0&&png.data[i+2]===0)blackPixels++;
+    }
+    assert(navyPixels>5000&&blackPixels===0,'Use dark Navy QR modules on a white tile');
+
     const qr=jsQR(new Uint8ClampedArray(png.data),png.width,png.height);
     assert(qr,'The exported payment QR must scan');
     return qr.data;

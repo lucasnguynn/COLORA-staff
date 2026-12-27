@@ -401,7 +401,7 @@
     await logo.decode();
     if(!logo.naturalWidth||!logo.naturalHeight)throw Error('Không thể tải logo COLORA.');
     const fonts=await Promise.all([
-      document.fonts.load('400 30px "COLORA Payment Serif"','Thanh toán mua sẵn'),
+      document.fonts.load('400 60px "COLORA Payment Serif"','Thanh toán mua sẵn 0123456789.'),
       document.fonts.load('400 17px "COLORA Payment Sans"','Kiểm tra người nhận'),
       document.fonts.load('600 42px "COLORA Payment Sans"','1.234.567 VND')
     ]);
@@ -409,22 +409,25 @@
     return logo;
   }
   function paintPaymentCard(image,values,logo){
+    // Official COLORA palette; a white quiet zone remains inside the QR tile.
+    const palette={ivory:'#F4EDE1',navy:'#002451',gold:'#B08A5B',brown:'#4A2E23'};
     const ctx=paymentCanvas.getContext('2d');
-    ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,720,1000);
-    ctx.fillStyle='#F4EDE1';ctx.fillRect(0,0,720,140);
+    ctx.fillStyle=palette.ivory;ctx.fillRect(0,0,720,1000);
     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
     const logoWidth=310,logoHeight=logoWidth*logo.naturalHeight/logo.naturalWidth;
     ctx.drawImage(logo,(720-logoWidth)/2,14,logoWidth,logoHeight);
     ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillStyle='#002451';ctx.font='400 30px "COLORA Payment Serif"';ctx.fillText(values.kindLabel,360,114,656);
-    ctx.fillStyle='#002451';ctx.font='600 42px "COLORA Payment Sans"';ctx.fillText(paymentFormat.format(values.amount)+' VND',360,183,655);
-    ctx.imageSmoothingEnabled=false;ctx.drawImage(image,108,215,504,504);
-    ctx.strokeStyle='#DBC9B4';ctx.beginPath();ctx.moveTo(48,737);ctx.lineTo(672,737);ctx.stroke();
-    ctx.font='400 17px "COLORA Payment Sans"';ctx.fillText('TECHCOMBANK',360,765);
-    ctx.font='600 32px "COLORA Payment Sans"';ctx.fillText(values.account,360,805);
-    ctx.font='400 17px "COLORA Payment Sans"';ctx.fillText(values.name,360,844,650);
-    ctx.font='600 22px "COLORA Payment Sans"';ctx.fillText(values.description,360,902,650);
-    ctx.font='400 16px "COLORA Payment Sans"';ctx.fillStyle='#54677A';ctx.fillText('Kiểm tra thông tin người nhận trước khi xác nhận.',360,955,650);
+    // Cormorant Garamond as the editorial/display voice; Open Sans for utility data.
+    ctx.fillStyle=palette.navy;ctx.font='400 34px "COLORA Payment Serif"';ctx.fillText(values.kindLabel,360,119,656);
+    ctx.font='400 60px "COLORA Payment Serif"';ctx.fillText(paymentFormat.format(values.amount),360,181,650);
+    ctx.font='600 17px "COLORA Payment Sans"';ctx.fillText('VND',360,218);
+    ctx.imageSmoothingEnabled=false;ctx.drawImage(image,108,238,504,504);
+    ctx.fillStyle=palette.gold;ctx.fillRect(64,759,592,2);
+    ctx.fillStyle=palette.navy;ctx.font='400 17px "COLORA Payment Sans"';ctx.fillText('TECHCOMBANK',360,785);
+    ctx.font='600 31px "COLORA Payment Sans"';ctx.fillText(values.account,360,821);
+    ctx.font='400 16px "COLORA Payment Sans"';ctx.fillText(values.name,360,855,640);
+    ctx.font='600 21px "COLORA Payment Sans"';ctx.fillText(values.description,360,906,650);
+    ctx.font='400 16px "COLORA Payment Sans"';ctx.fillStyle=palette.brown;ctx.fillText('Kiểm tra thông tin người nhận trước khi xác nhận.',360,956,650);
   }
   paymentForm.addEventListener('submit',async event=>{
     event.preventDefault();invalidatePayment();
@@ -433,7 +436,7 @@
       const values=paymentValues();
       if(typeof window.QRCodeStyling!=='function')throw Error('Thư viện QR chưa tải. Vui lòng tải lại trang.');
       $('payment-generate').disabled=true;$('payment-status').textContent='Đang tạo mã thanh toán…';
-      const qr=new window.QRCodeStyling({width:504,height:504,type:'canvas',data:paymentPayload(values),margin:36,qrOptions:{errorCorrectionLevel:'M'},dotsOptions:{type:'square',color:'#000000'},backgroundOptions:{color:'#FFFFFF'}});
+      const qr=new window.QRCodeStyling({width:504,height:504,type:'canvas',data:paymentPayload(values),margin:36,qrOptions:{errorCorrectionLevel:'M'},dotsOptions:{type:'square',color:'#002451'},cornersSquareOptions:{type:'square',color:'#002451'},cornersDotOptions:{type:'square',color:'#002451'},backgroundOptions:{color:'#FFFFFF'}});
       const blob=await qr.getRawData('png');
       if(!blob)throw Error('Không thể tạo mã QR.');
       const [image,logo]=await Promise.all([loadPaymentImage(blob),loadPaymentBrand()]);
