@@ -162,10 +162,15 @@ export function makeSearchIndex(root,{approvedOverride}={}){
   const ops=readGlobal('modules/client-care/ops.js','COLORA_OPS');
   // The catalog lists one row per variant; index one entry per design code.
   const designs=new Map();
-  for(const a of ops.publicCatalog()){if(!designs.has(a[0]))designs.set(a[0],[]);designs.get(a[0]).push(a);}
+  for(const a of ops.publicCatalog()){if(!a[0].startsWith('C'))continue;if(!designs.has(a[0]))designs.set(a[0],[]);designs.get(a[0]).push(a);}
   for(const [code,rows] of designs)put('website-product-'+code,'Client Care',rows[0][1]+' - '+code,
     'Giá website tham chiếu ngày 15/12/2026: '+[...new Set(rows.map(a=>a[4]))].join(' / ')+'. '+rows.map(a=>a[5]).join(' | '),
     rows.map(a=>[a[0],a[1],a[3],a[4],a[5]].join(' ')).join(' '),'client-care/catalog',6);
+  const retailDesigns=new Map();
+  for(const a of ops.retailCatalog()){if(!retailDesigns.has(a[0]))retailDesigns.set(a[0],[]);retailDesigns.get(a[0]).push(a);}
+  for(const [code,rows] of retailDesigns)put('retail-product-'+code,'Client Care',rows[0][1]+' - '+code,
+    'Giá lẻ theo sheet '+ops.retailSnapshotDate+': '+[...new Set(rows.map(a=>a[4].toLocaleString('vi-VN')+' ₫'))].join(' / ')+'. '+rows.map(a=>a[3]+' · Size '+a[6]+' · '+a[5]).join(' | '),
+    rows.map(a=>[a[0],a[1],a[3],a[4],a[5],a[6]].join(' ')).join(' '),'client-care/catalog',8);
   // Only approved public records, if present. The library presently has none.
   const approved=approvedOverride??readGlobal('modules/client-care/data/approved-public.js','COLORA_PUBLIC_RELEASES');
   for(const a of approved.products||[]){

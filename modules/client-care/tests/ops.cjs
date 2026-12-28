@@ -133,3 +133,23 @@ assert.equal(hvBy['C99-03'].status,'Chưa có trong file Haravan');
 assert.equal(hvBy.EXTRA.status,'Ngoài danh mục nguồn');
 assert.match(O.render('catalog'),/Đối chiếu Haravan Admin với nguồn giá/);
 console.log('PASS Haravan local export projection and master reconciliation');
+
+const retail=O.retailCatalog();
+assert.equal(retail.length,31);
+assert.equal(new Set(retail.map(a=>a[0])).size,15);
+assert.equal(new Set(retail.map(a=>a[3])).size,30);
+assert.equal(retail.filter(a=>a[3]==='R06-AGP-SAP-OV-6').length,2);
+assert.ok(retail.some(a=>a[3]==='R03-AGP-TOP-MQ-12'&&a[4]===3190000&&a[6]==='12'));
+assert.ok(retail.every(a=>a[3].includes('-AGG-')?a[5].includes('18K Gold-plated + Nano'):a[5].includes('Mạ Palladium + Rhodium, phủ Nano')));
+assert.ok(retail.every(a=>!a[5].includes('Xử lý đá:')));
+assert.match(O.render('catalog'),/15 thiết kế, 31 biến thể lẻ/);
+assert.match(O.render('catalog'),/SKU trùng/);
+assert.match(O.render('catalog'),/Tham chiếu lịch sử/);
+console.log('PASS latest retail reference, duplicate SKU warning, finish, legacy snapshot and privacy');
+
+const inventoryCsv=O.parseProductCsv('Mã,SKU,Tên,Tồn kho,Giá áp dụng\nR01,R01-AGP-RUB-OV-6,Dương,0,6690000\nR06,R06-AGP-SAP-OV-6,Ánh,2,4290000\nR06,R06-AGP-SAP-OV-6,Ánh,3,4290000');
+assert.equal(O.sourceHeader(inventoryCsv,'retail'),0);
+assert.equal(O.inventoryForSku(inventoryCsv,0,'R01-AGP-RUB-OV-6'),0);
+assert.equal(O.inventoryForSku(inventoryCsv,0,'R06-AGP-SAP-OV-6'),null);
+assert.match(O.render('catalog'),/Tồn kho: nạp CSV SP Lẻ để xem/);
+console.log('PASS local-only inventory, zero inventory preserved, ambiguous SKU blocked');
