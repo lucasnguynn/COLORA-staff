@@ -40,8 +40,8 @@ assert(!code.includes('PRIVATE KEY'));
 assert(!code.includes('bundled-jd'));
 console.log('PASS comprehensive public-safe Staff search: '+items.length+' entries across '+kinds.size+' sources');
 
-assert.equal(items.filter(x=>x.id.startsWith('website-product-')).length,16);
-assert(items.some(x=>x.id==='website-product-N04'&&x.terms.includes('N04-SAP-SONGAE')));
+assert.equal(items.filter(x=>x.id.startsWith('website-product-')).length,1);
+assert(items.some(x=>x.id==='retail-product-N04'&&x.terms.includes('N04-AGG-SAPSONGAE-OV-OS')));
 assert(items.some(x=>x.id==='treatment-topaz'&&x.summary.includes('chiếu xạ')));
 const sample={sku:'TEST-ONLY-001',name:'Synthetic test record',status:'approved',revision:'1',approvedOn:'2026-11-30',reviewerRole:'QC',gemstone:'Test',metal:'Test',finish:'Test',care:'Test',claims:[{text:'Test',verified:true,approvedOn:'2026-11-30'}]};
 const mock={window:{}};
@@ -49,3 +49,6 @@ vm.runInNewContext(makeSearchIndex(process.cwd(),{approvedOverride:{products:[sa
 assert(mock.window.COLORA_SEARCH_INDEX.items.some(x=>x.id==='approved-product-TEST-ONLY-001'&&x.route==='client-care/product/TEST-ONLY-001'));
 assert(!mock.window.COLORA_SEARCH_INDEX.items.some(x=>x.id==='approved-product-TEST-ONLY-002'));
 console.log('PASS public product and treatment search; approved SKU schema regression');
+
+assert.equal(items.filter(x=>x.id.startsWith('retail-product-')).length,15);
+assert(items.some(x=>x.id==='retail-product-R03'&&x.terms.includes('R03-AGP-TOP-MQ-12')));

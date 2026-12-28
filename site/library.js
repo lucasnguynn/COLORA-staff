@@ -185,7 +185,7 @@ window.COLORA_LIBRARY = Object.freeze([
       "title": "Voucher tư vấn 8% | đối chiếu 15/12/2026",
       "points": [
         "Tư vấn trực tiếp cùng chuyên viên COLORA: mã giảm 8% dành riêng cho khách, hiệu lực 3 ngày, mỗi số điện thoại một mã theo điều kiện chương trình. Thanh thông báo website đang ghi “GIẢM 8% khi liên hệ tư vấn”.",
-        "Giá hiện hành 15/12/2026 (khớp sheet COLORA SẢN PHẨM): Dương 6.690.000; Thầm 2.490.000; Lượn 3.390.000–3.590.000; Sắc 2.590.000–3.190.000; Đan 3.390.000–3.690.000; Ánh 4.290.000; An 3.890.000; Giao 1.990.000; Tĩnh 2.790.000; Hạt Nắng 8.890.000; Yên 3.890.000–4.090.000; Ban Mai 6.790.000; Sóng 5.690.000; 1314 5.201.314; Nhịp 4.690.000; combo Đan & Dương 9.880.000 ₫. Tra đúng biến thể trong Client Care › Thư viện sản phẩm.",
+        "Giá lẻ tham chiếu 28/12/2026 (sheet COLORA SẢN PHẨM): Dương 6.690.000; Thầm 2.490.000; Lượn 3.190.000–3.590.000; Sắc 2.590.000–3.190.000; Đan 3.390.000–3.690.000; Ánh 4.290.000; An 3.890.000; Giao 1.990.000; Tĩnh 2.790.000; Hạt Nắng 8.890.000; Yên 3.890.000–4.090.000; Ban Mai 6.790.000; Sóng 5.690.000; 1314 5.201.314; Nhịp 4.690.000; combo Đan & Dương 9.880.000 ₫ (tham chiếu lịch sử 15/12, chưa đồng bộ combo). Tra đúng biến thể trong Client Care › Thư viện sản phẩm.",
         "Xác nhận SKU, giá hiện hành, số tiền giảm và tổng thanh toán trước khi gửi khách. Không mặc định mã cộng dồn với combo hoặc ưu đãi khác. Kiểm tra điều kiện chương trình và checkout.",
         "Không tự gia hạn, cấp lại mã hoặc hứa mức 10%/15% từ bảng định mức. Chỉ xác nhận chiến dịch đang có hiệu lực và được cấp quyền."
       ]

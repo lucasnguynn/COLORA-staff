@@ -234,6 +234,316 @@
   var websiteCatalog=[["R01","Dương","duong","R01-RUB-RED","6.690.000 ₫","Ruby tự nhiên đỏ, Oval 5,4 × 3,5 mm; Exceptional, xuất xứ Quỳ Châu (Nghệ An); có “ván mây” tự nhiên; 6 Moissanite; mạ vàng hoặc Palladium + Rhodium; 19 mặt vát."],["R01","Dương","duong","R01-RUB-LOTUS","6.690.000 ₫","Ruby tự nhiên hồng hoa sen, Oval 5,4 × 3,5 mm; Exceptional, Quỳ Châu (Nghệ An); 6 Moissanite; mạ vàng hoặc Palladium + Rhodium; 19 mặt vát."],["R02","Thầm","tham","R02-SAP-MIX","2.490.000 ₫","Sapphire tự nhiên phối màu ngẫu nhiên, Round 1,5 mm, nhận chìm phẳng (Flush Setting) ở mặt trong; Selected; 18 mặt vát; 5,15 g tham khảo."],["R03","Lượn","luon","Chưa hiển thị","3.590.000 ₫","Sapphire tự nhiên xanh lá, Marquise 5,4 × 2,7 × 2,5 mm; Elevated, Krông Năng (Đắk Lắk); 45 mặt vát. Mã trong sheet: R03-SAP-GREEN."],["R03","Lượn","luon","Chưa hiển thị","3.390.000 ₫","Spinel tự nhiên xanh dương, Marquise 5,4 × 2,7 × 2,5 mm; Selected; 45 mặt vát. Mã trong sheet: R03-SPI-BLUE."],["R04","Sắc","sac","Chưa hiển thị","2.590.000 ₫","Garnet Rhodolite tự nhiên hồng tím, Oval 5,0 × 3,0 × 2,5 mm; Selected; 18 mặt vát. Mã trong sheet: R04-GAR-RHODOLITE."],["R04","Sắc","sac","Chưa hiển thị","2.990.000 ₫","Spinel tự nhiên trắng hồng, Oval 5,0 × 3,0 × 2,5 mm; Selected. Mã trong sheet: R04-SPI-WHITEPINK."],["R04","Sắc","sac","Chưa hiển thị","3.190.000 ₫","Sapphire tự nhiên xanh lá, Oval 5,0 × 3,0 × 2,5 mm; Elevated, Krông Năng (Đắk Lắk). Mã trong sheet: R04-SAP-GREEN."],["R05","Đan","dan","Chưa hiển thị","3.390.000 ₫","Spinel tự nhiên trắng hồng (website ghi “Trắng phớt hồng”), Marquise 5,4 × 2,7 × 2,5 mm; Selected; 3,31 g. Mã trong sheet: R05-SPI-LIGHTPINK. Thiết kế duy nhất đang hiển thị còn hàng."],["R05","Đan","dan","Chưa hiển thị","3.690.000 ₫","Spinel tự nhiên đỏ, Marquise 5,4 × 2,7 × 2,5 mm; Selected; 3 Moissanite; 3,31 g. Mã trong sheet: R05-SPI-RED."],["R06","Ánh","anh","Chưa hiển thị","4.290.000 ₫","Sapphire tự nhiên xanh lá, Oval 5,4 × 3,5 × 2,7 mm; Selected; 24 mặt vát khoảng 2 mm."],["R06","Ánh","anh","Chưa hiển thị","4.290.000 ₫","Sapphire tự nhiên vàng, Oval 5,4 × 3,5 × 2,7 mm; Selected; 24 mặt vát khoảng 2 mm."],["N01","An","an","Chưa hiển thị","3.890.000 ₫","Topaz tự nhiên Swiss Blue, Pear 8,0 × 5,5 × 3,8 mm; Selected; 2 Moissanite. Mã trong sheet: N01-TOP-SWI."],["N01","An","an","Chưa hiển thị","3.890.000 ₫","Peridot tự nhiên xanh lá mạ, Pear 8,0 × 5,5 × 3,8 mm; Selected; 2 Moissanite. Mã trong sheet: N01-PER-LIME."],["N02","Giao","giao","N02-NO-CENTER","1.990.000 ₫","Thiết kế không có đá chủ; 6 Moissanite (đá nhân tạo); 3 mặt vát khoảng 2 mm; 2,98 g."],["N03","Tĩnh","tinh","N03-AQU-SKY","2.790.000 ₫","Topaz tự nhiên xanh da trời, Oval 7,0 × 5,0 × 3,6 mm; Selected. Sheet dùng mã N03-TOP-SKY."],["N03","Tĩnh","tinh","N03-AME-PURPLE","2.790.000 ₫","Amethyst tự nhiên tím, Oval 7,0 × 5,0 × 3,6 mm; Selected."],["N04","Hạt Nắng","hat-nang","N04-SAP-SONGAE","8.890.000 ₫","Sapphire tự nhiên sắc Songae, Oval 5,4 × 3,5 × 2,7 mm; Elevated; 97 Moissanite đính pavé; 640 mặt vát; 15,0 g. Sheet ghi HÀNG ĐẶT TRƯỚC."],["N04","Hạt Nắng","hat-nang","N04-SAP-ROYAL","8.890.000 ₫","Sapphire tự nhiên Royal Blue, Oval 5,4 × 3,5 × 2,7 mm; Elevated; 97 Moissanite đính pavé; 640 mặt vát; 15,0 g."],["N05","Yên","yen","N05-PER-LIME","4.090.000 ₫","Peridot tự nhiên xanh lá mạ, Pear 8,0 × 5,5 × 3,8 mm; Selected; 3 Moissanite; 4,70 g."],["N05","Yên","yen","N05-PER-LONDON","3.890.000 ₫","Topaz tự nhiên London Blue, Pear 8,0 × 5,5 × 3,8 mm; Selected; 3 Moissanite. Sheet dùng mã N05-TOP-LONDON."],["B03","Ban Mai","ban-mai","B03-MIX-TRIO","6.790.000 ₫","Website hiển thị một phiên bản. Sheet hiện tách hai biến thể: B03-CIT-ORA (Citrine Palmeira cam vàng + 4 Citrine vàng) và B03-GAR-RED (Garnet đỏ + 4 Garnet đỏ hồng); 6 Moissanite; mạ vàng; 378 mặt vát."],["B04","Sóng","song","B04-SPI-ROSEPINK","5.690.000 ₫","Spinel tự nhiên đỏ hồng pastel, Oval 6,0 × 4,0 × 3,0 mm; Elevated, Lục Yên; mạ Palladium + Rhodium; bạc 930‰; 26 mặt vát."],["B05","1314","1314","B05-GAR-REDPINK","5.201.314 ₫","Garnet tự nhiên đỏ hồng, Oval 8,0 × 5,5 × 4,0 mm; Selected; mạ vàng hoặc Palladium + Rhodium; 192 mặt vát."],["B05","1314","1314","B05-AME-PURPLE","5.201.314 ₫","Amethyst tự nhiên tím, Oval 8,0 × 5,5 × 4,0 mm; Selected; mạ vàng hoặc Palladium + Rhodium; 192 mặt vát."],["B06","Nhịp","nhip","B06-TOP-SWISS","4.690.000 ₫","Topaz tự nhiên Swiss Blue, Oval 6,0 × 4,0 × 3,0 mm; Selected; 12 Moissanite; mạ Palladium + Rhodium."],["B06","Nhịp","nhip","B06-AME-PURPLE","4.690.000 ₫","Amethyst tự nhiên tím, Oval 6,0 × 4,0 × 3,0 mm; Selected; 12 Moissanite; mạ Palladium + Rhodium."],["C01","Đan & Dương","dan-duong","C01-01","9.880.000 ₫","Combo nhẫn Đan (Spinel đỏ) + Dương (Ruby đỏ) theo sheet; tiết kiệm 500.000 ₫ so với tổng giá lẻ 10.380.000 ₫."]];
   var websitePolicies=[["Voucher tư vấn","8% · 3 ngày · một mã mỗi số điện thoại khi liên hệ tư vấn","faq","Thanh thông báo website ghi “GIẢM 8% khi liên hệ tư vấn”. Không cộng dồn với combo; xác nhận tổng giá và điều kiện tại checkout."],["Giao hàng","Miễn phí giao tiêu chuẩn trong nước","chinh-sach-giao-hang","24–48 giờ làm việc chuẩn bị hàng sẵn; vận chuyển 1–2 hoặc 3–5 ngày làm việc. Ahamove/đối tác; quốc tế qua Client Care, phí xác nhận riêng, thuế/phí hải quan do người nhận chịu; được mở hộp kiểm hàng trước ký nhận."],["Đổi trả","48 giờ TP.HCM · hoàn tiền 24 giờ có điều kiện","chinh-sach-doi-tra","Trả do chưa phù hợp chỉ TP.HCM, nhân viên kiểm tra tại địa chỉ nhận; báo trong 24 giờ đầu được hoàn trong 24 giờ kể từ lúc thông báo nếu đủ điều kiện; 24–48 giờ hoàn sau kiểm tra. Made-to-Order/custom/khắc/chỉnh size riêng loại trừ lý do chưa phù hợp. Sai/thiếu/hư khi nhận toàn quốc báo 48 giờ, gửi lại 14 ngày."],["Bảo hành & COLORA Care","24 tháng · mạ lại lần đầu miễn phí","chinh-sach-bao-hanh","Lỗi vật liệu/kết cấu/chế tác: kiểm tra 3 ngày làm việc, sửa 5–7 ngày sau xác nhận, vận chuyển hai chiều miễn phí. Kiểm tra + vệ sinh cơ bản miễn phí 24 tháng; mạ lại MIỄN PHÍ lần đầu cho mỗi sản phẩm trong 24 tháng, các lần sau báo phí. Đánh bóng sâu, sửa biến dạng, thay linh kiện/đá báo phí trước."],["Thanh toán","Chuyển khoản, VNQR, MoMo (Ví Trả Sau), ShopeePay (SPayLater)","chinh-sach-thanh-toan","Cập nhật 06/12/2026. Trả đủ hoặc đặt cọc; đơn cọc trả phần còn lại cho đơn vị giao hàng khi nhận. Chỉ nhận chuyển khoản vào tài khoản đứng tên công ty; không yêu cầu OTP, mật khẩu, thông tin thẻ. Điều kiện Ví Trả Sau/SPayLater do MoMo/ShopeePay quy định. Hoàn đầy đủ cọc nếu COLORA không thực hiện được đơn."],["Khiếu nại","Xác nhận tiếp nhận trong 3 ngày làm việc","phan-anh-khieu-nai","TP.HCM trả hàng phản hồi 24 giờ; đơn/thanh toán 5 ngày làm việc, giao/thất lạc 7 ngày dự kiến, kiểm tra lỗi 3 ngày làm việc từ khi nhận sản phẩm."],["Điều khoản","VND đã gồm VAT; giá báo trước khi đặt","dieu-khoan-dich-vu","Sai sót rõ ràng về giá/thông số thông báo trước khi xử lý; không hứa giá cũ hoặc phí chưa xác nhận. Đá tự nhiên khác biệt sắc độ, độ trong, bao thể không phải lỗi khi đã công bố đúng."],["Chứng nhận đá","Certificate of Authenticity cho mọi sản phẩm","faq","Không phải chứng thư phòng lab. COLORA hỗ trợ kiểm định cho dòng sản phẩm từ 5.000.000 ₫ trở lên; xác nhận tài liệu hiện có với Product trước khi hứa."]];
   var websiteIssues={"R01":"Sheet ghi kích thước đá R01-RUB-RED 5,4 × 3,5 × 1,8 mm (biến thể hồng 2,7 mm) và trọng lượng cột 3,97 g khác mô tả 4,97 g. Xác minh trước khi báo số đo/trọng lượng.","R03":"Website thiếu SKU biến thể và tên biến thể hiện “Default Title / …”; trọng lượng sheet 4,92 g khác mô tả 4,18 g.","R04":"Website thiếu SKU; trọng lượng sheet 2,56 g khác mô tả 3,30 g.","R05":"Website thiếu SKU biến thể; tên màu website “Trắng phớt hồng” khác sheet “Trắng hồng”.","R06":"Website thiếu SKU; sheet dùng chung mã R06-SAP-MIX cho cả hai màu (cần mã riêng); tên biến thể website thiếu dấu ngoặc “Sapphire (Vàng”; trọng lượng sheet 3,72 g khác mô tả 5,42 g.","N01":"Website thiếu SKU biến thể; sheet ghi finish theo biến thể (Topaz: Rhodium, Peridot: mạ vàng) nhưng mô tả ghi cả hai finish. Xác nhận finish trước khi báo.","N03":"Mã website N03-AQU-SKY khác sheet N03-TOP-SKY (đá là Topaz).","N04":"Biến thể Songae ghi HÀNG ĐẶT TRƯỚC trong sheet; xác nhận thời gian chế tác trước khi nhận đơn.","N05":"Mã website N05-PER-LONDON khác sheet N05-TOP-LONDON (đá là Topaz).","B03":"Website một mã B03-MIX-TRIO; sheet đã tách B03-CIT-ORA và B03-GAR-RED. Không báo cấu hình đá khi chưa thống nhất.","C01":"Website chỉ có C01-01; sheet có C01-01 đến C01-04 (9.580.000–9.880.000 ₫ tùy màu Đan và Dương)."};
+  // Retail commercial projection; no stock, cost, treatment records or QC approvals.
+  var retailSnapshotDate="28/12/2026";
+  var retailSnapshot=[
+  [
+    "B03",
+    "Ban Mai",
+    "ban-mai",
+    "B03-AGG-CIT-OV-52",
+    6790000,
+    "Đá chủ: 1 viên Citrine Palmeira tự nhiên, sắc cam vàng, giác cắt Oval\nĐá phụ: 4 viên Citrine tự nhiên, sắc vàng, giác cắt Marquise\nCấp độ tuyển chọn: Selected\nĐá trang trí: 25 viên Kim cương Moissanite 0.9mm (nhân tạo)\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰)\nHoàn thiện: 18K Gold-plated + Nano\nChế tác: 378 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: đá chủ 8,1 × 5,4 × 2,7 mm; đá phụ 4,0 × 2,0 × 2,0 mm\nTrọng lượng tham khảo: 4,66 g",
+    "52\n(có thể tuỳ chỉnh tăng size)"
+  ],
+  [
+    "B03",
+    "Ban Mai",
+    "ban-mai",
+    "B03-AGG-GAR-OV-52",
+    6790000,
+    "Đá chủ: 1 viên Garnet tự nhiên, sắc đỏ, giác cắt Oval\nĐá phụ: 4 viên Garnet tự nhiên, sắc đỏ hồng, giác cắt Marquise\nCấp độ tuyển chọn: Selected\nĐá trang trí: 25 viên Kim cương Moissanite 0.9mm (nhân tạo)\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰)\nHoàn thiện: 18K Gold-plated + Nano\nChế tác: 378 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: đá chủ 8,1 × 5,4 × 2,7 mm; đá phụ 4,0 × 2,0 × 2,0 mm\nTrọng lượng tham khảo: 4,66 g",
+    "52\n(có thể tuỳ chỉnh tăng size)"
+  ],
+  [
+    "B04",
+    "Sóng",
+    "song",
+    "B04-AGP-SPI-OV-62",
+    5690000,
+    "Đá chủ: Spinel tự nhiên, sắc đỏ hồng pastel, giác cắt Oval\nCấp độ tuyển chọn: Elevated\nXuất xứ: Lục Yên, Việt Nam\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nChế tác: 26 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: 6,0 × 4,0 × 3,0 mm\nTrọng lượng tham khảo: 17,73 g",
+    "62"
+  ],
+  [
+    "B05",
+    "1314",
+    "1314",
+    "B05-AGP-GAR-OV-52",
+    5201314,
+    "Đá chủ: Garnet tự nhiên, sắc đỏ hồng, giác cắt Oval\nCấp độ tuyển chọn: Selected\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰)\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nChế tác: 192 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: 8,0 × 5,5 × 4,0 mm\nTrọng lượng tham khảo: 9,00 g",
+    "52"
+  ],
+  [
+    "B05",
+    "1314",
+    "1314",
+    "B05-AGG-AME-OV-52",
+    5201314,
+    "Đá chủ: Amethyst tự nhiên, sắc tím, giác cắt Oval\nCấp độ tuyển chọn: Selected\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰)\nHoàn thiện: 18K Gold-plated + Nano\nChế tác: 192 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: 8,0 × 5,5 × 4,0 mm\nTrọng lượng tham khảo: 9,00 g",
+    "52"
+  ],
+  [
+    "B06",
+    "Nhịp",
+    "nhip",
+    "B06-AGG-TOP-OV-52",
+    4690000,
+    "Đá chủ: Topaz tự nhiên, sắc Swiss Blue, giác cắt Oval\nCấp độ tuyển chọn: Selected\nĐá trang trí: 8 viên Kim cương Moissanite 1.0mm và 4 viên 1.1mm (nhân tạo)\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰), phối cùng bạc Sterling (925‰) ở những chi tiết phù hợp\nHoàn thiện: 18K Gold-plated + Nano\nChế tác: 8 mặt vát kim loại (khoảng 2 mm mỗi mặt), Faceting kết hợp Bright-cutting\nKích thước đá: 6,0 × 4,0 × 3,0 mm\nTrọng lượng tham khảo: 2,91 g",
+    "52\n(có thể tuỳ chỉnh tăng size)"
+  ],
+  [
+    "B06",
+    "Nhịp",
+    "nhip",
+    "B06-AGP-AME-OV-52",
+    4690000,
+    "Đá chủ: Amethyst tự nhiên, sắc tím, giác cắt Oval\nCấp độ tuyển chọn: Selected\nĐá trang trí: 8 viên Kim cương Moissanite 1.0mm và 4 viên 1.1mm (nhân tạo)\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰), phối cùng bạc Sterling (925‰) ở những chi tiết phù hợp\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nChế tác: 8 mặt vát kim loại (khoảng 2 mm mỗi mặt), Faceting kết hợp Bright-cutting\nKích thước đá: 6,0 × 4,0 × 3,0 mm\nTrọng lượng tham khảo: 2,91 g",
+    "52\n(có thể tuỳ chỉnh tăng size)"
+  ],
+  [
+    "N01",
+    "An",
+    "an",
+    "N01-AGP-TOP-PE-OS",
+    3890000,
+    "Đá chủ: Topaz tự nhiên, sắc Swiss Blue, giác cắt Pear\nCấp độ tuyển chọn: Selected\nĐá trang trí: 2 viên Kim cương Moissanite 1.2mm (nhân tạo)\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰), phối cùng bạc Sterling (925‰) ở những chi tiết phù hợp\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nKích thước đá: 8,0 × 5,5 × 3,8 mm\nTrọng lượng tham khảo: 3,88 g",
+    "OS"
+  ],
+  [
+    "N01",
+    "An",
+    "an",
+    "N01-AGG-PER-PE-OS",
+    3890000,
+    "Đá chủ: Peridot tự nhiên, sắc xanh lá mạ, giác cắt Pear\nCấp độ tuyển chọn: Selected\nĐá trang trí: 2 viên Kim cương Moissanite 1.2mm (nhân tạo)\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰), phối cùng bạc Sterling (925‰) ở những chi tiết phù hợp\nHoàn thiện: 18K Gold-plated + Nano\nKích thước đá: 8,0 × 5,5 × 3,8 mm\nTrọng lượng tham khảo: 3,88 g",
+    "OS"
+  ],
+  [
+    "N02",
+    "Giao",
+    "giao",
+    "N02-AGG-NONE-NA-OS",
+    1990000,
+    "Đá trang trí: 4 viên Kim cương Moissanite 1.1mm và 2 viên 1.5mm (nhân tạo), thiết kế không có đá chủ\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰), phối cùng bạc Sterling (925‰) ở những chi tiết phù hợp\nHoàn thiện: 18K Gold-plated + Nano\nChế tác: 3 mặt vát kim loại (khoảng 2 mm mỗi mặt), Faceting kết hợp Bright-cutting\nTrọng lượng tham khảo: 2,98 g",
+    "OS"
+  ],
+  [
+    "N02",
+    "Giao",
+    "giao",
+    "N02-AGP-NONE-NA-OS",
+    1990000,
+    "Đá trang trí: 4 viên Kim cương Moissanite 1.1mm và 2 viên 1.5mm (nhân tạo), thiết kế không có đá chủ\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰), phối cùng bạc Sterling (925‰) ở những chi tiết phù hợp\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nChế tác: 3 mặt vát kim loại (khoảng 2 mm mỗi mặt), Faceting kết hợp Bright-cutting\nTrọng lượng tham khảo: 2,98 g",
+    "OS"
+  ],
+  [
+    "N03",
+    "Tĩnh",
+    "tinh",
+    "N03-AGP-TOP-OV-OS",
+    2790000,
+    "Đá chủ: Topaz tự nhiên, sắc xanh da trời, giác cắt Oval\nCấp độ tuyển chọn: Selected\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰), phối cùng bạc Sterling (925‰) ở những chi tiết phù hợp\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nKích thước đá: 7,0 × 5,0 × 3,6 mm\nTrọng lượng tham khảo: 3,90 g",
+    "OS"
+  ],
+  [
+    "N03",
+    "Tĩnh",
+    "tinh",
+    "N03-AGP-AME-OV-OS",
+    2790000,
+    "Đá chủ: Amethyst tự nhiên, sắc tím, giác cắt Oval\nCấp độ tuyển chọn: Selected\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰), phối cùng bạc Sterling (925‰) ở những chi tiết phù hợp\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nKích thước đá: 7,0 × 5,0 × 3,6 mm\nTrọng lượng tham khảo: 3,90 g",
+    "OS"
+  ],
+  [
+    "N04",
+    "Hạt nắng",
+    "hat-nang",
+    "N04-AGG-SAPSONGAE-OV-OS",
+    8890000,
+    "Đá chủ: Sapphire tự nhiên, sắc Songae, giác cắt Oval\nCấp độ tuyển chọn: Elevated\nĐá trang trí: 73 viên Kim cương Moissanite 0.9mm và 84 viên 1.0mm (nhân tạo), đính pavé\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: 18K Gold-plated + Nano\nChế tác: 640 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: 5,4 × 3,5 × 2,7 mm\nTrọng lượng tham khảo: 22,23 g",
+    "OS"
+  ],
+  [
+    "N04",
+    "Hạt nắng",
+    "hat-nang",
+    "N04-AGG-SAPROYAL-OV-OS",
+    8890000,
+    "Đá chủ: Sapphire tự nhiên, sắc Royal Blue, giác cắt Oval\nCấp độ tuyển chọn: Elevated\nĐá trang trí: 73 viên Kim cương Moissanite 0.9mm và 84 viên 1.0mm (nhân tạo), đính pavé\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: 18K Gold-plated + Nano\nChế tác: 640 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: 5,4 × 3,5 × 2,7 mm\nTrọng lượng tham khảo: 22,23 g",
+    "OS"
+  ],
+  [
+    "N05",
+    "Yên",
+    "yen",
+    "N05-AGG-TOP-PE-OS",
+    3890000,
+    "Đá chủ: Topaz tự nhiên, sắc London Blue, giác cắt Pear\nCấp độ tuyển chọn: Selected\nĐá trang trí: 3 viên Kim cương Moissanite 1.1mm (nhân tạo)\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰), phối cùng bạc Sterling (925‰) ở những chi tiết phù hợp\nHoàn thiện: 18K Gold-plated + Nano\nKích thước đá: 8,0 × 5,5 × 3,8 mm\nTrọng lượng tham khảo: 4,00 g",
+    "OS"
+  ],
+  [
+    "N05",
+    "Yên",
+    "yen",
+    "N05-AGP-PER-PE-OS",
+    4090000,
+    "Đá chủ: Peridot tự nhiên, sắc xanh lá mạ, giác cắt Pear\nCấp độ tuyển chọn: Selected\nĐá trang trí: 3 viên Kim cương Moissanite 1.1mm (nhân tạo)\nChất liệu: Bạc COLORA SILVER, chủ đạo là hợp kim GENIA276 (930‰), phối cùng bạc Sterling (925‰) ở những chi tiết phù hợp\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nKích thước đá: 8,0 × 5,5 × 3,8 mm\nTrọng lượng tham khảo: 4,00 g",
+    "OS"
+  ],
+  [
+    "R01",
+    "Dương",
+    "duong",
+    "R01-AGP-RUB-OV-6",
+    6690000,
+    "Đá chủ: Ruby tự nhiên, sắc đỏ, giác cắt Oval\nCấp độ tuyển chọn: Exceptional\nXuất xứ: Quỳ Châu, Nghệ An, Việt Nam\nĐặc điểm: có “ván mây”, những dải sương mờ tự nhiên, nên viên đá mờ nhẹ như làn khói\nĐá trang trí: 6 viên Kim cương Moissanite 0.9mm (nhân tạo)\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nChế tác: 19 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: 5,4 × 3,5 × 1,8 mm\nTrọng lượng tham khảo: 4,00 g",
+    "6"
+  ],
+  [
+    "R01",
+    "Dương",
+    "duong",
+    "R01-AGG-RUB-OV-6",
+    6690000,
+    "Đá chủ: Ruby tự nhiên, sắc hồng hoa sen, giác cắt Oval\nCấp độ tuyển chọn: Exceptional\nXuất xứ: Quỳ Châu, Nghệ An, Việt Nam\nĐặc điểm: có “ván mây”, những dải sương mờ tự nhiên, nên viên đá mờ nhẹ như làn khói\nĐá trang trí: 6 viên Kim cương Moissanite 0.9mm (nhân tạo)\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: 18K Gold-plated + Nano\nChế tác: 19 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: 5,4 × 3,5 × 2,7 mm\nTrọng lượng tham khảo: 4,00 g",
+    "6"
+  ],
+  [
+    "R02",
+    "Thầm",
+    "tham",
+    "R02-AGG-SAP-RD-6",
+    2490000,
+    "Đá chủ: Sapphire tự nhiên, phối màu ngẫu nhiên, giác cắt Round\nCấp độ tuyển chọn: Selected\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: 18K Gold-plated + Nano\nChế tác: 18 mặt vát kim loại, Faceting kết hợp Bright-cutting; đá nhận chìm phẳng (Flush Setting) ở mặt trong\nKích thước đá: 1,5 mm\nTrọng lượng tham khảo: 4,14 g",
+    "6"
+  ],
+  [
+    "R02",
+    "Thầm",
+    "tham",
+    "R02-AGP-SAP-RD-6",
+    2490000,
+    "Đá chủ: Sapphire tự nhiên, phối màu ngẫu nhiên, giác cắt Round\nCấp độ tuyển chọn: Selected\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nChế tác: 18 mặt vát kim loại, Faceting kết hợp Bright-cutting; đá nhận chìm phẳng (Flush Setting) ở mặt trong\nKích thước đá: 1,5 mm\nTrọng lượng tham khảo: 4,14 g",
+    "6"
+  ],
+  [
+    "R03",
+    "Lượn",
+    "luon",
+    "R03-AGP-SPI-MQ-6",
+    3390000,
+    "Đá chủ: Spinel tự nhiên, sắc xanh dương, giác cắt Marquise\nCấp độ tuyển chọn: Selected\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nChế tác: 45 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: 5,4 × 2,7 × 2,5 mm\nTrọng lượng tham khảo: 3,70 g",
+    "6"
+  ],
+  [
+    "R03",
+    "Lượn",
+    "luon",
+    "R03-AGG-SAP-MQ-6",
+    3590000,
+    "Đá chủ: Sapphire tự nhiên, sắc xanh lá, giác cắt Marquise\nCấp độ tuyển chọn: Elevated\nXuất xứ: Krông Năng, Đắk Lắk, Việt Nam\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: 18K Gold-plated + Nano\nChế tác: 45 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: 5,4 × 2,7 × 2,5 mm\nTrọng lượng tham khảo: 3,70 g",
+    "6"
+  ],
+  [
+    "R03",
+    "Lượn",
+    "luon",
+    "R03-AGP-TOP-MQ-12",
+    3190000,
+    "Đá chủ: Topaz tự nhiên, Xanh Swiss (Doraemon), giác cắt Marquise\nCấp độ tuyển chọn: Elevated\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nChế tác: 45 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: 5,4 × 2,7 × 2,5 mm\nTrọng lượng tham khảo: 4,47 g",
+    "12"
+  ],
+  [
+    "R04",
+    "Sắc",
+    "sac",
+    "R04-AGP-GAR-OV-6",
+    2590000,
+    "Đá chủ: Garnet Rhodolite tự nhiên, sắc hồng tím, giác cắt Oval\nCấp độ tuyển chọn: Selected\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nChế tác: 18 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: 5,0 × 3,0 × 2,5 mm\nTrọng lượng tham khảo: 2,58 g",
+    "6"
+  ],
+  [
+    "R04",
+    "Sắc",
+    "sac",
+    "R04-AGG-SPI-OV-6",
+    2990000,
+    "Đá chủ: Spinel tự nhiên, sắc trắng hồng, giác cắt Oval\nCấp độ tuyển chọn: Selected\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: 18K Gold-plated + Nano\nChế tác: 18 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: 5,0 × 3,0 × 2,5 mm\nTrọng lượng tham khảo: 2,58 g",
+    "6"
+  ],
+  [
+    "R04",
+    "Sắc",
+    "sac",
+    "R04-AGP-SAP-OV-6",
+    3190000,
+    "Đá chủ: Sapphire tự nhiên, sắc xanh lá, giác cắt Oval\nCấp độ tuyển chọn: Elevated\nXuất xứ: Krông Năng, Việt Nam\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nChế tác: 18 mặt vát kim loại, Faceting kết hợp Bright-cutting\nKích thước đá: 5,0 × 3,0 × 2,5 mm\nTrọng lượng tham khảo: 2,58 g",
+    "6"
+  ],
+  [
+    "R05",
+    "Đan",
+    "dan",
+    "R05-AGG-SPI-MQ-6",
+    3390000,
+    "Đá chủ: Spinel tự nhiên, sắc trắng hồng, giác cắt Marquise\nCấp độ tuyển chọn: Selected\nĐá trang trí: 2 viên Kim cương Moissanite 0.9mm và 1 viên 1.0mm (nhân tạo)\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: 18K Gold-plated + Nano\nChế tác: Faceting kết hợp Bright-cutting\nKích thước đá: 5,4 × 2,7 × 2,5 mm\nTrọng lượng tham khảo: 3,72 g",
+    "6"
+  ],
+  [
+    "R05",
+    "Đan",
+    "dan",
+    "R05-AGP-SPI-MQ-6",
+    3690000,
+    "Đá chủ: Spinel tự nhiên, sắc đỏ, giác cắt Marquise\nCấp độ tuyển chọn: Selected\nĐá trang trí: 2 viên Kim cương Moissanite 0.9mm và 1 viên 1.0mm (nhân tạo)\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nChế tác: Faceting kết hợp Bright-cutting\nKích thước đá: 5,4 × 2,7 × 2,5 mm\nTrọng lượng tham khảo: 3,72 g",
+    "6"
+  ],
+  [
+    "R06",
+    "Ánh",
+    "anh",
+    "R06-AGP-SAP-OV-6",
+    4290000,
+    "Đá chủ: Sapphire tự nhiên, sắc xanh lá, giác cắt Oval\nCấp độ tuyển chọn: Selected\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nChế tác: 24 mặt vát kim loại (khoảng 2 mm mỗi mặt), Faceting kết hợp Bright-cutting\nKích thước đá: 5,4 × 3,5 × 2,7 mm\nTrọng lượng tham khảo: 4,87 g",
+    "6"
+  ],
+  [
+    "R06",
+    "Ánh",
+    "anh",
+    "R06-AGP-SAP-OV-6",
+    4290000,
+    "Đá chủ: Sapphire tự nhiên, sắc vàng, giác cắt Oval\nCấp độ tuyển chọn: Selected\nChất liệu: Bạc COLORA SILVER, hợp kim bạc 930‰\nHoàn thiện: Mạ Palladium + Rhodium, phủ Nano\nChế tác: 24 mặt vát kim loại (khoảng 2 mm mỗi mặt), Faceting kết hợp Bright-cutting\nKích thước đá: 5,4 × 3,5 × 2,7 mm\nTrọng lượng tham khảo: 4,87 g",
+    "6"
+  ]
+];
+  // Inventory is read only from a staff member's locally imported retail CSV.
+  // No inventory quantities are put in GitHub, the public search index or localStorage.
+  function inventoryForSku(rows,headerIndex,sku){
+    if(!rows||headerIndex<0)return null;
+    var keys=rows[headerIndex].map(function(v){return String(v).trim().toLowerCase();});
+    var si=keys.indexOf("sku con (mã mới)"),ti=keys.indexOf("tồn kho");
+    if(si<0||ti<0)return null;
+    var matches=rows.slice(headerIndex+1).filter(function(r){return String(r[si]||"").trim().toUpperCase()===String(sku).toUpperCase();});
+    if(matches.length!==1)return null;
+    var value=String(matches[0][ti]??"").trim();
+    return /^\d+$/.test(value)?Number(value):null;
+  }
+  function inventoryLabel(sku){
+    var item=sourceState.files.retail;
+    if(!item)return "Tồn kho: nạp CSV SP Lẻ để xem";
+    var n=inventoryForSku(item.rows,item.header,sku);
+    return n===null?"Tồn kho: kiểm tra dòng CSV / SKU trùng":"Tồn kho theo CSV đã nạp: "+n;
+  }
+  function retailCatalogPanel(){
+    var groups=Object.create(null), count=Object.create(null);
+    retailSnapshot.forEach(function(a){(groups[a[0]]||(groups[a[0]]=[])).push(a);count[a[3]]=(count[a[3]]||0)+1;});
+    var currency=function(n){return n.toLocaleString("vi-VN")+" ₫";};
+    return '<article class="ops-panel" style="margin:20px 0"><p class="eyebrow">RETAIL PRODUCT REFERENCE · '+h(retailSnapshotDate)+'</p><h2>'+Object.keys(groups).length+' thiết kế, '+retailSnapshot.length+' biến thể lẻ</h2><p>Nguồn: COLORA SẢN PHẨM – Giá sản phẩm (lẻ), '+h(retailSnapshotDate)+'. Giữ nguyên giá áp dụng theo sheet; SKU, kích thước và mô tả dành cho website. Tồn kho được hiển thị từ CSV SP Lẻ nạp riêng trong phiên trình duyệt (không lưu công khai). Không phải giá checkout trực tiếp hay hồ sơ QC đã duyệt. Với SKU trùng, cần xác nhận màu đá và mã riêng trước khi nhận đơn.</p><div class="resource-grid">'+Object.keys(groups).map(function(k){
+      var variants=groups[k];
+      return '<details class="resource-card"><summary><strong>'+h(variants[0][1])+'</strong> · '+h(k)+' · '+variants.length+' biến thể</summary>'+variants.map(function(a){return '<section style="margin-top:16px"><p class="eyebrow">'+h(a[3])+'</p><p><strong>'+h(currency(a[4]))+'</strong> · Size '+h(a[6])+'</p><p class="care-note">'+h(inventoryLabel(a[3]))+'</p>'+(count[a[3]]>1?'<p class="notice"><strong>SKU trùng:</strong> phân biệt theo màu đá; chờ xác nhận mã riêng.</p>':'')+'<p>'+h(a[5]).replace(/\n/g,"<br>")+'</p></section>';}).join("")+'<a href="https://colora.vn/products/'+h(variants[0][2])+'" target="_blank" rel="noopener noreferrer">Mở trang sản phẩm ↗</a></details>';
+    }).join("")+'</div></article>';
+  }
   function websiteCatalogPanel(){
     return '<article class="ops-panel" style="margin:20px 0"><p class="eyebrow">WEBSITE REFERENCE · 15/12/2026</p><h2>15 thiết kế, 27 biến thể và combo Đan &amp; Dương trên colora.vn</h2><p>Giá và mã lấy từ colora.vn ngày 15/12/2026, đối chiếu sheet COLORA SẢN PHẨM (sửa 14/12/2026): giá 27/27 biến thể khớp sheet. Khi website và sheet khác nhau, sheet là nguồn đúng. Đây là ảnh chụp thông tin công khai tại thời điểm đối chiếu, không phải tồn kho, giá báo tự động hay hồ sơ QC. Giá có thể khác nguồn được phân quyền; thiếu mã, giá liên hệ hoặc mâu thuẫn cấu hình phải chuyển người phụ trách. Không coi trùng mã là trùng hồ sơ. Kiểm tra đúng biến thể và checkout trước khi báo; nếu sai khác, chuyển người phụ trách, không tự chọn giá.</p><div class="resource-grid">'+websiteCatalog.map(function(a){return '<div class="resource-card"><p class="eyebrow">'+h(a[0])+' · '+h(a[3])+'</p><h3>'+h(a[1])+'</h3><p><strong>'+h(a[4])+'</strong> · Giá website lúc đối chiếu</p><p>'+h(a[5])+'</p>'+(websiteIssues[a[0]]?'<p class="notice"><strong>Chưa đủ căn cứ báo giá/kỹ thuật:</strong> '+h(websiteIssues[a[0]])+'</p>':'')+'<a href="https://colora.vn/products/'+h(a[2])+'" target="_blank" rel="noopener noreferrer">Mở trang sản phẩm ↗</a></div>';}).join("")+'</div></article>';
   }
@@ -246,9 +556,9 @@
     var cards=p.map(function(x){
       return '<a class="lesson-card" href="#/product/'+encodeURIComponent(x.sku)+'"><div class="lesson-top"><span class="lesson-no">◈</span><span class="lesson-status">ĐÃ DUYỆT CÔNG KHAI</span></div><p class="lesson-tag">'+h(x.category||"Trang sức")+' · '+h(x.sku)+'</p><h3>'+h(x.name)+'</h3><p>'+h(x.summary||"Thông tin công khai đã được kiểm tra theo hồ sơ sản phẩm.")+'</p><div class="lesson-bottom"><span>Version '+h(x.revision)+'</span><b>Xem thông tin ↗</b></div></a>';
     }).join("");
-    return page(title("PRODUCT KNOWLEDGE & SOURCE CHECK","Thư viện sản phẩm & đối chiếu giá","Ba lớp tách biệt: tham chiếu công khai, CSV nạp cục bộ và hồ sơ đã duyệt. Không dùng giá tham chiếu thay báo giá hoặc hồ sơ QC.")+
+    return page(title("PRODUCT KNOWLEDGE & SOURCE CHECK","Thư viện sản phẩm & đối chiếu giá","Ba lớp tách biệt: dữ liệu lẻ cập nhật và tham chiếu công khai lịch sử, CSV nạp cục bộ, hồ sơ đã duyệt. Không dùng giá tham chiếu thay báo giá hoặc hồ sơ QC.")+
       notice('<strong>Giới hạn nguồn:</strong> GitHub Pages là public. Các SKU được đóng gói trong mã nguồn là thông tin công khai; CSV nạp cục bộ chỉ dùng trong phiên trình duyệt. Không đưa BOM mật, giá nhập, số lô, dữ liệu cá nhân hay thông tin chưa được COLORA duyệt vào repository.')+
-      websitePolicyPanel()+websiteCatalogPanel()+sourcePanel()+
+      retailCatalogPanel()+websitePolicyPanel()+'<details style="margin:20px 0"><summary>Tham chiếu lịch sử colora.vn · 15/12/2026 (không dùng báo giá hiện tại)</summary>'+websiteCatalogPanel()+'</details>'+sourcePanel()+
       '<div class="ops-summary"><div><strong>'+p.length+'</strong><span>Hồ sơ SKU đã duyệt</span></div><div><strong>'+policies().length+'</strong><span>Phiên bản chính sách đã duyệt</span></div><div><strong>7</strong><span>Nhóm chứng cứ bắt buộc</span></div></div>'+
       (p.length?'<div class="lesson-grid">'+cards+'</div>':'<div class="ops-empty"><span class="ops-emblem">◇</span><h2>Chưa có SKU đã được phê duyệt công khai.</h2><p>Không có sản phẩm hư cấu hay thông số giả định. Hệ thống đang chờ bản trích xuất thông tin được Product/QC và người phụ trách phê duyệt để xuất bản.</p><a class="btn btn-navy" href="#/release">Xem quy trình phê duyệt ↗</a></div>')+
       '<div class="insight-band"><div><h3>From source to trust.</h3><p>Nguồn QC/BOM được lưu trong hệ thống riêng có phân quyền. Chỉ một bản thông tin công khai được phê duyệt mới đi vào Academy.</p></div><a class="btn btn-ghost" href="#/evidence">Xem 7 tiêu chuẩn chứng cứ ↗</a></div>');
@@ -355,5 +665,5 @@
     if(name==="review")return review();
     return null;
   }
-  window.COLORA_OPS={render:render,click:handleClick,change:handleChange,input:handleInput,score:score,approved:approved,approvedPolicy:approvedPolicy,parseProductCsv:parseProductCsv,sourceHeader:sourceHeader,comparePriceRows:comparePriceRows,publicCatalog:function(){return websiteCatalog.map(function(a){return a.slice();});},parseVnd:parseVnd,auditComboRows:auditComboRows,projectHaravan:projectHaravan,reconcileHaravan:reconcileHaravan};
+  window.COLORA_OPS={render:render,click:handleClick,change:handleChange,input:handleInput,score:score,approved:approved,approvedPolicy:approvedPolicy,parseProductCsv:parseProductCsv,sourceHeader:sourceHeader,comparePriceRows:comparePriceRows,inventoryForSku:inventoryForSku,retailCatalog:function(){return retailSnapshot.map(function(a){return a.slice();});},retailSnapshotDate:retailSnapshotDate,publicCatalog:function(){return websiteCatalog.map(function(a){return a.slice();});},parseVnd:parseVnd,auditComboRows:auditComboRows,projectHaravan:projectHaravan,reconcileHaravan:reconcileHaravan};
 })();
